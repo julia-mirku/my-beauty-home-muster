@@ -71,6 +71,8 @@ html[data-lang="de"] [data-l="en"],html[data-lang="en"] [data-l="de"]{display:no
 .hero .wrap.hg{position:relative;display:grid;grid-template-columns:1fr 1.08fr;gap:56px;align-items:center}
 .kicker{display:inline-flex;align-items:center;gap:10px;font:600 13px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
 .kicker::before{content:"";width:28px;height:1.5px;background:currentColor}
+h1,h2,h3,h4{text-wrap:balance}
+p,li,.lead,small{text-wrap:pretty}
 h1{font:500 clamp(44px,5.4vw,74px)/.98 var(--serif);letter-spacing:-.02em;color:var(--plum-dd);margin:16px 0 18px}
 h1 em{font-style:italic;color:var(--plum);position:relative;white-space:nowrap}
 h1 em::after{content:"";position:absolute;left:2%;right:2%;bottom:.06em;height:.12em;background:var(--gold-l);z-index:-1;border-radius:4px}
@@ -180,8 +182,8 @@ h2 sup,h3 sup{font-size:.42em;vertical-align:.95em;line-height:0;margin-left:1px
 .brands b:hover{opacity:1;color:var(--gold)}
 
 /* Ich-Zeit-Uhr */
-.dialcard{display:grid;grid-template-columns:256px 1fr;gap:26px;align-items:center;margin:26px 0 0;padding:22px 26px 22px 22px;border-radius:26px;background:var(--plum);color:#fff;box-shadow:0 24px 50px -24px rgba(42,11,29,.6)}
-.dial{position:relative;width:256px;height:256px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.dialcard{display:grid;grid-template-columns:240px minmax(0,1fr);gap:26px;align-items:center;margin:26px 0 0;padding:22px 26px 22px 22px;border-radius:26px;background:var(--plum);color:#fff;box-shadow:0 24px 50px -24px rgba(42,11,29,.6)}
+.dial{position:relative;width:240px;height:240px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
 .dial.drag{cursor:grabbing}
 .dial svg{width:100%;height:100%;overflow:visible}
 .d-track{fill:none;stroke:rgba(255,255,255,.12);stroke-width:14}
@@ -199,17 +201,21 @@ h2 sup,h3 sup{font-size:.42em;vertical-align:.95em;line-height:0;margin-left:1px
 .dial-in{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 .dial:focus-within{outline:2px solid var(--gold-l);outline-offset:6px;border-radius:50%}
 .dial-side{align-self:stretch;display:flex;flex-direction:column;min-width:0}
-.dial-side .t-count{text-align:left;display:block}
+.dial-side .t-count{text-align:left;display:block;white-space:nowrap}
 .dial-side .t-count b{display:inline;font-size:34px;margin-right:8px}
-.dial-side .t-count span{display:inline;margin-left:8px}
-.dial-fit{list-style:none;margin:14px 0 0;display:grid;gap:7px}
-.dial-fit li a{display:flex;justify-content:space-between;align-items:center;gap:12px;white-space:nowrap;padding:9px 12px;border-radius:12px;background:rgba(255,255,255,.06);color:#f3e7ea;text-decoration:none;font-size:14.5px;transition:background .25s,transform .25s;animation:fadeup .4s both}
+.dial-side .t-count span{display:block;margin:6px 0 0}
+.dial-fit{list-style:none;margin:14px 0 0;display:grid;grid-template-columns:minmax(0,1fr);gap:7px}
+.dial-fit li{min-width:0}
+.dial-fit li a{display:block;padding:8px 12px;border-radius:12px;background:rgba(255,255,255,.06);color:#f3e7ea;text-decoration:none;font-size:14.5px;transition:background .25s,transform .25s;animation:fadeup .4s both}
 .dial-fit li a:hover{background:rgba(227,201,164,.18);transform:translateX(4px)}
-.dial-fit li span{overflow:hidden;text-overflow:ellipsis;min-width:0}
-.dial-fit li em{flex-shrink:0;font-style:normal;color:var(--gold-l);white-space:nowrap;font-weight:600}
+.dial-fit li span{display:block;line-height:1.3}
+.dial-fit li em{display:block;margin-top:2px;font-style:normal;color:var(--gold-l);font-size:13.5px;font-weight:600;white-space:nowrap}
 .dial-open{margin-top:auto;padding-top:12px;font-size:13.5px;color:#d9c3cb;line-height:1.45}
 .dial-open b{color:#fff;font-weight:600}
 .dial-open.warn b{color:var(--gold-l)}
+
+.hero .hg>div:first-child{container-type:inline-size;min-width:0}
+@container (max-width:545px){.dialcard{grid-template-columns:190px minmax(0,1fr);gap:18px;padding:18px 20px 18px 16px}.dial{width:190px;height:190px}.dial-c small{font-size:9.5px;margin-bottom:5px}.dial-c b{font-size:23px}.dial-side .t-count{font-size:14px}.dial-side .t-count b{font-size:28px;margin-right:6px}.dial-fit{margin-top:10px;gap:6px}.dial-fit li a{font-size:13.5px;padding:7px 10px}.dial-fit li em{font-size:12.5px}.dial-open{font-size:12.5px}}
 
 /* Endospheres */
 .endo{background:var(--bg);color:var(--ink);position:relative;overflow:hidden}
@@ -516,7 +522,7 @@ footer .fl img{width:34px;height:34px}
     </div>
     <div class="facts">
       <a class="fact" href="#besuch"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span><b><span data-l="de">Säntispark, 1. OG</span><span data-l="en">Säntispark, 1st floor</span></b><span data-l="de">Richtung Bäderwelt</span><span data-l="en">Towards the Bäderwelt</span></span></a>
-      <a class="fact" href="#besuch"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><b id="factStatus">&nbsp;</b><span data-l="de">Mo–Sa 9–19 · Do/Fr bis 20 Uhr</span><span data-l="en">Mon–Sat 9 am–7 pm · Thu/Fri until 8 pm</span></span></a>
+      <a class="fact" href="#besuch"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><b id="factStatus">&nbsp;</b><span data-l="de">Mo–Sa 9–19 · Do/Fr bis 20&nbsp;Uhr</span><span data-l="en">Mon–Sat 9 am–7 pm · Thu/Fri until&nbsp;8&nbsp;pm</span></span></a>
       <a class="fact" href="#behandlungen"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></span><span><b><span data-l="de">Preise offen sichtbar</span><span data-l="en">Prices shown openly</span></b><span data-l="de">26 Behandlungen, ab CHF 15</span><span data-l="en">26 treatments, from CHF 15</span></span></a>
     </div>
     </div>
@@ -912,7 +918,7 @@ function renderGrid(){
   const list=T.filter(t=>(aud==='all'||t.a===aud)&&t.d<=tmax).sort((a,b)=>b.d-a.d||a.p-b.p);
   $$('.tval').forEach(e=>e.textContent=fmt(tmax));
   $$('.trange').forEach(e=>{e.value=tmax;e.style.setProperty('--p',((tmax-30)/150*100)+'%')});
-  const cnt=`<b>${list.length}</b>${L==='de'?(list.length===1?'Behandlung passt':'Behandlungen passen'):(list.length===1?'treatment fits':'treatments fit')}`;
+  const cnt=`<b>${list.length}</b>${L==='de'?(list.length===1?'Behandlung\u00a0passt':'Behandlungen\u00a0passen'):(list.length===1?'treatment\u00a0fits':'treatments\u00a0fit')}`;
   $$('.tcount').forEach(e=>e.innerHTML=cnt+(e.tagName==='A'?`<span>${L==='de'?'Ansehen ↓':'See them ↓'}</span>`:''));
   $$('.t-ticks').forEach(e=>e.innerHTML=[[30,'30 Min.','30 min'],[60,'1 Std.','1 hr'],[90,'1,5 Std.','1.5 hrs'],[120,'2 Std.','2 hrs'],[180,'3 Std.','3 hrs']].map(([v,d,en])=>{const x=(v-30)/150*100;return `<span style="left:${x}%;${x===0?'transform:none':x===100?'transform:translateX(-100%)':''}">${L==='de'?d:en}</span>`}).join(''));
   if(!list.length){const mn=Math.min(...T.filter(t=>aud==='all'||t.a===aud).map(t=>t.d));$('#grid').innerHTML=`<div class="empty">${i(AUD[aud])}: ${L==='de'?'ab':'from'} ${fmt(mn)}<br><button type="button" class="btn btn-o" id="toMin" style="margin-top:14px">${L==='de'?'Auf '+fmt(mn)+' stellen':'Set to '+fmt(mn)}</button></div>`;$('#toMin').onclick=()=>{tmax=Math.ceil(mn/15)*15;renderGrid()};return}
@@ -987,10 +993,10 @@ function hours(){
   $('#hours').innerHTML=[1,2,3,4,5,6,0].map(d=>`<tr class="${d===z.d?'today':''}"><td data-today="${L==='de'?'heute':'today'}">${i(DN[d])}</td><td>${H[d]?hh(H[d][0])+' – '+hh(H[d][1]):(L==='de'?'geschlossen':'closed')}</td></tr>`).join('');
   const hol=holiday(z.y,z.m,z.dd);const open=!hol&&H[z.d]&&z.h>=H[z.d][0]&&z.h<H[z.d][1];let txt;
   if(hol) txt=L==='de'?'Feiertag · Öffnungszeiten bitte telefonisch erfragen':'Public holiday · please call to check the hours';
-  else if(open) txt=L==='de'?`Jetzt geöffnet · bis ${hh(H[z.d][1])}`:`Open now · until ${hh(H[z.d][1])}`;
+  else if(open) txt=L==='de'?`Jetzt geöffnet · bis\u00a0${hh(H[z.d][1])}`:`Open now · until\u00a0${hh(H[z.d][1])}`;
   else{let d=z.d,k=0;if(H[d]&&z.h<H[d][0]){}else{do{d=(d+1)%7;k++}while(!H[d])}
     const when=k===0?(L==='de'?'heute':'today'):k===1?(L==='de'?'morgen':'tomorrow'):i(DN[d]);
-    txt=L==='de'?`Geschlossen · öffnet ${when} ${hh(H[d][0])}`:`Closed · opens ${when} ${hh(H[d][0])}`}
+    txt=L==='de'?`Geschlossen · öffnet ${when}\u00a0${hh(H[d][0])}`:`Closed · opens ${when}\u00a0${hh(H[d][0])}`}
   $('#live').classList.toggle('off',!open);$('#live .status-dot').classList.toggle('off',!open);$('#liveT').textContent=txt;
   $('#factStatus').innerHTML=`<span class="status-dot${open?'':' off'}"></span>`+txt;
 }
