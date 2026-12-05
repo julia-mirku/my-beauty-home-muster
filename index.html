@@ -24,7 +24,7 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{font:400 17px/1.6 var(--sans);color:var(--ink);overflow-x:hidden;background-color:var(--bg);background-image:repeating-linear-gradient(135deg,rgba(90,28,62,.018) 0 1px,transparent 1px 7px),radial-gradient(900px 700px at 0% 4%,rgba(236,213,219,.75),transparent 70%),radial-gradient(800px 700px at 100% 20%,rgba(90,28,62,.07),transparent 70%),radial-gradient(1000px 800px at 0% 42%,rgba(236,213,219,.65),transparent 70%),radial-gradient(900px 700px at 100% 62%,rgba(236,213,219,.7),transparent 70%),radial-gradient(900px 700px at 0% 82%,rgba(90,28,62,.06),transparent 70%),linear-gradient(180deg,#faf7f5 0%,#f6edef 35%,#faf6f5 60%,#f5eaed 100%)}
+body{font:400 17px/1.6 var(--sans);color:var(--ink);overflow-x:hidden;background-color:var(--bg);background-image:radial-gradient(900px 700px at 0% 4%,rgba(236,213,219,.6),transparent 70%),radial-gradient(800px 700px at 100% 20%,rgba(90,28,62,.07),transparent 70%),radial-gradient(1000px 800px at 0% 42%,rgba(236,213,219,.65),transparent 70%),radial-gradient(900px 700px at 100% 62%,rgba(236,213,219,.7),transparent 70%),radial-gradient(900px 700px at 0% 82%,rgba(90,28,62,.06),transparent 70%),url(img/bg_putz.webp);background-size:auto,auto,auto,auto,auto,640px 640px}
 img{display:block;max-width:100%}
 a{color:inherit}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
@@ -192,14 +192,14 @@ h2 sup,h3 sup{font-size:.42em;vertical-align:.95em;line-height:0;margin-left:1px
 
 
 /* Behandlungen als Büchlein */
-.bk{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);border-radius:24px;background:var(--card);border:1px solid var(--line);box-shadow:0 30px 60px -34px rgba(58,16,40,.35);overflow:hidden}
+.bk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:24px;background:var(--card);border:1px solid var(--line);box-shadow:0 30px 60px -34px rgba(58,16,40,.35);overflow:hidden}
 .bk-toc{position:relative;background:linear-gradient(90deg,#fbf6f7,#f6ecef);box-shadow:inset -22px 0 26px -24px rgba(58,16,40,.35)}
 .bk-in{position:absolute;inset:0;display:flex;flex-direction:column;padding:26px 14px 18px 24px}
 .bk-toc-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:0 10px 12px 0;border-bottom:1px solid var(--line);font:inherit;width:100%;text-align:left;cursor:default}
 .bk-toc-h b{font:500 24px/1 var(--serif);color:var(--plum-dd)}
 .bk-toc-h small{font-size:13.5px;color:var(--mute)}
-.bk-toc ol{list-style:none;counter-reset:bk;flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;margin-top:8px;padding-right:8px;scrollbar-width:thin}
-.bk-toc li{counter-increment:bk}
+.bk-toc ol{list-style:none;flex:1;min-height:0;overflow:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;margin-top:8px;padding-right:8px;scrollbar-width:thin}
+.bk-toc li{scroll-snap-align:start}
 .bk-toc li button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:baseline;width:100%;padding:9px 10px;border-radius:12px;text-align:left;transition:background .25s,color .25s,transform .25s}
 .bk-toc li button span{font-weight:600;color:var(--plum-dd);font-size:15px;line-height:1.3}
 .bk-toc li button em{font-style:normal;font-size:13px;color:var(--mute);white-space:nowrap}
@@ -375,6 +375,17 @@ h2 sup,h3 sup{font-size:.42em;vertical-align:.95em;line-height:0;margin-left:1px
 .save span{font-size:15px;color:var(--mute)}
 .save b{font:600 28px/1 var(--serif);color:var(--plum)}
 .save.none b{color:var(--mute)}
+.cdots{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px;min-height:16px}
+.cdots i{width:16px;height:16px;border-radius:50%;background:var(--plum);box-shadow:0 0 0 3px rgba(255,255,255,.7);animation:cpop .35s both;animation-delay:calc(var(--k)*40ms)}
+@keyframes cpop{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+.cmp{margin-top:20px;display:grid;gap:10px}
+.cmp-r{display:grid;grid-template-columns:64px minmax(0,1fr) 92px;gap:12px;align-items:center;font-size:14px;color:#5a4450}
+.cmp-r i{height:12px;border-radius:99px;background:rgba(90,28,62,.1);overflow:hidden}
+.cmp-r b{display:block;width:0;height:100%;border-radius:99px;background:#c9a2ad;transition:width .7s cubic-bezier(.4,0,.2,1),filter .25s}
+.cmp-r.abo b{background:var(--plum)}
+.cmp-r:hover b{filter:brightness(1.12)}
+.cmp-r em{font-style:normal;font-weight:600;color:var(--plum-dd);text-align:right;white-space:nowrap}
+.cmp-r:first-child em{text-decoration:line-through;text-decoration-color:rgba(90,28,62,.45);color:var(--mute)}
 .bar{margin-top:22px;height:10px;border-radius:99px;background:rgba(90,28,62,.12);overflow:hidden}
 .bar i{display:block;height:100%;width:100%;border-radius:99px;background:var(--plum);transition:width .6s cubic-bezier(.4,0,.2,1)}
 .bar-l{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:8px}
@@ -759,7 +770,7 @@ footer{background:linear-gradient(180deg,transparent 0,rgba(243,233,235,.95) 90p
     </div>
 
     <div class="epanel" data-panel="face">
-      <div class="ephoto"><img src="img/endo-display.webp" alt="Endospheres®-Gerät mit Touch-Display" data-alt-en="Endospheres® device with touch display" loading="lazy" width="1024" height="569" style="object-position:30% 50%"></div>
+      <div class="ephoto"><img src="img/endo-display.webp" alt="Endospheres®-Gerät mit Touch-Display" data-alt-en="Endospheres® device with touch display" loading="lazy" width="1024" height="569" style="filter:brightness(1.28);object-position:30% 50%"></div>
       <div>
         <h3>Endospheres<sup>®</sup> <em>Face</em></h3>
         <p data-l="de">Pflegt die Gesichtshaut und bringt Ihre natürliche Ausstrahlung zurück.</p>
@@ -823,9 +834,12 @@ footer{background:linear-gradient(180deg,transparent 0,rgba(243,233,235,.95) 90p
       <div class="calc-r" aria-live="polite">
         <div class="res-big" id="cTotal">–</div>
         <div class="res-sub" id="cPer">–</div>
+        <div class="cdots" id="cDots" aria-hidden="true"></div>
         <div class="save" id="cSave"><span id="cSaveL"></span><b id="cSaveV">–</b></div>
-        <div class="bar"><i id="cBar"></i></div>
-        <div class="bar-l"><span data-l="de">Preis pro Sitzung im Vergleich zum Einzelpreis</span><span data-l="en">Price per session vs. a single session</span><span id="cPct"></span></div>
+        <div class="cmp">
+          <div class="cmp-r"><span><span data-l="de">Einzeln</span><span data-l="en">Single</span></span><i><b id="cA"></b></i><em id="cAv"></em></div>
+          <div class="cmp-r abo"><span><span data-l="de">Im Abo</span><span data-l="en">Course</span></span><i><b id="cB"></b></i><em id="cBv"></em></div>
+        </div>
       </div>
     </div>
   </div>
@@ -1135,12 +1149,14 @@ function renderGrid(){
     $$('#bkPage .bk-arr').forEach(x=>x.onclick=()=>go(+x.dataset.d));
     $('#bkPage .ask').onclick=()=>pick(t.n)};
   const go=d=>{const n=bp+d;if(n<0||n>=list.length)return;bp=n;page(d)};
-  page(0);
+  page(0);fitToc();
   $$('#grid .bk-toc li button').forEach(x=>x.onclick=()=>{const k=+x.dataset.k;if(k===bp)return;const d=k>bp?1:-1;bp=k;page(d);if(innerWidth<=640){$('#grid .bk-toc').classList.remove('open');$('#bkPage').scrollIntoView({behavior:'smooth',block:'start'})}});
-  const th=$('#grid .bk-toc-h');th.onclick=()=>{if(innerWidth>640)return;const o=$('#grid .bk-toc').classList.toggle('open');th.setAttribute('aria-expanded',o)};
+  const th=$('#grid .bk-toc-h');th.onclick=()=>{if(innerWidth>640)return;const o=$('#grid .bk-toc').classList.toggle('open');th.setAttribute('aria-expanded',o);fitToc()};
   {const pg=$('#bkPage');let sx=null,sy=0;pg.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;sx=e.clientX;sy=e.clientY});pg.addEventListener('pointerup',e=>{if(sx===null)return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)go(dx<0?1:-1)});pg.addEventListener('pointercancel',()=>{sx=null})}
 }
 
+function fitToc(){const ol=$('#grid .bk-toc ol');if(!ol||!ol.offsetParent)return;ol.style.flex='';ol.style.height='';const av=ol.clientHeight,li=[...ol.children];let h=0;for(const x of li){const xh=x.offsetHeight;if(h+xh>av+.5)break;h+=xh}if(h&&h<av){ol.style.flex='none';ol.style.height=h+'px'}}
+addEventListener('resize',()=>{clearTimeout(fitToc.t);fitToc.t=setTimeout(fitToc,120)});
 $$('.trange').forEach(e=>e.addEventListener('input',()=>{tmax=+e.value;showAll=false;bp=0;renderGrid()}));
 /* ---------- Kugeln ---------- */
 $('#sgrid').innerHTML=Array.from({length:55},(_,k)=>`<span class="sp" style="--i:${(k%11)+Math.floor(k/11)*2}"></span>`).join('');
@@ -1171,12 +1187,13 @@ let cn=6;
 function fillCalc(){const s=$('#cTreat'),v=s.value||0;s.innerHTML=AB.map((r,k)=>`<option value="${k}">${L==='de'?r[0]:r[1]}</option>`).join('');s.value=v;calc()}
 function calc(){
   const r=AB[+$('#cTreat').value||0];const tot=cn===1?r[2]:cn===6?r[3]:r[4];const per=tot/cn;const sv=r[2]*cn-tot;
-  $('#cTotal').textContent=chf(tot);
+  {const el=$('#cTotal'),a=+(el.dataset.v||0),t0=performance.now();el.dataset.v=tot;cancelAnimationFrame(el._r);const st=t=>{const k=Math.min(1,(t-t0)/550),e=1-Math.pow(1-k,3);el.textContent=chf(Math.round(a+(tot-a)*e));if(k<1)el._r=requestAnimationFrame(st)};el._r=requestAnimationFrame(st)}
+  $('#cDots').innerHTML=Array.from({length:cn},(_,k)=>`<i style="--k:${k}"></i>`).join('');
+  {const n=cn===1?6:cn,one=r[2]*n,ab=n===6?r[3]:r[4];$('#cA').style.width='100%';$('#cB').style.width=(ab/one*100)+'%';$('#cAv').textContent=chf(one);$('#cBv').textContent=chf(ab)}
   $('#cPer').textContent=(L==='de'?`${cn} ${cn===1?'Sitzung':'Sitzungen'} · ${chf(Math.round(per))} pro Sitzung`:`${cn} ${cn===1?'session':'sessions'} · ${chf(Math.round(per))} per session`);
   const s6=r[2]*6-r[3];
   $('#cSaveL').textContent=cn===1?(L==='de'?'Mit dem 6er-Abo sparen Sie':'With a course of 6 you save'):(L==='de'?'Sie sparen':'You save');
   $('#cSaveV').textContent=chf(cn===1?s6:sv);
-  const pct=per/r[2]*100;$('#cBar').style.width=pct+'%';$('#cPct').textContent=Math.round(pct)+(L==='de'?' %':'%');
 }
 $('#cTreat').onchange=calc;
 $$('#cSeg button').forEach(b=>b.onclick=()=>{cn=+b.dataset.n;$$('#cSeg button').forEach(x=>x.setAttribute('aria-pressed',x===b));calc()});
