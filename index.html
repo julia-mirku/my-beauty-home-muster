@@ -802,7 +802,7 @@ footer{background:linear-gradient(180deg,transparent 0,rgba(243,233,235,.95) 90p
     </div>
 
     <div class="epanel" data-panel="face">
-      <div class="ephoto"><img src="img/endo-display.webp" alt="Endospheres®-Gerät mit Touch-Display" data-alt-en="Endospheres® device with touch display" loading="lazy" width="1024" height="569" style="filter:brightness(1.28);object-position:30% 50%"></div>
+      <div class="ephoto"><img src="img/endo-display.webp" alt="Endospheres®-Gerät mit Touch-Display" data-alt-en="Endospheres® device with touch display" loading="lazy" width="1024" height="569" style="filter:brightness(1.38);object-position:30% 50%"></div>
       <div>
         <h3>Endospheres<sup>®</sup> <em>Face</em></h3>
         <p data-l="de">Pflegt die Gesichtshaut und bringt Ihre natürliche Ausstrahlung zurück.</p>
@@ -1182,12 +1182,14 @@ function renderGrid(){
     $('#bkPage .ask').onclick=()=>pick(t.n)};
   const go=d=>{const n=bp+d;if(n<0||n>=list.length)return;bp=n;page(d)};
   page(0);fitToc();
+  if(window.ResizeObserver){if(window.__bkRO)window.__bkRO.disconnect();window.__bkRO=new ResizeObserver(()=>fitLater());window.__bkRO.observe($('#bkPage'))}
   $$('#grid .bk-toc li button').forEach(x=>x.onclick=()=>{const k=+x.dataset.k;if(k===bp)return;const d=k>bp?1:-1;bp=k;page(d);if(innerWidth<=640){$('#grid .bk-toc').classList.remove('open');$('#bkPage').scrollIntoView({behavior:'smooth',block:'start'})}});
   const th=$('#grid .bk-toc-h');th.onclick=()=>{if(innerWidth>640)return;const o=$('#grid .bk-toc').classList.toggle('open');th.setAttribute('aria-expanded',o);fitToc()};
   {const pg=$('#bkPage');let sx=null,sy=0;pg.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;sx=e.clientX;sy=e.clientY});pg.addEventListener('pointerup',e=>{if(sx===null)return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)go(dx<0?1:-1)});pg.addEventListener('pointercancel',()=>{sx=null})}
 }
 
-function fitToc(){const ol=$('#grid .bk-toc ol');if(!ol||!ol.offsetParent)return;ol.style.flex='';ol.style.height='';const av=ol.clientHeight,li=[...ol.children];let h=0;for(const x of li){const xh=x.offsetHeight;if(h+xh>av+.5)break;h+=xh}if(h&&h<av){ol.style.flex='none';ol.style.height=h+'px'}}
+function fitToc(){const ol=$('#grid .bk-toc ol');if(!ol||!ol.offsetParent)return;ol.style.flex='';ol.style.height='';const av=ol.clientHeight,L0=ol.children[0];if(!L0)return;const t0=L0.offsetTop;let h=0;for(const x of ol.children){const e=x.offsetTop-t0+x.offsetHeight;if(e>av+.5)break;h=e}if(h&&h<av-.5){ol.style.flex='none';ol.style.height=h+'px'}}
+const fitLater=()=>{clearTimeout(fitToc.t);fitToc.t=setTimeout(fitToc,60)};if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitLater);addEventListener('load',fitLater);
 addEventListener('resize',()=>{clearTimeout(fitToc.t);fitToc.t=setTimeout(fitToc,120)});
 $$('.trange').forEach(e=>e.addEventListener('input',()=>{tmax=+e.value;showAll=false;bp=0;renderGrid()}));
 /* ---------- Kugeln ---------- */
