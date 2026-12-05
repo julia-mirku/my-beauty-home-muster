@@ -91,6 +91,10 @@ h1 em::after{content:"";position:absolute;left:2%;right:2%;bottom:.06em;height:.
 .vcap{position:absolute;left:16px;bottom:16px;padding:8px 14px;border-radius:99px;background:rgba(42,11,29,.72);color:#fff;font:600 13.5px/1 var(--sans);backdrop-filter:blur(6px)}
 .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:56px}
+.hero .wrap.hg{align-items:stretch}
+.hero-r{display:flex;flex-direction:column}
+.hero-r .facts{flex:1;grid-template-columns:1fr;grid-auto-rows:1fr;gap:12px;margin-top:34px}
+.hero-r .fact{align-items:center}
 .fact{display:flex;gap:14px;align-items:flex-start;padding:18px 20px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);transition:transform .3s,box-shadow .3s,border-color .3s;text-decoration:none}
 .fact:hover{transform:translateY(-3px);box-shadow:0 14px 30px -12px rgba(58,16,40,.2);border-color:var(--gold-l)}
 .fact .ic{width:42px;height:42px;border-radius:12px;background:var(--rose);display:grid;place-items:center;flex-shrink:0;color:var(--plum)}
@@ -138,13 +142,13 @@ a.t-count span{display:block;margin-top:4px;color:var(--gold-l);font-weight:600;
 .morecard:hover{transform:translateY(-4px);background:#ecd3d6}
 .morecard b{font:500 26px/1.1 var(--serif);color:var(--plum-dd)}
 .morecard span{color:#5a4450;font-size:15px}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:start}
-.tcard{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px 24px 22px;transition:transform .3s,box-shadow .3s,border-color .3s;animation:fadeup .5s both}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
+.tcard{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px 24px 22px;transition:transform .3s,box-shadow .3s,border-color .3s;animation:fadeup .5s both}
 .tcard:hover{transform:translateY(-4px);box-shadow:0 20px 40px -18px rgba(58,16,40,.28);border-color:var(--gold-l)}
 @keyframes fadeup{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.tcard .tag{font:600 11.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.tcard .tag{align-self:flex-start;font:600 11.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
 .tcard h3{font:600 23px/1.15 var(--serif);color:var(--plum-dd);margin:10px 0 8px;letter-spacing:.005em}
-.tcard p{font-size:15.5px;color:#5a4450;line-height:1.5;min-height:4.5em}
+.tcard p{font-size:15.5px;color:#5a4450;line-height:1.5;min-height:4.5em;flex:1}
 h2 sup,h3 sup{font-size:.42em;vertical-align:.95em;line-height:0;margin-left:1px}
 .tmeta{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
 .tmeta .dur{font-size:14.5px;color:var(--mute);display:flex;align-items:center;gap:6px}
@@ -176,8 +180,8 @@ h2 sup,h3 sup{font-size:.42em;vertical-align:.95em;line-height:0;margin-left:1px
 .brands b:hover{opacity:1;color:var(--gold)}
 
 /* Ich-Zeit-Uhr */
-.dialcard{display:grid;grid-template-columns:230px 1fr;gap:26px;align-items:center;margin:26px 0 0;padding:22px 26px 22px 22px;border-radius:26px;background:var(--plum-dd);color:#fff;box-shadow:0 24px 50px -24px rgba(42,11,29,.6)}
-.dial{position:relative;width:230px;height:230px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.dialcard{display:grid;grid-template-columns:256px 1fr;gap:26px;align-items:center;margin:26px 0 0;padding:22px 26px 22px 22px;border-radius:26px;background:var(--plum-dd);color:#fff;box-shadow:0 24px 50px -24px rgba(42,11,29,.6)}
+.dial{position:relative;width:256px;height:256px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
 .dial.drag{cursor:grabbing}
 .dial svg{width:100%;height:100%;overflow:visible}
 .d-track{fill:none;stroke:rgba(255,255,255,.12);stroke-width:14}
@@ -194,14 +198,16 @@ h2 sup,h3 sup{font-size:.42em;vertical-align:.95em;line-height:0;margin-left:1px
 .dial-c b{font:500 30px/1.05 var(--serif);max-width:120px}
 .dial-in{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 .dial:focus-within{outline:2px solid var(--gold-l);outline-offset:6px;border-radius:50%}
+.dial-side{align-self:stretch;display:flex;flex-direction:column;min-width:0}
 .dial-side .t-count{text-align:left;display:block}
 .dial-side .t-count b{display:inline;font-size:34px;margin-right:8px}
 .dial-side .t-count span{display:inline;margin-left:8px}
 .dial-fit{list-style:none;margin:14px 0 0;display:grid;gap:7px}
-.dial-fit li a{display:flex;justify-content:space-between;gap:12px;padding:9px 12px;border-radius:12px;background:rgba(255,255,255,.06);color:#f3e7ea;text-decoration:none;font-size:14.5px;transition:background .25s,transform .25s;animation:fadeup .4s both}
+.dial-fit li a{display:flex;justify-content:space-between;align-items:center;gap:12px;white-space:nowrap;padding:9px 12px;border-radius:12px;background:rgba(255,255,255,.06);color:#f3e7ea;text-decoration:none;font-size:14.5px;transition:background .25s,transform .25s;animation:fadeup .4s both}
 .dial-fit li a:hover{background:rgba(227,201,164,.18);transform:translateX(4px)}
-.dial-fit li em{font-style:normal;color:var(--gold-l);white-space:nowrap;font-weight:600}
-.dial-open{margin-top:12px;font-size:13.5px;color:#d9c3cb;line-height:1.45}
+.dial-fit li span{overflow:hidden;text-overflow:ellipsis;min-width:0}
+.dial-fit li em{flex-shrink:0;font-style:normal;color:var(--gold-l);white-space:nowrap;font-weight:600}
+.dial-open{margin-top:auto;padding-top:12px;font-size:13.5px;color:#d9c3cb;line-height:1.45}
 .dial-open b{color:#fff;font-weight:600}
 .dial-open.warn b{color:var(--gold-l)}
 
@@ -211,7 +217,8 @@ h2 sup,h3 sup{font-size:.42em;vertical-align:.95em;line-height:0;margin-left:1px
 .endo h2 em{color:var(--plum)}
 .endo .sec-h p{color:#5a4450}
 .endo .kicker{color:var(--gold)}
-.endo-top{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+.endo-top{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:stretch}
+.endo-top .spheres{display:flex;flex-direction:column;justify-content:center}
 .spheres{position:relative;padding:34px 30px;border-radius:24px;background:var(--card);border:1px solid var(--line)}
 .sgrid{display:grid;grid-template-columns:repeat(11,1fr);gap:clamp(6px,1.1vw,12px)}
 .sp{aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 34% 30%,#fff 0,#e9dfe6 18%,#a8939f 58%,#5d4554 100%);box-shadow:0 4px 8px rgba(58,16,40,.22);animation:vib 1.8s ease-in-out infinite;animation-delay:calc(var(--i) * 45ms)}
@@ -225,6 +232,9 @@ h2 sup,h3 sup{font-size:.42em;vertical-align:.95em;line-height:0;margin-left:1px
 .sp-cap{display:flex;justify-content:space-between;align-items:flex-end;margin-top:24px;gap:16px}
 .sp-cap .n{font:500 76px/.8 var(--serif);color:var(--plum)}
 .sp-cap p{font-size:15px;color:var(--mute);max-width:22em;text-align:right}
+.sp-cap-l{justify-content:flex-start;align-items:center;gap:20px;margin-top:26px}
+.sp-cap-l p{text-align:left;max-width:19em}
+.sp-hint{text-align:center}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
 .chip{padding:8px 14px;border-radius:99px;border:1px solid var(--gold-l);color:var(--plum);font-size:14px;font-weight:500;transition:all .25s}
 .chip:hover{background:var(--rose);border-color:var(--plum);color:var(--plum)}
@@ -232,9 +242,10 @@ h2 sup,h3 sup{font-size:.42em;vertical-align:.95em;line-height:0;margin-left:1px
 .etab{padding:12px 22px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);font-weight:600;font-size:15px;color:var(--ink);transition:all .25s}
 .etab:hover{border-color:var(--plum);color:var(--plum)}
 .etab[aria-selected="true"]{background:var(--plum);border-color:var(--plum);color:#fff}
-.epanel{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:start}
+.epanel{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:stretch}
 .epanel[hidden]{display:none}
-.ephoto{border-radius:20px;overflow:hidden;aspect-ratio:1/1;background:var(--bg2)}
+.ephoto{border-radius:20px;overflow:hidden;min-height:100%;background:var(--bg2);position:relative}
+.ephoto img{position:absolute;inset:0}
 .ephoto img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s}
 .ephoto:hover img{transform:scale(1.04)}
 .epanel h3{font:500 34px/1.1 var(--serif);color:var(--plum-dd)}
@@ -303,10 +314,10 @@ h2 sup,h3 sup{font-size:.42em;vertical-align:.95em;line-height:0;margin-left:1px
 .ribbon{position:absolute;top:22px;right:22px;padding:6px 12px;border-radius:99px;background:var(--gold-l);color:var(--plum-dd);font:700 11.5px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase}
 
 /* Salon */
-.salon .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:60px;align-items:center}
+.salon .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:60px;align-items:stretch}
 .sphoto{position:relative}
-.sphoto img{border-radius:24px;width:100%;aspect-ratio:3/2;object-fit:cover;box-shadow:0 30px 60px -24px rgba(58,16,40,.35)}
-.sphoto .badge{position:absolute;right:-18px;bottom:-22px;padding:18px 22px;border-radius:18px;background:var(--card);box-shadow:0 16px 40px -12px rgba(58,16,40,.3);max-width:250px;transition:transform .3s}
+.sphoto img{border-radius:24px;width:100%;height:100%;min-height:300px;object-fit:cover;box-shadow:0 30px 60px -24px rgba(58,16,40,.35)}
+.sphoto .badge{position:absolute;left:18px;bottom:18px;padding:18px 22px;border-radius:18px;background:var(--card);box-shadow:0 16px 40px -12px rgba(58,16,40,.3);max-width:250px;transition:transform .3s}
 .sphoto .badge:hover{transform:translateY(-4px)}
 .sphoto .badge b{display:block;font:600 19px/1.2 var(--serif);color:var(--plum)}
 .sphoto .badge span{font-size:14px;color:var(--mute)}
@@ -384,7 +395,7 @@ footer .fl img{width:34px;height:34px;filter:brightness(0) invert(1);opacity:.8}
   .hero .wrap.hg{gap:44px}
   .grid,.pk{grid-template-columns:repeat(2,minmax(0,1fr))}
   .facts{grid-template-columns:1fr}
-  .ephoto{aspect-ratio:16/10}
+  .ephoto{aspect-ratio:16/10;min-height:0}
   .sphoto .badge{right:12px}
 }
 @media (max-width:640px){
@@ -482,6 +493,7 @@ footer .fl img{width:34px;height:34px;filter:brightness(0) invert(1);opacity:.8}
         <a class="btn btn-p" href="#termin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg><span data-l="de">Termin anfragen</span><span data-l="en">Book a visit</span></a>
       </div>
     </div>
+    <div class="hero-r">
     <div class="video-wrap">
       <div class="video" id="video">
         <button type="button" id="playBtn" aria-label="Video abspielen / Play video">
@@ -491,12 +503,11 @@ footer .fl img{width:34px;height:34px;filter:brightness(0) invert(1);opacity:.8}
         </button>
       </div>
     </div>
-  </div>
-  <div class="wrap">
     <div class="facts">
       <a class="fact" href="#besuch"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span><b><span data-l="de">Säntispark, 1. OG</span><span data-l="en">Säntispark, 1st floor</span></b><span data-l="de">Richtung Bäderwelt</span><span data-l="en">Towards the Bäderwelt</span></span></a>
       <a class="fact" href="#besuch"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><b id="factStatus">&nbsp;</b><span data-l="de">Mo–Sa 9–19 · Do/Fr bis 20 Uhr</span><span data-l="en">Mon–Sat 9 am–7 pm · Thu/Fri until 8 pm</span></span></a>
       <a class="fact" href="#behandlungen"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></span><span><b><span data-l="de">Preise offen sichtbar</span><span data-l="en">Prices shown openly</span></b><span data-l="de">26 Behandlungen, ab CHF 15</span><span data-l="en">26 treatments, from CHF 15</span></span></a>
+    </div>
     </div>
   </div>
 </section>
@@ -535,6 +546,7 @@ footer .fl img{width:34px;height:34px;filter:brightness(0) invert(1);opacity:.8}
           <p data-l="de">Das Herzstück ist eine Rolle mit 55 Silikonkugeln: sanfte, rhythmische Mikrovibration. Nicht-invasiv, nach einem festen Protokoll, entwickelt in Italien.</p>
           <p data-l="en">At its heart is a roller with 55 silicone spheres: gentle, rhythmic micro-vibration. Non-invasive, following a set protocol, developed in Italy.</p>
         </div>
+        <div class="sp-cap sp-cap-l"><span class="n">55</span><p data-l="de">So arbeitet die Rolle: Welle für Welle, im Takt der Mikrovibration.</p><p data-l="en">This is how the roller works: wave after wave, in the rhythm of the micro-vibration.</p></div>
         <div class="chips">
           <span class="chip" data-l="de">100 % nicht-invasiv</span><span class="chip" data-l="en">100% non-invasive</span>
           <span class="chip">Made in Italy</span>
@@ -544,7 +556,6 @@ footer .fl img{width:34px;height:34px;filter:brightness(0) invert(1);opacity:.8}
       </div>
       <div class="spheres" aria-hidden="true">
         <div class="sgrid" id="sgrid"></div>
-        <div class="sp-cap"><span class="n">55</span><p data-l="de">So arbeitet die Rolle: Welle für Welle, im Takt der Mikrovibration.</p><p data-l="en">This is how the roller works: wave after wave, in the rhythm of the micro-vibration.</p></div>
         <div class="sp-hint"><span class="ms"><span data-l="de">Mit der Maus darüberfahren · Klick = eine Welle</span><span data-l="en">Move your mouse across · click for a wave</span></span><span class="tch"><span data-l="de">Antippen = eine Welle</span><span data-l="en">Tap for a wave</span></span></div>
       </div>
     </div>
@@ -966,7 +977,7 @@ function drawDial(){
   const sh=T0.open&&T0.left<180?Math.max(T0.left,0):null;
   $('#dClosed').setAttribute('d',sh!==null?arc(Math.max(sh,1),180):'');
   const fit=T.filter(t=>t.d<=tmax).sort((a,b)=>b.d-a.d||a.p-b.p).slice(0,3);
-  $('#dialFit').innerHTML=fit.map(t=>`<li><a href="#behandlungen">${t.n}<em>${fmt(t.d)} · ${t.ab?(L==='de'?'ab ':'from '):''}${chf(t.p)}</em></a></li>`).join('');
+  $('#dialFit').innerHTML=fit.map(t=>`<li><a href="#behandlungen" title="${t.n}"><span>${t.n}</span><em>${fmt(t.d)} · ${t.ab?(L==='de'?'ab ':'from '):''}${chf(t.p)}</em></a></li>`).join('');
   const o=$('#dialOpen');o.classList.remove('warn');let tx;
   if(T0.hol)tx=L==='de'?'Heute ist Feiertag · Öffnungszeiten bitte telefonisch erfragen.':'Public holiday today · please call to check the hours.';
   else if(T0.open){const c=hh(T0.close);
