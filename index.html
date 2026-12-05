@@ -115,11 +115,27 @@ h2 em{font-style:italic;color:var(--plum)}
 .tab:hover{border-color:var(--plum);color:var(--plum)}
 .tab[aria-selected="true"]{background:var(--plum);border-color:var(--plum);color:#fff}
 .tab small{font-weight:500;opacity:.7;margin-left:4px}
-.goals{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:34px;padding:16px 18px;border-radius:var(--r);background:rgba(255,253,251,.7);border:1px dashed var(--gold-l)}
-.goals > span{font:600 13px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-right:6px}
-.goal{padding:8px 15px;border-radius:99px;background:var(--rose);color:var(--plum-d);font-size:14.5px;font-weight:500;transition:all .25s}
-.goal:hover{background:#ead0d3}
-.goal[aria-pressed="true"]{background:var(--plum-d);color:#fff}
+.timer{display:grid;grid-template-columns:auto 1fr auto;gap:30px;align-items:center;margin-bottom:34px;padding:24px 28px;border-radius:22px;background:var(--plum-dd);color:#fff;box-shadow:0 24px 50px -24px rgba(42,11,29,.6)}
+.t-read small{display:block;font:600 12px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--gold-l);margin-bottom:8px}
+.t-read b{display:block;font:500 46px/1 var(--serif);min-width:4.2em;font-variant-numeric:lining-nums}
+.t-track{position:relative;padding-top:6px}
+.t-track input{width:100%;-webkit-appearance:none;appearance:none;height:8px;border-radius:99px;background:linear-gradient(90deg,var(--gold-l) var(--p,27%),rgba(255,255,255,.16) var(--p,27%));outline:none;cursor:pointer}
+.t-track input::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#f1dfc2 45%,var(--gold));box-shadow:0 4px 14px rgba(0,0,0,.4),0 0 0 6px rgba(227,201,164,.18);transition:transform .2s}
+.t-track input::-moz-range-thumb{width:30px;height:30px;border:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#f1dfc2 45%,var(--gold));box-shadow:0 4px 14px rgba(0,0,0,.4)}
+.t-track input:hover::-webkit-slider-thumb{transform:scale(1.12)}
+.t-ticks{position:relative;height:16px;margin:12px 15px 0;font-size:12.5px;color:#cdb4bf}
+.t-ticks span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
+.t-count{text-align:right;font-size:15px;color:#e2cfd6;min-width:9em}
+.t-count b{display:block;font:500 34px/1 var(--serif);color:var(--gold-l)}
+.qtime{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:22px;font-size:15px;color:var(--mute)}
+.qtime a{padding:7px 14px;border-radius:99px;border:1.5px dashed var(--gold-l);text-decoration:none;font-weight:600;color:var(--plum);transition:all .25s}
+.qtime a:hover{background:var(--plum);border-color:var(--plum);border-style:solid;color:#fff}
+.tbar{display:block;height:4px;border-radius:99px;background:var(--bg2);margin-top:14px;overflow:hidden}
+.tbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--gold-l),var(--gold))}
+.morecard{align-self:stretch;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:26px 24px;border-radius:var(--r);background:var(--rose);border:1px dashed var(--gold);text-decoration:none;transition:transform .3s,background .3s}
+.morecard:hover{transform:translateY(-4px);background:#ecd3d6}
+.morecard b{font:500 26px/1.1 var(--serif);color:var(--plum-dd)}
+.morecard span{color:#5a4450;font-size:15px}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:start}
 .tcard{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px 24px 22px;transition:transform .3s,box-shadow .3s,border-color .3s;animation:fadeup .5s both}
 .tcard:hover{transform:translateY(-4px);box-shadow:0 20px 40px -18px rgba(58,16,40,.28);border-color:var(--gold-l)}
@@ -345,8 +361,13 @@ footer .fl img{width:34px;height:34px;filter:brightness(0) invert(1);opacity:.8}
   .play{width:70px;height:70px;margin:-35px 0 0 -35px}
   .sec{padding:72px 0}
   .grid,.pk{grid-template-columns:1fr}
-  .goals{padding:14px;gap:6px}
-  .goal{padding:7px 12px;font-size:14px}
+  .qtime > span{flex-basis:100%}
+  .qtime a{flex:1;text-align:center;padding:8px 6px}
+  .t-ticks span:nth-child(2){display:none}
+  .timer{grid-template-columns:1fr auto;gap:18px 14px;padding:20px}
+  .t-track{grid-column:1/-1;grid-row:2}
+  .t-read b{font-size:38px}
+  .t-count b{font-size:28px}
   .tcard p{min-height:0}
   .eff{grid-template-columns:1fr}
   .calc-l,.calc-r,.book-l,.book-r,.box{padding:26px 22px}
@@ -392,7 +413,7 @@ footer .fl img{width:34px;height:34px;filter:brightness(0) invert(1);opacity:.8}
 <section class="hero">
   <div class="wrap hg">
     <div>
-      <span class="kicker"><span data-l="de">Beauty-Salon im Säntispark</span><span data-l="en">Beauty salon at Säntispark</span></span>
+      <span class="kicker"><span data-l="de">Ihre Ich‑Zeit im Säntispark</span><span data-l="en">Your me‑time at Säntispark</span></span>
       <h1>Follow your <em>original</em> beauty.</h1>
       <p class="lead" data-l="de">Gesichtsbehandlungen, Hände &amp; Füsse, Waxing und <b>Endospheres®&nbsp;Therapie</b> – für Sie, für Ihn und für zwei. Alle Behandlungen mit Preisen auf einen Blick.</p>
       <p class="lead" data-l="en">Facials, hands &amp; feet, waxing and <b>Endospheres®&nbsp;therapy</b> – for her, for him and for two. Every treatment with its price, all in one place.</p>
@@ -400,6 +421,8 @@ footer .fl img{width:34px;height:34px;filter:brightness(0) invert(1);opacity:.8}
         <a class="btn btn-p" href="#termin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg><span data-l="de">Termin anfragen</span><span data-l="en">Book a visit</span></a>
         <a class="btn btn-o" href="#behandlungen"><span data-l="de">Behandlungen &amp; Preise</span><span data-l="en">Treatments &amp; prices</span></a>
       </div>
+      <div class="qtime"><span data-l="de">Ich habe heute</span><span data-l="en">Today I have</span>
+        <a href="#behandlungen" data-t="30">30 Min.</a><a href="#behandlungen" data-t="60"><span data-l="de">1 Std.</span><span data-l="en">1 hr</span></a><a href="#behandlungen" data-t="120"><span data-l="de">2 Std.</span><span data-l="en">2 hrs</span></a><a href="#behandlungen" data-t="180"><span data-l="de">3 Std.</span><span data-l="en">3 hrs</span></a></div>
     </div>
     <div class="video-wrap">
       <div class="video" id="video">
@@ -424,13 +447,20 @@ footer .fl img{width:34px;height:34px;filter:brightness(0) invert(1);opacity:.8}
   <div class="wrap">
     <div class="sec-h">
       <span class="kicker"><span data-l="de">Behandlungen &amp; Preise</span><span data-l="en">Treatments &amp; prices</span></span>
-      <h2 data-l="de">Was wünschen Sie sich <em>heute?</em></h2>
-      <h2 data-l="en">What would you like <em>today?</em></h2>
-      <p data-l="de">Wählen Sie, für wen – oder einfach Ihren Wunsch. Bei jeder Behandlung sehen Sie Dauer, Preis und jeden Schritt.</p>
-      <p data-l="en">Choose who it is for – or simply what you wish for. Every treatment shows its length, its price and each step.</p>
+      <h2 data-l="de">Wie viel Ich‑Zeit haben Sie <em>heute?</em></h2>
+      <h2 data-l="en">How much me‑time do you have <em>today?</em></h2>
+      <p data-l="de">Vor der Bäderwelt, nach dem Einkauf oder in der Mittagspause: Stellen Sie Ihre freie Zeit ein – wir zeigen, was hineinpasst. Mit Preis und jedem Schritt.</p>
+      <p data-l="en">Before the pools, after shopping or in your lunch break: set the time you have – we show what fits. With the price and every step.</p>
     </div>
     <div class="tabs" role="tablist" id="tabs"></div>
-    <div class="goals" id="goals"><span><span data-l="de">Ihr Wunsch</span><span data-l="en">Your wish</span></span></div>
+    <div class="timer">
+      <div class="t-read"><small data-l="de">Ich habe</small><small data-l="en">I have</small><b id="tVal">1 Std.</b></div>
+      <div class="t-track">
+        <input type="range" id="tRange" min="15" max="180" step="15" value="60" aria-label="Freie Zeit in Minuten / Free time in minutes">
+        <div class="t-ticks"><span style="left:0;transform:none">15′</span><span style="left:9.1%">30′</span><span style="left:27.3%">1 h</span><span style="left:45.5%">1½ h</span><span style="left:63.6%">2 h</span><span style="left:100%;transform:translateX(-100%)">3 h</span></div>
+      </div>
+      <div class="t-count" id="tCount"></div>
+    </div>
     <div class="grid" id="grid" aria-live="polite"></div>
     <div class="brands"><span data-l="de">Wir arbeiten mit</span><span data-l="en">We work with</span><b>NANNIC®</b><b>OPI®</b><b>GLO®</b><b>ENDOSPHERES®</b></div>
   </div>
@@ -589,11 +619,6 @@ footer .fl img{width:34px;height:34px;filter:brightness(0) invert(1);opacity:.8}
       <div class="sec-h" style="margin:0">
         <p data-l="de">Wir glauben an die Kraft der Natur und der Selbstpflege. In unseren hellen Räumen gleich neben der Bäderwelt des Säntisparks nehmen wir uns Zeit für jeden Gast – für Haut, Kopf und Seele.</p>
         <p data-l="en">We believe in the power of nature and self-care. In our bright rooms right next to the Säntispark pools, we take time for every guest – for skin, mind and soul.</p>
-      </div>
-      <div class="vals">
-        <div class="val"><span class="no">01</span><div><b data-l="de">Zeit für jeden Gast</b><b data-l="en">Time for every guest</b><span data-l="de">Jede Behandlung beginnt mit einer Analyse Ihrer Haut.</span><span data-l="en">Every treatment starts with an analysis of your skin.</span></div></div>
-        <div class="val"><span class="no">02</span><div><b>Natural &amp; Organic Cosmetics</b><span data-l="de">Ausgesuchte Produkte mit hochwertigen Wirkstoffen.</span><span data-l="en">Carefully chosen products with high-quality active ingredients.</span></div></div>
-        <div class="val"><span class="no">03</span><div><b data-l="de">Für Sie, für Ihn, für zwei</b><b data-l="en">For her, for him, for two</b><span data-l="de">Eigene Behandlungen für Männer – und Auszeiten zu zweit.</span><span data-l="en">Dedicated treatments for men – and time out for two.</span></div></div>
       </div>
     </div>
   </div>
@@ -767,23 +792,24 @@ const STEP={
  footbath:['Fussbad','Foot bath'],nails:['Nägel schneiden & feilen','Nail cutting & filing'],cuticle:['Häutchen behandeln','Cuticle care'],footMassage:['Fussmassage','Foot massage']
 };
 const AUD={all:['Alle','All'],sie:['Für Sie','For her'],ihn:['Für Ihn','For him'],two:['Zu zweit','For two'],endo:['Endospheres®','Endospheres®']};
-const GOAL={fresh:['Frische, klare Haut','Fresh, clear skin'],clear:['Unreine Haut','Blemished skin'],age:['Falten & Spannkraft','Wrinkles & firmness'],lash:['Wimpern, Brauen, Make-up','Lashes, brows, make-up'],hands:['Hände & Füsse','Hands & feet'],wax:['Glatte Haut · Waxing','Smooth skin · waxing'],body:['Leichte Beine, straffer Körper','Light legs, firm body'],two:['Zeit zu zweit','Time for two']};
 const i=a=>a[L==='de'?0:1];
 const chf=v=>'CHF '+String(v).replace(/\B(?=(\d{3})+(?!\d))/g,'’');
-let aud='all',goal=null,showAll=false;
+let aud='all',tmax=60,showAll=false;
 
 function renderTabs(){
   $('#tabs').innerHTML=Object.keys(AUD).map(k=>{const c=k==='all'?T.length:T.filter(t=>t.a===k).length;return `<button class="tab" role="tab" data-a="${k}" aria-selected="${k===aud}">${i(AUD[k])}<small>${c}</small></button>`}).join('');
   $$('#tabs .tab').forEach(b=>b.onclick=()=>{aud=b.dataset.a;showAll=false;renderTabs();renderGrid()});
-  const g=$('#goals');g.querySelectorAll('.goal').forEach(e=>e.remove());
-  Object.keys(GOAL).forEach(k=>{const b=document.createElement('button');b.type='button';b.className='goal';b.setAttribute('aria-pressed',k===goal);b.textContent=i(GOAL[k]);b.onclick=()=>{goal=goal===k?null:k;showAll=false;renderTabs();renderGrid()};g.appendChild(b)});
 }
 const clock='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
 function renderGrid(){
-  const list=T.filter(t=>(aud==='all'||t.a===aud)&&(!goal||t.g.includes(goal)));
-  if(!list.length){$('#grid').innerHTML=`<div class="empty">${L==='de'?'Für diese Auswahl gibt es hier nichts – wählen Sie «Alle».':'Nothing for this combination – choose «All».'}</div>`;return}
+  const list=T.filter(t=>(aud==='all'||t.a===aud)&&t.d<=tmax).sort((a,b)=>b.d-a.d||a.p-b.p);
+  const fmt=m=>m<60?m+(L==='de'?' Min.':' min'):(m%60?(L==='de'?(m/60|0)+',5 Std.':(m/60|0)+'.5 hrs'):(L==='de'?m/60+' Std.':m/60+(m===60?' hr':' hrs')));
+  $('#tVal').textContent=(tmax>=180?(L==='de'?'3 Std.+':'3 hrs+'):fmt(tmax));
+  $('#tRange').style.setProperty('--p',((tmax-15)/165*100)+'%');
+  $('#tCount').innerHTML=`<b>${list.length}</b>${L==='de'?(list.length===1?'Behandlung passt':'Behandlungen passen'):(list.length===1?'treatment fits':'treatments fit')}`;
+  if(!list.length){$('#grid').innerHTML=`<div class="empty">${L==='de'?'Dafür ist die Zeit etwas knapp – schieben Sie den Regler weiter.':'That\u2019s a little short – move the slider further.'}</div>`;return}
   const MX=innerWidth<640?5:9;const lim=(showAll||list.length<=MX)?list:list.slice(0,MX);
-  $('#grid').innerHTML=lim.map((t,n)=>{
+  $('#grid').innerHTML=(tmax>=120?`<a class="morecard" href="#pakete"><b>${L==='de'?'Zwei, drei Stunden frei?':'Two or three hours free?'}</b><span>${L==='de'?'Dann passen unsere Pakete Bronze, Gold und Diamond – mehrere Behandlungen am Stück.':'Then our Bronze, Gold and Diamond packages fit – several treatments in one go.'}</span></a>`:'')+lim.map((t,n)=>{
     const from=t.ab?`<small>${L==='de'?'ab':'from'}</small>`:'';
     const dur=(t.dab?(L==='de'?'ab ':'from '):'')+t.d+(L==='de'?' Min.':' min');
     let det='';
@@ -791,7 +817,7 @@ function renderGrid(){
     if(t.l) det=`<ul class="plist">${t.l.map(r=>`<li><span>${L==='de'?r[0]:r[1]}</span><b>${r[3]?(L==='de'?'ab ':'from '):''}${chf(r[2])}</b></li>`).join('')}</ul>`;
     const moreLbl=t.s?(L==='de'?'Ablauf ansehen':'See the steps'):(L==='de'?'Alle Preise':'All prices');
     return `<article class="tcard" style="animation-delay:${Math.min(n,8)*40}ms"><span class="tag">${i(AUD[t.a])}</span><h3>${t.n.replace('®','<sup>®</sup>')}</h3><p>${t[L]}</p>
-      <div class="tmeta"><span class="dur">${clock}${dur}</span><span class="price">${from}${chf(t.p)}</span></div>
+      <div class="tmeta"><span class="dur">${clock}${dur}</span><span class="price">${from}${chf(t.p)}</span></div><span class="tbar" title="${dur}"><i style="width:${Math.min(100,t.d/180*100)}%"></i></span>
       <div class="tact">${det?`<button type="button" class="more" aria-expanded="false">${moreLbl}</button>`:''}<button type="button" class="ask" data-pick="${t.n}">${L==='de'?'Anfragen':'Ask'}</button></div>
       ${det?`<div class="tdet"><div>${det}</div></div>`:''}</article>`}).join('')+(lim.length<list.length?`<div class="showall"><button type="button" class="btn btn-o" id="showAll">${L==='de'?`Alle ${list.length} Behandlungen anzeigen`:`Show all ${list.length} treatments`}</button></div>`:'');
   const sa=$('#showAll');if(sa)sa.onclick=()=>{showAll=true;renderGrid()};
@@ -799,6 +825,8 @@ function renderGrid(){
   $$('#grid .ask').forEach(b=>b.onclick=()=>pick(b.dataset.pick));
 }
 
+$('#tRange').addEventListener('input',e=>{tmax=+e.target.value;showAll=false;renderGrid()});
+$$('.qtime a').forEach(a=>a.addEventListener('click',()=>{tmax=+a.dataset.t;$('#tRange').value=tmax;showAll=false;renderGrid()}));
 /* ---------- Kugeln ---------- */
 $('#sgrid').innerHTML=Array.from({length:55},(_,k)=>`<span class="sp" style="--i:${(k%11)+Math.floor(k/11)*2}"></span>`).join('');
 
