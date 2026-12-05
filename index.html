@@ -14,11 +14,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Albert+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{
+:root{--night:#322124;--night2:#3b1830;--brass:#d6b48e;--brass-l:#ecd6bb;
   --bg:#faf7f5; --bg2:#f3e9eb; --card:#fffdfc;
   --plum:#5a1c3e; --plum-d:#3a1028; --plum-dd:#2a0b1d;
   --ink:#2b1823; --mute:#7a6470; --line:#eadde1;
-  --gold:#a36d7b; --gold-l:#ecd5db; --rose:#f3e4e7;
+  --gold:#8a6642; --gold-l:#ecd5db; --rose:#f3e4e7;
   --serif:'Bodoni Moda',Georgia,serif; --sans:'Albert Sans',system-ui,-apple-system,sans-serif;
   --r:18px; --hdr:74px;
 }
@@ -39,8 +39,13 @@ html[data-lang="de"] [data-l="en"],html[data-lang="en"] [data-l="de"]{display:no
 .draftbar:hover{background:#ecdbdf}
 
 /* Header */
-.hdr{position:sticky;top:0;z-index:60;background:rgba(250,246,241,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:transform .55s cubic-bezier(.4,0,.2,1),border-color .3s,box-shadow .3s}
-.hdr.scrolled{border-color:transparent;box-shadow:0 6px 24px rgba(58,16,40,.06)}
+.hdr{position:sticky;top:0;z-index:60;background:rgba(46,30,33,.95);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:transform .55s cubic-bezier(.4,0,.2,1),border-color .3s,box-shadow .3s}
+.hdr.scrolled{border-color:transparent;box-shadow:0 6px 24px rgba(26,8,18,.25)}
+.hdr .logo b{color:#f6e9ec;letter-spacing:.32em;font-weight:500}.hdr .logo small{color:var(--brass)}
+.hdr .nav a{color:#eadbe0;font-weight:400;letter-spacing:.04em}.hdr .nav a:hover{background:rgba(255,255,255,.08);color:#fff}
+.hdr .hdr-ig{border-color:rgba(201,162,126,.45);color:var(--brass-l)}.hdr .hdr-ig:hover{background:var(--brass);color:var(--night)}
+.hdr .lang{border-color:rgba(201,162,126,.45)}.hdr .lang button{color:#cdb9c1}.hdr .lang button[aria-pressed="true"]{background:var(--brass);color:var(--night)}.hdr .lang button:hover:not([aria-pressed="true"]){background:rgba(255,255,255,.08);color:#fff}
+.hdr .btn-p{background:linear-gradient(135deg,#d9b893,#b88d68);color:var(--night);box-shadow:0 8px 22px rgba(0,0,0,.25)}.hdr .btn-p:hover{background:linear-gradient(135deg,#e6cdb2,#c9a27e);color:var(--night)}
 .hdr.hide{transform:translateY(-105%)}
 .hdr .wrap{display:flex;align-items:center;gap:22px;height:var(--hdr)}
 .logo{display:flex;align-items:center;gap:11px;text-decoration:none;flex-shrink:0}
@@ -72,8 +77,32 @@ html[data-lang="de"] [data-l="en"],html[data-lang="en"] [data-l="de"]{display:no
 .hdr .btn{padding:11px 20px;font-size:14.5px}
 
 /* Hero */
-.hero{position:relative;padding:34px 0 40px;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(90,28,62,.13) 1.4px,transparent 1.6px);background-size:22px 22px;mask-image:linear-gradient(115deg,transparent 35%,#000 75%);-webkit-mask-image:linear-gradient(115deg,transparent 35%,#000 75%);pointer-events:none}
+.hero{position:relative;padding:56px 0 0;overflow:hidden;background:var(--night) url(img/hero-scene.webp) right center/cover no-repeat;color:#f3e6ea}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--night) 0%,rgba(50,33,36,.97) 36%,rgba(50,33,36,.6) 46%,rgba(50,33,36,.15) 56%,rgba(50,33,36,0) 64%);pointer-events:none}
+.hero .kicker{color:var(--brass)}
+.hero h1{color:#fbf1f3}
+.hero h1 em{color:var(--brass-l)}
+.hero h1 em::after{background:rgba(201,162,126,.35)}
+.hero .lead{color:#e3d0d7}
+.hero .lead b{color:#fff}
+.hero .dialcard{background:rgba(255,255,255,.05);border:1px solid rgba(201,162,126,.35);box-shadow:none;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.hero .btn-p{background:linear-gradient(135deg,#d9b893,#b88d68);color:var(--night);box-shadow:0 10px 26px rgba(0,0,0,.3)}
+.hero .btn-p:hover{background:linear-gradient(135deg,#e6cdb2,#c9a27e);color:var(--night)}
+.hero-line{display:block;width:64px;height:1px;background:var(--brass);margin:22px 0 0}
+.hero .video-wrap{background:rgba(255,255,255,.08);border:1px solid rgba(201,162,126,.4);box-shadow:0 40px 80px -30px rgba(0,0,0,.6);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.hero-r{justify-content:center}
+.hero-strip{position:relative;margin-top:48px;border-top:1px solid rgba(201,162,126,.3);background:linear-gradient(90deg,rgba(50,33,36,.9),rgba(50,33,36,.6) 60%,rgba(50,33,36,.45))}
+.hero-strip .facts{margin:0;grid-template-columns:repeat(3,1fr);gap:0}
+.hero-strip .fact{background:transparent;border:0;border-radius:0;padding:22px 24px;color:#eadbe0;border-left:1px solid rgba(201,162,126,.22)}
+.hero-strip .fact:first-child{border-left:0;padding-left:0}
+.hero-strip .fact:hover{transform:none;box-shadow:none;background:rgba(255,255,255,.05)}
+.hero-strip .fact .ic{background:transparent;border:1px solid rgba(201,162,126,.45);color:var(--brass-l);border-radius:50%}
+.hero-strip .fact b{color:#fbf1f3}
+.hero-strip .fact span{color:#cdb9c1}
+@media (max-width:960px){.hero::before{background:linear-gradient(180deg,rgba(50,33,36,.95) 0%,rgba(50,33,36,.88) 60%,rgba(50,33,36,.72) 100%)}.hero-strip{margin-top:36px}.hero-strip .facts{grid-template-columns:1fr}.hero-strip .fact{border-left:0;border-top:1px solid rgba(201,162,126,.22);padding:16px 0}.hero-strip .fact:first-child{border-top:0}}
+@media (max-width:960px){.hero{background-size:150% auto;background-position:80% top;padding-top:min(62vw,420px)}.hero::before{background:linear-gradient(180deg,rgba(50,33,36,0) 0,rgba(50,33,36,0) min(30vw,200px),rgba(50,33,36,.85) min(66vw,440px),var(--night) min(80vw,520px))}}
+@media (max-width:640px){.hero{background-size:190% auto;background-position:78% top;padding-top:66vw}.hero::before{background:linear-gradient(180deg,rgba(50,33,36,0) 0,rgba(50,33,36,0) 34vw,rgba(50,33,36,.9) 80vw,var(--night) 100vw)}}
+.hdr .logo img{background:#f4e6e9;border-radius:50%;padding:4px}
 .hero .wrap.hg{position:relative;display:grid;grid-template-columns:1fr 1.08fr;gap:56px;align-items:center}
 .kicker{display:inline-flex;align-items:center;gap:10px;font:600 13px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
 .kicker::before{content:"";width:28px;height:1.5px;background:currentColor}
@@ -587,7 +616,7 @@ footer{background:linear-gradient(180deg,transparent 0,rgba(243,233,235,.95) 90p
   .hdr .btn{display:none}
   .logo small{display:none}
   .logo b{font-size:13px;letter-spacing:.18em}
-  .hero{padding:34px 0 30px}
+  .hero{padding:66vw 0 0}
   .lead{font-size:17px}
   .hero-cta .btn{flex:1}
   .play{width:70px;height:70px;margin:-35px 0 0 -35px}
@@ -669,6 +698,7 @@ footer{background:linear-gradient(180deg,transparent 0,rgba(243,233,235,.95) 90p
       <h1>Follow your <em>original</em> beauty.</h1>
       <p class="lead" data-l="de">Gesichtsbehandlungen, Hände &amp; Füsse, Waxing und <b>Endospheres®&nbsp;Therapie</b> – für Frauen, für Männer und für Paare.<br>Alle Behandlungen mit Preisen auf einen Blick.</p>
       <p class="lead" data-l="en">Facials, hands &amp; feet, waxing and <b>Endospheres®&nbsp;therapy</b> – for women, for men and for couples.<br>Every treatment with its price, all in one place.</p>
+      <span class="hero-line" aria-hidden="true"></span>
       <div class="dialcard" id="heroTimer">
         <div class="dial" id="dial">
           <svg viewBox="0 0 260 260" aria-hidden="true">
@@ -701,13 +731,15 @@ footer{background:linear-gradient(180deg,transparent 0,rgba(243,233,235,.95) 90p
         </button>
       </div>
     </div>
+    </div>
+    </div>
+  </div>
+  <div class="hero-strip"><div class="wrap">
     <div class="facts">
       <a class="fact" href="#besuch"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span><b><span data-l="de">Säntispark, 1. OG</span><span data-l="en">Säntispark, 1st floor</span></b><span data-l="de">Richtung Bäderwelt</span><span data-l="en">Towards the Bäderwelt (pools)</span></span></a>
       <a class="fact" href="#besuch"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><b id="factStatus">&nbsp;</b><span data-l="de">Mo–Mi 9–19 · Do/Fr 9–20 · Sa&nbsp;9–17</span><span data-l="en">Mon–Wed 09:00–19:00 · Thu/Fri until 20:00 · Sat until&nbsp;17:00</span></span></a>
       <a class="fact" href="#behandlungen"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></span><span><b><span data-l="de">Transparente Preise</span><span data-l="en">All prices upfront</span></b><span data-l="de">26 Behandlungen, ab CHF 15</span><span data-l="en">26 treatments, from CHF 15</span></span></a>
-    </div>
-    </div>
-  </div>
+  </div></div>
 </section>
 
 <section class="sec menu" id="behandlungen">
