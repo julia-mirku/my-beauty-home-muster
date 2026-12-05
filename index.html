@@ -24,7 +24,7 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{font:400 17px/1.6 var(--sans);color:var(--ink);background:var(--bg);overflow-x:hidden}
+body{font:400 17px/1.6 var(--sans);color:var(--ink);overflow-x:hidden;background-color:var(--bg);background-image:repeating-linear-gradient(135deg,rgba(90,28,62,.018) 0 1px,transparent 1px 7px),radial-gradient(900px 700px at 0% 4%,rgba(236,213,219,.75),transparent 70%),radial-gradient(800px 700px at 100% 20%,rgba(90,28,62,.07),transparent 70%),radial-gradient(1000px 800px at 0% 42%,rgba(236,213,219,.65),transparent 70%),radial-gradient(900px 700px at 100% 62%,rgba(236,213,219,.7),transparent 70%),radial-gradient(900px 700px at 0% 82%,rgba(90,28,62,.06),transparent 70%),linear-gradient(180deg,#faf7f5 0%,#f6edef 35%,#faf6f5 60%,#f5eaed 100%)}
 img{display:block;max-width:100%}
 a{color:inherit}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
@@ -124,7 +124,7 @@ h3 em{font-style:normal}
 .sec-h p{margin-top:16px;font-size:18px;color:#5a4450}
 
 /* Menü */
-.menu{background:var(--bg)}
+.menu{background:transparent}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
 .tab{padding:11px 20px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);font-weight:600;font-size:15px;transition:all .25s}
 .tab:hover{border-color:var(--plum);color:var(--plum)}
@@ -190,6 +190,63 @@ h2 sup,h3 sup{font-size:.42em;vertical-align:.95em;line-height:0;margin-left:1px
 .brands b{font:600 15px/1 var(--sans);letter-spacing:.2em;color:var(--plum-d);opacity:.8;transition:opacity .2s,color .2s}
 .brands b:hover{opacity:1;color:var(--gold)}
 
+
+/* Behandlungen als Büchlein */
+.bk{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);border-radius:24px;background:var(--card);border:1px solid var(--line);box-shadow:0 30px 60px -34px rgba(58,16,40,.35);overflow:hidden}
+.bk-toc{position:relative;background:linear-gradient(90deg,#fbf6f7,#f6ecef);box-shadow:inset -22px 0 26px -24px rgba(58,16,40,.35)}
+.bk-in{position:absolute;inset:0;display:flex;flex-direction:column;padding:26px 14px 18px 24px}
+.bk-toc-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:0 10px 12px 0;border-bottom:1px solid var(--line);font:inherit;width:100%;text-align:left;cursor:default}
+.bk-toc-h b{font:500 24px/1 var(--serif);color:var(--plum-dd)}
+.bk-toc-h small{font-size:13.5px;color:var(--mute)}
+.bk-toc ol{list-style:none;counter-reset:bk;flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;margin-top:8px;padding-right:8px;scrollbar-width:thin}
+.bk-toc li{counter-increment:bk}
+.bk-toc li button{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:6px;align-items:baseline;width:100%;padding:9px 10px;border-radius:12px;text-align:left;transition:background .25s,color .25s,transform .25s}
+.bk-toc li button::before{content:counter(bk,decimal-leading-zero);font:600 12px/1 var(--sans);color:var(--gold)}
+.bk-toc li button span{font-weight:600;color:var(--plum-dd);font-size:15px;line-height:1.3}
+.bk-toc li button em{font-style:normal;font-size:13px;color:var(--mute);white-space:nowrap}
+.bk-toc li button:hover,.bk-toc li button:active{background:var(--rose);transform:translateX(3px)}
+.bk-toc li button[aria-current="true"]{background:var(--plum)}
+.bk-toc li button[aria-current="true"] span,.bk-toc li button[aria-current="true"] em,.bk-toc li button[aria-current="true"]::before{color:#fff}
+.bk-page{position:relative;display:flex;flex-direction:column;min-height:500px;padding:30px 34px 24px;box-shadow:inset 24px 0 28px -26px rgba(58,16,40,.3);touch-action:pan-y}
+.bk-page.tn{animation:bkN .45s cubic-bezier(.2,.7,.2,1)}
+.bk-page.tp{animation:bkP .45s cubic-bezier(.2,.7,.2,1)}
+@keyframes bkN{from{opacity:0;transform:perspective(1400px) rotateY(-10deg) translateX(26px);transform-origin:left center}to{opacity:1;transform:none}}
+@keyframes bkP{from{opacity:0;transform:perspective(1400px) rotateY(10deg) translateX(-26px);transform-origin:right center}to{opacity:1;transform:none}}
+.bk-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.bk-top .tag{font:600 11.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.bk-no{font:600 13px/1 var(--sans);color:var(--mute);letter-spacing:.06em}
+.bk-page h3{font:500 clamp(30px,3vw,40px)/1.05 var(--serif);color:var(--plum-dd);margin:12px 0 10px}
+.bk-page>p{color:#5a4450;font-size:16.5px}
+.bk-page .tmeta{margin-top:16px}
+.bk-det{flex:1;margin-top:6px}
+.bk-det h4{margin-top:16px;font:600 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.bk-det .steps{display:grid;grid-template-columns:1fr 1fr;column-gap:18px;margin-top:10px}
+.bk-det .plist{margin-top:8px}
+.bk-foot{display:grid;grid-template-columns:48px 1fr 48px;gap:10px;align-items:center;margin-top:20px}
+.bk-arr{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;color:var(--plum);font-size:22px;transition:background .25s,border-color .25s,color .25s,transform .25s}
+.bk-arr:hover:not(:disabled),.bk-arr:active:not(:disabled){background:var(--plum);border-color:var(--plum);color:#fff;transform:scale(1.06)}
+.bk-arr:disabled{opacity:.35;cursor:default}
+.bk-arr svg{width:20px;height:20px}
+.bk-foot .ask{border:0;padding:14px;border-radius:99px;background:var(--plum);color:#fff;font-weight:600;transition:background .25s,transform .25s}
+.bk-foot .ask:hover{background:var(--plum-d);transform:translateY(-2px)}
+.bk-pk{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;margin-top:16px;padding:16px 22px;border-radius:18px;background:var(--rose);text-decoration:none;color:#5a4450;font-size:15px;transition:background .25s,transform .25s}
+.bk-pk b{font:500 21px/1.1 var(--serif);color:var(--plum-dd)}
+.bk-pk:hover,.bk-pk:active{background:#ecd3d9;transform:translateY(-2px)}
+#grid{display:block}
+@media (max-width:1100px){.bk-toc li button{grid-template-columns:28px minmax(0,1fr);row-gap:2px}.bk-toc li button em{grid-column:2}}
+@media (max-width:960px){.bk-page{min-height:600px;padding:26px 24px 22px}.bk-det .steps{grid-template-columns:1fr}}
+@media (max-width:640px){
+  .bk{grid-template-columns:1fr}
+  .bk-toc{box-shadow:none;border-bottom:1px solid var(--line)}
+  .bk-in{position:static;padding:14px 16px}
+  .bk-toc-h{cursor:pointer;padding:6px 0;border:0}
+  .bk-toc-h::after{content:"";width:9px;height:9px;border-right:2px solid var(--plum);border-bottom:2px solid var(--plum);transform:rotate(45deg);margin-left:auto;align-self:center;transition:transform .25s}
+  .bk-toc.open .bk-toc-h::after{transform:rotate(-135deg)}
+  .bk-toc ol{display:none;max-height:320px}
+  .bk-toc.open ol{display:block}
+  .bk-page{min-height:0;padding:22px 20px 20px;box-shadow:none}
+}
+
 /* Ich-Zeit-Uhr */
 .dialcard{display:grid;grid-template-columns:240px minmax(0,1fr);gap:26px;align-items:center;margin:26px 0 0;padding:22px 26px 22px 22px;border-radius:26px;background:var(--plum);color:#fff;box-shadow:0 24px 50px -24px rgba(42,11,29,.6)}
 .dial{position:relative;width:240px;height:240px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
@@ -227,7 +284,7 @@ h2 sup,h3 sup{font-size:.42em;vertical-align:.95em;line-height:0;margin-left:1px
 @container (max-width:545px){.dialcard{grid-template-columns:190px minmax(0,1fr);gap:18px;padding:18px 20px 18px 16px}.dial{width:190px;height:190px}.dial-c small{font-size:9.5px;margin-bottom:5px}.dial-c b{font-size:23px}.dial-side .t-count{font-size:14px}.dial-side .t-count b{font-size:28px;margin-right:6px}.dial-fit{margin-top:10px;gap:6px}.dial-fit li a{font-size:13.5px;padding:7px 10px}.dial-fit li em{font-size:12.5px}.dial-open{font-size:12.5px}}
 
 /* Endospheres */
-.endo{background:var(--bg);color:var(--ink);position:relative;overflow:hidden}
+.endo{background:transparent;color:var(--ink);position:relative;overflow:hidden}
 .endo h2{color:var(--plum-dd)}
 .endo h2 em{color:var(--plum)}
 .endo .sec-h p{color:#5a4450}
@@ -284,6 +341,19 @@ h2 sup,h3 sup{font-size:.42em;vertical-align:.95em;line-height:0;margin-left:1px
 .etable tr{transition:background .2s}
 .etable tbody tr:hover{background:rgba(242,223,224,.4)}
 .etable small{display:block;color:var(--gold);font-weight:500;font-size:12px}
+
+
+.endo-top{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:stretch}
+.endo-top>div:first-child{display:flex;flex-direction:column;justify-content:center}
+.roller{display:flex;flex-direction:column;gap:16px;padding:26px;border-radius:24px;background:var(--card);border:1px solid var(--line);transition:border-color .25s,box-shadow .25s}
+.roller:hover{border-color:var(--gold-l);box-shadow:0 20px 44px -26px rgba(58,16,40,.3)}
+.roller figcaption b{display:block;font:500 24px/1.15 var(--serif);color:var(--plum-dd)}
+.roller figcaption span{display:block;margin-top:4px;font-size:15px;color:#5a4450}
+.roll{display:flex;align-items:center;gap:8px;padding:14px 12px;border-radius:999px;background:linear-gradient(180deg,#f7eef1,#efe1e6);box-shadow:inset 0 2px 8px rgba(58,16,40,.12);cursor:pointer}
+.roll-ax{flex:none;width:10px;height:46%;border-radius:6px;background:linear-gradient(180deg,#d9c6ce,#a8939f)}
+.roll .sgrid{flex:1;gap:5px}
+.roller .sp-hint{margin-top:0}
+.roller .estats{margin-top:0}
 
 /* Abo-Rechner */
 .calc{margin-top:80px;display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:24px;overflow:hidden;background:var(--card);border:1px solid var(--line);color:var(--ink)}
@@ -352,7 +422,7 @@ h2 sup,h3 sup{font-size:.42em;vertical-align:.95em;line-height:0;margin-left:1px
 .val span{font-size:15px;color:#5a4450}
 
 /* Besuch */
-.visit{background:var(--bg)}
+.visit{background:transparent}
 .vgrid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
 .box{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:32px}
 .box h3{font:500 28px/1.1 var(--serif);color:var(--plum-dd);margin-bottom:18px}
@@ -436,6 +506,18 @@ footer .wrap>div:last-child a{display:inline-block;padding:12px 4px}
 
 .mbar{display:none}
 
+
+.map-s{margin:0 0 16px;height:210px}
+.vgrid .box .hours{flex:1}
+.map-s .map-go{padding:9px 14px;font-size:13.5px}
+.map-s .map-cr{font-size:10.5px}
+.vgrid .box .way{margin:0 0 16px}
+.vgrid .box .way li{padding:9px 0}
+.contact .cbtn{padding:12px}
+.contact .cbtn b{font-size:14px}
+.book-sec .book{margin-top:0}
+.book{box-shadow:0 30px 60px -34px rgba(42,11,29,.55)}
+
 /* Hover / Tap (05.12) */
 .hours tr td{transition:background .25s,color .25s,padding .25s}
 .hours tr:hover td,.hours tr:active td{background:var(--rose);color:var(--plum)}
@@ -460,10 +542,11 @@ footer .wrap>div:last-child a{display:inline-block;padding:12px 4px}
 .map{cursor:pointer}
 .map-link{display:block;width:100%;height:100%}
 .map:hover .mpin,.map:active .mpin{transform:translate(780px,290px) scale(1.15)}
+.map-s:hover{box-shadow:0 16px 34px -20px rgba(58,16,40,.35)}
 .mpin{transition:transform .3s}
 .map:hover .mcard rect{filter:drop-shadow(0 14px 24px rgba(58,16,40,.24))}
 @media (hover:none){.tcard:active,.pcard:active,.fact:active{transform:translateY(-3px)}.chip:active,.cbtn:active,.way li:active{background:var(--rose)}.plist li:active,.etable tbody tr:active{background:rgba(242,223,224,.4)}}
-footer{background:linear-gradient(180deg,var(--bg) 0,var(--bg2) 90px)}
+footer{background:linear-gradient(180deg,transparent 0,rgba(243,233,235,.95) 90px)}
 
 @media (max-width:1100px){
   .nav{display:none}
@@ -504,6 +587,7 @@ footer{background:linear-gradient(180deg,var(--bg) 0,var(--bg2) 90px)}
   .brands{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;margin-top:28px}
   .brands>span{grid-column:1/-1}
   .estat b{font-size:28px}
+  .estat{padding:14px 12px}.estat span{font-size:13.5px;white-space:nowrap}
   .dialcard{grid-template-columns:1fr;justify-items:center;padding:22px 18px;gap:18px}
   .dial{width:240px;height:240px}
   .dial-side{width:100%}
@@ -650,23 +734,23 @@ footer{background:linear-gradient(180deg,var(--bg) 0,var(--bg2) 90px)}
           <p data-l="de">Das Herzstück ist eine Rolle mit 55 Silikonkugeln: sanfte, rhythmische Mikrovibration.<br>Nicht invasiv, nach einem festen Protokoll, entwickelt in Italien.<br>Die einzige patentierte Methode mit Compressive Microvibration®.</p>
           <p data-l="en">At its heart is a roller with 55 silicone spheres: gentle, rhythmic micro-vibration.<br>It is non-invasive, follows a set protocol and was developed in Italy.<br>The only patented method using Compressive Microvibration®.</p>
         </div>
-        <div class="sp-cap sp-cap-l"><span class="n">55</span><p data-l="de">So arbeitet die Rolle: Welle für Welle, im Takt der Mikrovibration.</p><p data-l="en">This is how the roller works: wave after wave, in the rhythm of the micro-vibration.</p></div>
         <div class="chips">
           <span class="chip" data-l="de">100 % nicht invasiv</span><span class="chip" data-l="de">Schmerzfrei</span><span class="chip" data-l="en">Pain-free</span><span class="chip" data-l="de">Klinisch getestet</span><span class="chip" data-l="en">Clinically tested</span><span class="chip" data-l="en">100% non-invasive</span>
           <span class="chip">Made in Italy</span>
           <span class="chip" data-l="de">Gesicht &amp; Körper</span><span class="chip" data-l="en">Face &amp; body</span>
           <span class="chip" data-l="de">3. Generation: Evolution</span><span class="chip" data-l="en">3rd generation: Evolution</span>
         </div>
-        <div class="estats">
-          <div class="estat"><b><span data-l="de">98,7&nbsp;%</span><span data-l="en">98.7%</span></b><span data-l="de">Behandlungserfolg</span><span data-l="en">treatment success</span></div>
-          <div class="estat"><b><span data-l="de">+86&nbsp;%</span><span data-l="en">+86%</span></b><span data-l="de">Spannkraft der Haut</span><span data-l="en">skin elasticity</span></div>
-          <small class="estat-n"><span data-l="de">Herstellerangabe</span><span data-l="en">Manufacturer’s figures</span></small>
-        </div>
       </div>
-      <div class="spheres" aria-hidden="true">
-        <div class="sgrid" id="sgrid"></div>
+      <figure class="roller">
+        <figcaption><b data-l="de">So arbeitet die Rolle</b><b data-l="en">How the roller works</b><span data-l="de">55 Silikonkugeln vibrieren im Takt – Welle für Welle.</span><span data-l="en">55 silicone spheres vibrate in rhythm – wave after wave.</span></figcaption>
+        <div class="roll" aria-hidden="true"><i class="roll-ax"></i><div class="sgrid" id="sgrid"></div><i class="roll-ax"></i></div>
         <div class="sp-hint"><span class="ms"><span data-l="de">Mit der Maus darüberfahren · Klick = eine Welle</span><span data-l="en">Move your mouse over the spheres · click to send a wave</span></span><span class="tch"><span data-l="de">Antippen = eine Welle</span><span data-l="en">Tap for a wave</span></span></div>
-      </div>
+          <div class="estats">
+            <div class="estat"><b><span data-l="de">98,7&nbsp;%</span><span data-l="en">98.7%</span></b><span data-l="de">Behandlungserfolg</span><span data-l="en">treatment success</span></div>
+            <div class="estat"><b><span data-l="de">+86&nbsp;%</span><span data-l="en">+86%</span></b><span data-l="de">Spannkraft der Haut</span><span data-l="en">skin elasticity</span></div>
+            <small class="estat-n"><span data-l="de">Herstellerangabe</span><span data-l="en">Manufacturer’s figures</span></small>
+          </div>
+      </figure>
     </div>
 
     <div class="etabs" role="tablist" id="etabs">
@@ -805,6 +889,32 @@ footer{background:linear-gradient(180deg,var(--bg) 0,var(--bg2) 90px)}
   </div>
 </section>
 
+<section class="sec book-sec">
+  <div class="wrap">
+    <div class="book" id="termin">
+      <div class="book-l">
+        <h3 data-l="de">Termin <em>anfragen</em></h3>
+        <h3 data-l="en">Ask for an <em>appointment</em></h3>
+        <p data-l="de">Wählen Sie Behandlung und Wunschtag – Ihre Anfrage geht direkt per WhatsApp oder E-Mail an uns.<br>Wir melden uns mit einem passenden Termin.</p>
+        <p data-l="en">Choose a treatment and your preferred day – your request goes straight to us by WhatsApp or email.<br>We’ll reply with a time that suits you.</p>
+        <div class="book-c">
+          <a href="tel:+41713111818"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span><small><span data-l="de">Lieber anrufen?</span><span data-l="en">Prefer to call?</span></small><b>071 311 18 18</b></span></a>
+          <a href="https://wa.me/41798875555" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg><span><small>WhatsApp</small><b>079 887 55 55</b></span></a>
+        </div>
+      </div>
+      <form class="book-r" id="bookForm" onsubmit="return false">
+        <div class="f"><label for="bTreat"><span data-l="de">Behandlung</span><span data-l="en">Treatment</span></label><select id="bTreat"></select></div>
+        <div class="f"><label><span data-l="de">Wunschtag</span><span data-l="en">Preferred day</span></label><div class="days" id="bDays"></div></div>
+        <div class="f"><label for="bName"><span data-l="de">Ihr Name</span><span data-l="en">Your name</span></label><input id="bName" type="text" autocomplete="name" placeholder="Vorname Nachname"></div>
+        <div class="acts">
+          <button type="button" class="btn btn-g" id="bWa"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg><span data-l="de">Per WhatsApp senden</span><span data-l="en">Send via WhatsApp</span></button>
+          <button type="button" class="btn btn-o" id="bMail" style="border-color:rgba(255,255,255,.4);color:#fff"><span data-l="de">Per E-Mail</span><span data-l="en">By email</span></button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
 <section class="sec visit" id="besuch">
   <div class="wrap">
     <div class="sec-h">
@@ -825,20 +935,7 @@ footer{background:linear-gradient(180deg,var(--bg) 0,var(--bg2) 90px)}
       </div>
       <div class="box">
         <h3 data-l="de">Weg &amp; Kontakt</h3><h3 data-l="en">Directions &amp; contact</h3>
-        <ol class="way">
-          <li><i>1</i><div><b>Säntispark Abtwil</b><span>Wiesenbachstrasse&nbsp;9, 9030&nbsp;Abtwil</span></div></li>
-          <li><i>2</i><div><b data-l="de">1. Obergeschoss</b><b data-l="en">1st floor</b><span data-l="de">Im Säntispark</span><span data-l="en">Inside Säntispark</span></div></li>
-          <li><i>3</i><div><b data-l="de">Richtung Bäderwelt</b><b data-l="en">Towards the Bäderwelt (pools)</b><span data-l="de">Dort sind wir – willkommen!</span><span data-l="en">That's where we are – welcome!</span></div></li>
-        </ol>
-        <div class="contact">
-          <a class="cbtn" href="tel:+41713111818"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span><small data-l="de">Salon</small><small data-l="en">Salon</small><b>071 311 18 18</b></span></a>
-          <a class="cbtn" href="https://wa.me/41798875555" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.7.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg><span><small>WhatsApp</small><b>079 887 55 55</b></span></a>
-          <a class="cbtn wide" href="mailto:info@mybeautyhome.ch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="M3 6.5l9 6.5 9-6.5"/></svg><span><small><span data-l="de">E-Mail</span><span data-l="en">Email</span></small><b>info@mybeautyhome.ch</b></span></a>
-          <a class="cbtn wide" href="https://www.instagram.com/mybeautyhome_saentispark/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span><small>Instagram</small><b>@mybeautyhome_saentispark</b></span></a>
-        </div>
-      </div>
-    </div>
-    <div class="map" id="map"><a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=My+Beauty+Home,+Wiesenbachstrasse+9,+9030+Abtwil" target="_blank" rel="noopener" aria-label="In Google Maps öffnen" data-aria-en="Open in Google Maps"><svg class="msvg" viewBox="0 0 1400 620" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Karte: Säntispark, Wiesenbachstrasse 9, 9030 Abtwil" data-aria-en="Map: Säntispark, Wiesenbachstrasse 9, 9030 Abtwil">
+        <div class="map map-s" id="map"><a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=My+Beauty+Home,+Wiesenbachstrasse+9,+9030+Abtwil" target="_blank" rel="noopener" aria-label="In Google Maps öffnen" data-aria-en="Open in Google Maps"><svg class="msvg" viewBox="0 0 1400 620" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Karte: Säntispark, Wiesenbachstrasse 9, 9030 Abtwil" data-aria-en="Map: Säntispark, Wiesenbachstrasse 9, 9030 Abtwil">
 <defs><path id="st0" d="M648 209 L654 211 L656 212 L658 214 L673 224 L679 228 L683 233 L687 238 L690 245 L691 247 L692 251 L693 258 L693 272 L692 284 L692 300 L692 312 L695 325 L711 401 L715 418 L722 435 L734 459 L738 467 L743 479"/><path id="st1" d="M509 561 L512 554 L525 522 L537 491 L551 455 L574 397 L582 376 L589 357 L632 250 L646 214 L648 209"/><pattern id="mdots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="rgba(90,28,62,.07)"/></pattern></defs>
 <rect width="1400" height="620" fill="#f8f3f3"/><rect width="1400" height="620" fill="url(#mdots)"/>
 <path fill="#e3e8d8" d="M-320 -937 L-255 -955 L-143 -942 L-87 -987 L-53 -1034 L-25 -1067 L22 -1111 L30 -1151 L40 -1163 L49 -1152 L65 -1148 L82 -1130 L90 -1107 L84 -1075 L97 -1067 L103 -1044 L125 -1013 L161 -994 L199 -981 L249 -978 L277 -923 L287 -894 L316 -857 L331 -841 L350 -830 L365 -813 L385 -799 L406 -796 L425 -797 L438 -796 L448 -786 L466 -758 L480 -736 L492 -711 L496 -691 L499 -661 L495 -656 L483 -652 L471 -645 L466 -636 L465 -625 L466 -608 L471 -587 L470 -576 L471 -566 L477 -560 L496 -549 L517 -518 L539 -483 L557 -451 L575 -409 L584 -371 L585 -333 L581 -290 L571 -276 L560 -229 L550 -228 L545 -215 L536 -209 L533 -214 L542 -235 L550 -264 L564 -292 L567 -313 L566 -364 L561 -402 L523 -453 L449 -520 L433 -518 L421 -504 L402 -503 L391 -513 L371 -501 L321 -465 L278 -450 L255 -396 L134 -248 L98 -116 L108 -88 L106 -47 L96 -26 L111 -15 L117 -2 L117 13 L110 34 L94 57 L38 230 L-129 405 L-287 558 L-345 631 L-511 721 L-519 682 L-708 724 L-701 708 L-540 661 L-354 526 L-240 421 L-117 223 L-224 157 L-245 180 L-292 149 L-358 135 L-259 46 L-225 43 L-210 24 L-219 -1 L-235 -14 L-252 10 L-276 -25 L-272 -54 L-229 -82 L-121 -154 L-7 -250 L109 -378 L199 -462 L225 -488 L247 -512 L279 -526 L294 -544 L291 -555 L311 -570 L285 -583 L266 -571 L262 -575 L281 -610 L274 -635 L263 -646 L250 -640 L224 -635 L201 -626 L186 -615 L161 -606 L143 -569 L117 -462 L86 -442 L48 -408 L-8 -346 L-46 -303 L-66 -284 L-84 -304 L-105 -294 L-119 -293 L-128 -301 L-126 -315 L-114 -333 L-95 -350 L-75 -366 L-82 -476 L-94 -505 L-140 -519 L-157 -542 L-176 -555 L-196 -530 L-230 -549 L-266 -551 L-281 -573 L-339 -639 L-414 -695 L-449 -749 L-467 -835 L-320 -937Z M3524 -719 L3530 -716 L3533 -721 L3536 -727 L3536 -734 L3534 -744 L3530 -747 L3502 -752 L3502 -763 L3533 -763 L3545 -773 L3555 -781 L3567 -789 L3572 -800 L3573 -809 L3570 -820 L3563 -830 L3549 -841 L3535 -849 L3519 -853 L3489 -854 L3462 -851 L3435 -847 L3414 -845 L3386 -842 L3368 -840 L3345 -838 L3321 -837 L3313 -831 L3299 -831 L3293 -835 L3283 -841 L3273 -840 L3262 -837 L3262 -822 L3269 -810 L3260 -777 L3203 -748 L3208 -707 L3192 -657 L3218 -645 L3218 -634 L3218 -623 L3203 -622 L3189 -619 L3174 -622 L3159 -621 L3135 -631 L3128 -611 L3124 -602 L3111 -601 L3096 -599 L3082 -592 L3068 -581 L3058 -566 L3038 -540 L3027 -521 L3015 -523 L2995 -524 L2988 -526 L2977 -531 L2952 -537 L2935 -553 L2918 -533 L2908 -522 L2901 -508 L2894 -502 L2881 -499 L2863 -501 L2848 -496 L2833 -481 L2842 -472 L2860 -457 L2865 -445 L2856 -434 L2846 -414 L2839 -393 L2830 -374 L2818 -362 L2805 -340 L2779 -333 L2756 -329 L2737 -316 L2724 -304 L2715 -291 L2701 -276 L2687 -269 L2665 -266 L2648 -277 L2639 -289 L2640 -307 L2642 -325 L2657 -340 L2669 -350 L2685 -361 L2711 -371 L2723 -388 L2732 -406 L2754 -405 L2771 -412 L2783 -433 L2793 -449 L2802 -464 L2815 -477 L2827 -492 L2823 -500 L2813 -495 L2803 -492 L2785 -480 L2775 -473 L2759 -468 L2728 -443 L2718 -430 L2709 -421 L2704 -426 L2691 -431 L2677 -421 L2657 -397 L2632 -372 L2614 -351 L2604 -326 L2586 -296 L2529 -233 L2515 -220 L2498 -205 L2479 -208 L2465 -204 L2445 -193 L2420 -182 L2401 -171 L2389 -155 L2374 -130 L2365 -77 L2376 -61 L2400 -72 L2416 -78 L2430 -88 L2444 -88 L2459 -75 L2448 -50 L2428 -19 L2403 20 L2372 41 L2347 56 L2302 107 L2274 131 L2237 146 L2213 154 L2192 155 L2133 155 L2118 159 L2109 177 L2114 195 L2136 193 L2151 193 L2159 198 L2161 209 L2165 243 L2159 263 L2133 301 L2114 335 L2082 343 L2049 350 L2043 360 L2032 369 L2023 361 L2009 341 L1991 341 L1964 355 L1947 379 L1932 394 L1916 414 L1887 407 L1863 403 L1823 407 L1781 410 L1749 413 L1724 421 L1707 430 L1696 451 L1671 468 L1607 502 L1574 510 L1546 518 L1510 528 L1475 536 L1448 539 L1402 565 L1388 560 L1383 552 L1385 547 L1357 544 L1345 564 L1348 582 L1331 586 L1309 587 L1280 572 L1264 577 L1255 589 L1241 596 L1245 612 L1257 651 L1266 646 L1317 625 L1378 604 L1443 580 L1595 535 L1630 525 L1781 483 L1964 434 L2020 415 L2090 387 L2150 359 L2217 327 L2325 270 L2465 187 L2521 151 L2581 103 L2586 74 L2596 57 L2620 38 L2638 34 L2656 22 L2664 11 L2662 -13 L2673 -29 L2686 -43 L2694 -62 L2705 -78 L2728 -88 L2749 -91 L2767 -79 L2788 -77 L2833 -88 L2880 -105 L2920 -127 L2981 -165 L3026 -200 L3047 -219 L3086 -247 L3151 -268 L3176 -161 L3125 -127 L3112 -99 L3110 -78 L3117 -60 L3342 -121 L3320 -162 L3315 -188 L3310 -209 L3304 -232 L3303 -253 L3304 -271 L3303 -298 L3296 -320 L3280 -338 L3269 -371 L3259 -400 L3236 -425 L3213 -438 L3202 -459 L3189 -491 L3225 -494 L3229 -490 L3252 -507 L3272 -501 L3301 -482 L3336 -447 L3351 -454 L3349 -462 L3333 -482 L3330 -486 L3324 -498 L3305 -536 L3307 -558 L3301 -582 L3298 -601 L3300 -624 L3302 -651 L3301 -689 L3304 -711 L3311 -733 L3320 -746 L3329 -754 L3339 -759 L3349 -764 L3361 -768 L3371 -771 L3383 -773 L3397 -773 L3410 -772 L3429 -768 L3447 -761 L3475 -753 L3505 -736 L3524 -719Z"/><path fill="#ebeee0" d="M1398 545 L1436 525 L1510 507 L1583 491 L1629 454 L1688 442 L1679 417 L1625 430 L1614 437 L1571 465 L1539 472 L1436 496 L1431 497 L1430 499 L1427 501 L1406 512 L1393 519 L1389 522 L1388 525 L1389 531 L1398 545Z M757 449 L763 441 L765 424 L764 420 L763 415 L760 412 L754 410 L749 410 L742 412 L735 417 L732 427 L735 438 L741 447 L746 451 L750 452 L754 452 L757 449Z M2222 401 L2223 403 L2209 411 L2166 441 L2155 451 L2150 464 L2037 506 L1946 534 L1837 553 L1836 556 L1759 571 L1569 620 L1475 652 L1468 655 L1467 650 L1496 640 L1567 617 L1677 585 L1782 557 L1828 540 L1855 533 L1910 520 L1998 493 L2070 467 L2152 434 L2222 401Z M1400 165 L1394 182 L1395 194 L1408 193 L1409 171 L1409 167 L1406 165 L1403 164 L1400 165Z M1476 280 L1476 285 L1478 290 L1486 288 L1487 287 L1493 286 L1496 284 L1495 278 L1486 278 L1476 280Z M622 652 L621 652 L621 651 L621 650 L622 650 L623 650 L623 651 L623 652 L622 652Z M610 665 L609 665 L608 665 L608 664 L608 663 L609 663 L610 663 L610 664 L610 665Z M595 681 L594 681 L593 681 L593 680 L593 679 L594 679 L595 679 L595 680 L595 681Z M585 691 L584 691 L582 691 L582 690 L582 689 L584 689 L585 689 L585 690 L585 691Z M533 641 L532 641 L531 641 L531 640 L531 639 L532 639 L533 639 L533 640 L533 641Z M559 647 L558 647 L558 646 L558 645 L559 645 L561 645 L561 646 L561 647 L559 647Z M548 658 L548 657 L548 656 L549 655 L550 655 L550 657 L550 658 L549 658 L548 658Z M568 675 L566 675 L565 675 L565 674 L565 672 L566 672 L567 672 L568 673 L568 675Z M578 664 L576 664 L575 664 L575 663 L575 662 L577 662 L578 662 L578 663 L578 664Z M593 648 L592 648 L591 649 L591 647 L591 646 L592 646 L593 646 L593 647 L593 648Z M677 637 L679 635 L680 632 L680 629 L679 626 L679 623 L676 622 L675 630 L671 629 L667 629 L663 629 L659 628 L655 627 L651 626 L647 624 L643 623 L639 621 L636 619 L632 617 L629 615 L625 612 L622 610 L619 607 L617 604 L622 599 L621 598 L619 598 L617 598 L615 598 L613 599 L612 601 L611 604 L611 606 L611 609 L612 611 L613 613 L619 616 L626 619 L632 623 L638 627 L644 630 L649 633 L654 635 L660 637 L665 637 L672 638 L677 637Z M673 605 L668 604 L665 604 L661 603 L657 601 L654 600 L650 598 L647 597 L644 595 L640 593 L636 599 L635 598 L634 597 L634 596 L634 594 L635 593 L636 592 L637 591 L661 586 L664 587 L667 588 L670 590 L672 593 L673 595 L675 607 L676 609 L675 611 L672 610 L673 605Z"/><path fill="#e9eddf" stroke="#dfe4d2" stroke-width="1" d="M1436 496 L1400 345 L1579 301 L1577 289 L1666 272 L1700 402 L1679 417 L1625 430 L1614 437 L1536 457 L1539 472 L1436 496Z M881 323 L879 321 L878 319 L877 317 L876 315 L876 313 L876 310 L876 308 L877 306 L878 306 L879 305 L878 298 L882 297 L883 304 L884 304 L885 305 L886 304 L886 303 L885 301 L886 299 L887 298 L889 297 L891 297 L893 297 L894 298 L898 297 L898 301 L899 301 L900 301 L901 301 L906 308 L907 310 L907 311 L906 313 L904 314 L902 314 L899 315 L897 316 L896 317 L894 318 L892 320 L889 321 L881 323Z M771 324 L770 325 L770 326 L769 326 L768 326 L767 326 L767 325 L767 324 L768 323 L774 313 L771 310 L766 318 L765 319 L764 320 L763 321 L761 321 L760 320 L759 320 L757 320 L756 321 L755 321 L754 322 L754 323 L753 324 L753 326 L754 328 L754 329 L753 330 L753 331 L752 331 L749 330 L746 330 L743 331 L740 333 L738 335 L738 338 L738 341 L739 344 L741 347 L744 348 L747 348 L750 348 L753 346 L755 344 L756 342 L757 342 L758 342 L758 343 L758 346 L757 349 L761 350 L765 350 L769 348 L772 346 L775 343 L776 339 L777 335 L776 331 L774 327 L771 324Z M752 376 L741 363 L738 360 L734 366 L728 361 L732 356 L728 353 L724 342 L720 343 L720 351 L720 352 L719 356 L720 359 L721 362 L723 365 L725 366 L726 368 L727 370 L727 372 L727 375 L726 377 L725 379 L725 381 L725 383 L726 385 L731 390 L732 391 L734 392 L736 391 L738 391 L741 390 L752 376Z M733 311 L732 312 L731 312 L730 313 L729 312 L729 311 L728 311 L727 310 L726 310 L725 310 L724 311 L723 312 L723 313 L722 313 L720 313 L721 315 L721 317 L723 318 L724 319 L725 319 L726 318 L727 318 L728 317 L728 316 L729 316 L729 317 L729 318 L730 319 L731 320 L732 321 L733 320 L734 319 L734 317 L734 316 L734 315 L734 313 L735 312 L733 311Z M706 516 L710 515 L722 575 L719 575 L706 516Z M762 313 L761 314 L760 315 L759 316 L758 315 L757 314 L757 312 L758 311 L759 311 L761 311 L762 313Z M510 278 L507 275 L516 269 L518 273 L510 278Z M520 284 L509 286 L508 281 L519 279 L520 284Z M771 448 L771 478 L786 479 L786 448 L771 448Z"/>
@@ -862,28 +959,20 @@ footer{background:linear-gradient(180deg,var(--bg) 0,var(--bg2) 90px)}
 <g class="mcard" transform="translate(474 250)"><rect width="270" height="80" rx="16"/><text class="mct" x="20" y="34">My Beauty Home</text><text class="mcs" x="20" y="60" data-l="de">Säntispark · 1. OG, Richtung Bäderwelt</text><text class="mcs" x="20" y="60" data-l="en">Säntispark · 1st floor, to the Bäderwelt</text><path d="M270 30 l12 10 -12 10z"/></g>
 <g class="mpin" style="transform:translate(780px,290px)"><circle class="mpulse" r="18"/><circle r="15" fill="#5a1c3e" stroke="#fffdfb" stroke-width="4"/><circle r="4.5" fill="#ecd5db"/></g>
 </svg></a><div class="map-ui"><small class="map-cr">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></small><a class="btn btn-p map-go" href="https://www.google.com/maps/dir/?api=1&amp;destination=Wiesenbachstrasse+9,+9030+Abtwil" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l18-8-8 18-2-8z"/></svg><span data-l="de">Route planen</span><span data-l="en">Get directions</span></a></div></div>
-
-    <div class="book" id="termin">
-      <div class="book-l">
-        <h3 data-l="de">Termin <em>anfragen</em></h3>
-        <h3 data-l="en">Ask for an <em>appointment</em></h3>
-        <p data-l="de">Wählen Sie Behandlung und Wunschtag – Ihre Anfrage geht direkt per WhatsApp oder E-Mail an uns.<br>Wir melden uns mit einem passenden Termin.</p>
-        <p data-l="en">Choose a treatment and your preferred day – your request goes straight to us by WhatsApp or email.<br>We’ll reply with a time that suits you.</p>
-        <div class="book-c">
-          <a href="tel:+41713111818"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span><small><span data-l="de">Lieber anrufen?</span><span data-l="en">Prefer to call?</span></small><b>071 311 18 18</b></span></a>
-          <a href="https://wa.me/41798875555" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg><span><small>WhatsApp</small><b>079 887 55 55</b></span></a>
+        <ol class="way">
+          <li><i>1</i><div><b>Säntispark Abtwil</b><span>Wiesenbachstrasse&nbsp;9, 9030&nbsp;Abtwil</span></div></li>
+          <li><i>2</i><div><b data-l="de">1. Obergeschoss</b><b data-l="en">1st floor</b><span data-l="de">Im Säntispark</span><span data-l="en">Inside Säntispark</span></div></li>
+          <li><i>3</i><div><b data-l="de">Richtung Bäderwelt</b><b data-l="en">Towards the Bäderwelt (pools)</b><span data-l="de">Dort sind wir – willkommen!</span><span data-l="en">That's where we are – welcome!</span></div></li>
+        </ol>
+        <div class="contact">
+          <a class="cbtn" href="tel:+41713111818"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span><small data-l="de">Salon</small><small data-l="en">Salon</small><b>071 311 18 18</b></span></a>
+          <a class="cbtn" href="https://wa.me/41798875555" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.7.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg><span><small>WhatsApp</small><b>079 887 55 55</b></span></a>
+          <a class="cbtn" href="mailto:info@mybeautyhome.ch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="M3 6.5l9 6.5 9-6.5"/></svg><span><small><span data-l="de">E-Mail</span><span data-l="en">Email</span></small><b>info@mybeautyhome.ch</b></span></a>
+          <a class="cbtn" href="https://www.instagram.com/mybeautyhome_saentispark/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span><small>Instagram</small><b>mybeautyhome_<wbr>saentispark</b></span></a>
         </div>
       </div>
-      <form class="book-r" id="bookForm" onsubmit="return false">
-        <div class="f"><label for="bTreat"><span data-l="de">Behandlung</span><span data-l="en">Treatment</span></label><select id="bTreat"></select></div>
-        <div class="f"><label><span data-l="de">Wunschtag</span><span data-l="en">Preferred day</span></label><div class="days" id="bDays"></div></div>
-        <div class="f"><label for="bName"><span data-l="de">Ihr Name</span><span data-l="en">Your name</span></label><input id="bName" type="text" autocomplete="name" placeholder="Vorname Nachname"></div>
-        <div class="acts">
-          <button type="button" class="btn btn-g" id="bWa"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg><span data-l="de">Per WhatsApp senden</span><span data-l="en">Send via WhatsApp</span></button>
-          <button type="button" class="btn btn-o" id="bMail" style="border-color:rgba(255,255,255,.4);color:#fff"><span data-l="de">Per E-Mail</span><span data-l="en">By email</span></button>
-        </div>
-      </form>
     </div>
+
   </div>
 </section>
 </main>
@@ -1010,13 +1099,13 @@ const AUD={all:['Alle','All'],sie:['Für Sie','For her'],ihn:['Für Ihn','For hi
 const i=a=>a[L==='de'?0:1];
 const nm=n=>L==='en'?n.replace(/«/g,'“').replace(/»/g,'”'):n;
 const chf=v=>'CHF '+String(v).replace(/\B(?=(\d{3})+(?!\d))/g,'’');
-let aud='all',tmax=60,showAll=false;
+let aud='all',tmax=60,showAll=false,bp=0;
 const fmt=m=>{if(m<60)return m+(L==='de'?' Min.':' min');const h=m/60|0,r=m%60;if(r===30)return L==='de'?h+',5 Std.':h+'.5 hrs';return L==='de'?h+' Std.'+(r?' '+r+' Min.':''):h+(h>1?' hrs':' hr')+(r?' '+r+' min':'')};
 const PK=[['Bronze',120],['Diamond',150],['Gold',180]];
 
 function renderTabs(){
   $('#tabs').innerHTML=Object.keys(AUD).map(k=>{const c=T.filter(t=>k==='all'||t.a===k).length;return `<button class="tab" role="tab" data-a="${k}" aria-selected="${k===aud}">${i(AUD[k])}<small>${c}</small></button>`}).join('');
-  $$('#tabs .tab').forEach(b=>b.onclick=()=>{aud=b.dataset.a;showAll=false;renderTabs();renderGrid()});
+  $$('#tabs .tab').forEach(b=>b.onclick=()=>{aud=b.dataset.a;showAll=false;bp=0;renderTabs();renderGrid()});
 }
 const clock='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
 function renderGrid(){
@@ -1028,28 +1117,36 @@ function renderGrid(){
   $$('.tcount').forEach(e=>e.innerHTML=cnt+(e.tagName==='A'?`<span>${L==='de'?'Ansehen ↓':'See them ↓'}</span>`:''));
   $$('.t-ticks').forEach(e=>e.innerHTML=[[30,'30 Min.','30 min'],[60,'1 Std.','1 hr'],[90,'1,5 Std.','1.5 hrs'],[120,'2 Std.','2 hrs'],[150,'2,5 Std.','2.5 hrs'],[180,'3 Std.','3 hrs']].map(([v,d,en])=>{const x=(v-30)/150*100;return `<span style="left:${x}%;${x===0?'transform:none':x===100?'transform:translateX(-100%)':''}">${L==='de'?d:en}</span>`}).join(''));
   if(!list.length){const mn=Math.min(...T.filter(t=>aud==='all'||t.a===aud).map(t=>t.d));$('#grid').innerHTML=`<div class="empty">${i(AUD[aud])}: ${L==='de'?'ab':'from'} ${fmt(mn)}<br><button type="button" class="btn btn-o" id="toMin" style="margin-top:14px">${L==='de'?'Auf '+fmt(mn)+' stellen':'Set to '+fmt(mn)}</button></div>`;$('#toMin').onclick=()=>{tmax=Math.ceil(mn/15)*15;renderGrid()};return}
-  const MX=innerWidth<640?3:9;const lim=(showAll||list.length<=MX)?list:list.slice(0,MX);
-  $('#grid').innerHTML=(()=>{const f=PK.filter(p=>p[1]<=tmax);return f.length?`<a class="morecard" href="#pakete"><b>${L==='de'?'Zeit für ein Paket':'Time for a package'}</b><span>${L==='de'?'Passend':'Fits'}: ${f.map(p=>p[0]+' · '+fmt(p[1])).join(', ')} – ${L==='de'?'mehrere Behandlungen am Stück.':'several treatments in one go.'}</span></a>`:''})()+lim.map((t,n)=>{
+  if(bp>=list.length)bp=0;
+  const f=PK.filter(p=>p[1]<=tmax);
+  const ar=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="${d?'M9 5l7 7-7 7':'M15 5l-7 7 7 7'}"/></svg>`;
+  $('#grid').innerHTML=`<div class="bk"><nav class="bk-toc" aria-label="${L==='de'?'Inhalt':'Contents'}"><div class="bk-in"><button type="button" class="bk-toc-h" aria-expanded="false"><b>${L==='de'?'Inhalt':'Contents'}</b><small>${list.length} ${L==='de'?'von':'of'} ${T.length}</small></button><ol>${list.map((x,k)=>`<li><button type="button" data-k="${k}" aria-current="${k===bp}"><span>${nm(x.n).replace('®','<sup>®</sup>')}</span><em>${fmt(x.d)} · ${x.ab?(L==='de'?'ab ':'from '):''}${chf(x.p)}</em></button></li>`).join('')}</ol></div></nav><article class="bk-page" id="bkPage"></article></div>`+(f.length?`<a class="bk-pk" href="#pakete"><b>${L==='de'?'Zeit für ein Paket':'Time for a package'}</b><span>${L==='de'?'Passend':'Fits'}: ${f.map(p=>p[0]+' · '+fmt(p[1])).join(', ')} – ${L==='de'?'mehrere Behandlungen am Stück.':'several treatments in one go.'}</span></a>`:'');
+  const page=dir=>{const t=list[bp];const pg=$('#bkPage');
     const from=t.ab?`<small>${L==='de'?'ab':'from'}</small>`:'';
     const dur=(t.dab?(L==='de'?'ab ':'from '):'')+t.d+(L==='de'?' Min.':' min');
     let det='';
-    if(t.s) det=`<ol class="steps">${t.s.map(k=>`<li>${i(STEP[k])}</li>`).join('')}</ol>`;
-    if(t.l) det=`<ul class="plist">${t.l.map(r=>`<li><span>${L==='de'?r[0]:r[1]}</span><b>${r[3]?(L==='de'?'ab ':'from '):''}${chf(r[2])}</b></li>`).join('')}</ul>`;
-    const moreLbl=t.s?(L==='de'?'Ablauf ansehen':'See the steps'):(L==='de'?'Alle Preise':'All prices');
-    return `<article class="tcard" style="animation-delay:${Math.min(n,8)*40}ms"><span class="tag">${i(AUD[t.a])}</span><h3>${nm(t.n).replace('®','<sup>®</sup>')}</h3><p>${t[L]}</p>
-      <div class="tmeta"><span class="dur">${clock}${dur}</span><span class="price">${from}${chf(t.p)}</span></div><span class="tbar" title="${dur}"><i style="width:${Math.min(100,t.d/180*100)}%"></i></span>
-      <div class="tact">${det?`<button type="button" class="more" aria-expanded="false">${moreLbl}</button>`:''}<button type="button" class="ask" data-pick="${t.n}">${L==='de'?'Anfragen':'Enquire'}</button></div>
-      ${det?`<div class="tdet"><div>${det}</div></div>`:''}</article>`}).join('')+(lim.length<list.length?`<div class="showall"><button type="button" class="btn btn-o" id="showAll">${L==='de'?`${list.length} von ${T.length} passen – alle anzeigen`:`${list.length} of ${T.length} fit – show all`}</button></div>`:'');
-  const sa=$('#showAll');if(sa)sa.onclick=()=>{showAll=true;renderGrid()};
-  $$('#grid .more').forEach(b=>b.onclick=()=>{const d=b.closest('.tcard').querySelector('.tdet');const o=!d.classList.contains('open');d.classList.toggle('open',o);b.setAttribute('aria-expanded',o)});
-  $$('#grid .ask').forEach(b=>b.onclick=()=>pick(b.dataset.pick));
+    if(t.s) det=`<h4>${L==='de'?'Ablauf':'Steps'}</h4><ol class="steps">${t.s.map(k=>`<li>${i(STEP[k])}</li>`).join('')}</ol>`;
+    if(t.l) det=`<h4>${L==='de'?'Preise':'Prices'}</h4><ul class="plist">${t.l.map(r=>`<li><span>${L==='de'?r[0]:r[1]}</span><b>${r[3]?(L==='de'?'ab ':'from '):''}${chf(r[2])}</b></li>`).join('')}</ul>`;
+    pg.innerHTML=`<div class="bk-top"><span class="tag">${i(AUD[t.a])}</span><span class="bk-no">${L==='de'?'Seite':'Page'} ${bp+1} / ${list.length}</span></div><h3>${nm(t.n).replace('®','<sup>®</sup>')}</h3><p>${t[L]}</p>
+      <div class="tmeta"><span class="dur">${clock}${dur}</span><span class="price">${from}${chf(t.p)}</span></div><span class="tbar"><i style="width:${Math.min(100,t.d/180*100)}%"></i></span>
+      <div class="bk-det">${det}</div>
+      <div class="bk-foot"><button type="button" class="bk-arr" data-d="-1" aria-label="${L==='de'?'Vorherige Seite':'Previous page'}" ${bp===0?'disabled':''}>${ar(0)}</button><button type="button" class="ask" data-pick="${t.n}">${L==='de'?'Anfragen':'Enquire'}</button><button type="button" class="bk-arr" data-d="1" aria-label="${L==='de'?'Nächste Seite':'Next page'}" ${bp===list.length-1?'disabled':''}>${ar(1)}</button></div>`;
+    pg.classList.remove('tn','tp');if(dir){void pg.offsetWidth;pg.classList.add(dir>0?'tn':'tp')}
+    $$('#grid .bk-toc li button').forEach(x=>x.setAttribute('aria-current',+x.dataset.k===bp));
+    $$('#bkPage .bk-arr').forEach(x=>x.onclick=()=>go(+x.dataset.d));
+    $('#bkPage .ask').onclick=()=>pick(t.n)};
+  const go=d=>{const n=bp+d;if(n<0||n>=list.length)return;bp=n;page(d)};
+  page(0);
+  $$('#grid .bk-toc li button').forEach(x=>x.onclick=()=>{const k=+x.dataset.k;if(k===bp)return;const d=k>bp?1:-1;bp=k;page(d);if(innerWidth<=640){$('#grid .bk-toc').classList.remove('open');$('#bkPage').scrollIntoView({behavior:'smooth',block:'start'})}});
+  const th=$('#grid .bk-toc-h');th.onclick=()=>{if(innerWidth>640)return;const o=$('#grid .bk-toc').classList.toggle('open');th.setAttribute('aria-expanded',o)};
+  {const pg=$('#bkPage');let sx=null,sy=0;pg.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;sx=e.clientX;sy=e.clientY});pg.addEventListener('pointerup',e=>{if(sx===null)return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)go(dx<0?1:-1)});pg.addEventListener('pointercancel',()=>{sx=null})}
 }
 
-$$('.trange').forEach(e=>e.addEventListener('input',()=>{tmax=+e.value;showAll=false;renderGrid()}));
+$$('.trange').forEach(e=>e.addEventListener('input',()=>{tmax=+e.value;showAll=false;bp=0;renderGrid()}));
 /* ---------- Kugeln ---------- */
 $('#sgrid').innerHTML=Array.from({length:55},(_,k)=>`<span class="sp" style="--i:${(k%11)+Math.floor(k/11)*2}"></span>`).join('');
 
-(()=>{const box=$('.spheres'),sps=[...$$('#sgrid .sp')];let C=[];
+(()=>{const box=$('.roll'),sps=[...$$('#sgrid .sp')];let C=[];
   const centers=()=>{C=sps.map(e=>{const r=e.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]})};
   const reset=()=>sps.forEach(e=>{e.style.translate='';e.style.scale='';e.classList.remove('lit')});
   box.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')centers()});
@@ -1123,7 +1220,7 @@ function drawDial(){
   const sh=T0.open&&T0.left<180?Math.max(T0.left,0):null;
   $('#dClosed').setAttribute('d',sh!==null?arc(Math.max(sh,1),180):'');
   const fit=T.filter(t=>t.d<=tmax).sort((a,b)=>b.d-a.d||a.p-b.p).slice(0,3);
-  $('#dialFit').innerHTML=fit.map(t=>`<li><a href="#behandlungen" title="${nm(t.n)}"><span>${nm(t.n)}</span><em>${fmt(t.d)} · ${t.ab?(L==='de'?'ab ':'from '):''}${chf(t.p)}</em></a></li>`).join('');
+  $('#dialFit').innerHTML=fit.map(t=>`<li><a href="#behandlungen" data-id="${t.id}" title="${nm(t.n)}"><span>${nm(t.n)}</span><em>${fmt(t.d)} · ${t.ab?(L==='de'?'ab ':'from '):''}${chf(t.p)}</em></a></li>`).join('');
   const o=$('#dialOpen');o.classList.remove('warn');let tx;
   if(T0.hol)tx=L==='de'?'Heute ist Feiertag · Öffnungszeiten bitte telefonisch erfragen.':'Public holiday today · please call to check the hours.';
   else if(T0.open){const c=hh(T0.close);
@@ -1137,7 +1234,7 @@ function drawDial(){
   const set=e=>{const r=d.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;
     let m=((Math.atan2(y,x)+Math.PI/2)/(2*Math.PI)*180+180)%180;m=Math.round(m/15)*15;if(m===0)m=last>90?180:30;
     if(last>=150&&m<=45)m=180;else if(last<=45&&m>=150)m=30;m=Math.max(30,Math.min(180,m));
-    if(m!==tmax){tmax=m;showAll=false;renderGrid()}last=m};
+    if(m!==tmax){tmax=m;showAll=false;bp=0;renderGrid()}last=m};
   const onRing=(x,y)=>{const r=d.getBoundingClientRect(),k=Math.hypot(x-r.left-r.width/2,y-r.top-r.height/2)/(r.width/2);return k>.58&&k<1.12};
   d.addEventListener('touchstart',e=>{const t=e.touches[0];if(t&&onRing(t.clientX,t.clientY))e.preventDefault()},{passive:false});
   d.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'&&!onRing(e.clientX,e.clientY))return;d.setPointerCapture(e.pointerId);d.classList.add('drag');last=tmax;set(e)});
@@ -1145,6 +1242,8 @@ function drawDial(){
   const up=()=>d.classList.remove('drag');d.addEventListener('pointerup',up);d.addEventListener('pointercancel',up);
 })();
 setInterval(drawDial,60000);
+
+document.getElementById('dialFit').addEventListener('click',e=>{const a=e.target.closest('a[data-id]');if(!a)return;aud='all';const l=T.filter(t=>t.d<=tmax).sort((a,b)=>b.d-a.d||a.p-b.p);bp=Math.max(0,l.findIndex(t=>t.id===a.dataset.id));renderGrid()});
 
 /* ---------- Termin ---------- */
 let day=null;
