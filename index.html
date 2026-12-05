@@ -175,6 +175,36 @@ h2 sup,h3 sup{font-size:.42em;vertical-align:.95em;line-height:0;margin-left:1px
 .brands b{font:600 15px/1 var(--sans);letter-spacing:.2em;color:var(--plum-d);opacity:.8;transition:opacity .2s,color .2s}
 .brands b:hover{opacity:1;color:var(--gold)}
 
+/* Ich-Zeit-Uhr */
+.dialcard{display:grid;grid-template-columns:230px 1fr;gap:26px;align-items:center;margin:26px 0 0;padding:22px 26px 22px 22px;border-radius:26px;background:var(--plum-dd);color:#fff;box-shadow:0 24px 50px -24px rgba(42,11,29,.6)}
+.dial{position:relative;width:230px;height:230px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.dial.drag{cursor:grabbing}
+.dial svg{width:100%;height:100%;overflow:visible}
+.d-track{fill:none;stroke:rgba(255,255,255,.12);stroke-width:14}
+.d-closed{fill:none;stroke:rgba(255,255,255,.28);stroke-width:14;stroke-dasharray:2 5}
+.d-arc{fill:none;stroke:var(--gold-l);stroke-width:14;stroke-linecap:round;filter:drop-shadow(0 0 6px rgba(227,201,164,.35))}
+.d-knob{fill:#fff7ec;stroke:var(--gold);stroke-width:3;filter:drop-shadow(0 4px 8px rgba(0,0,0,.45));transition:r .2s}
+.dial:hover .d-knob,.dial.drag .d-knob{r:18px}
+.d-tick{stroke:rgba(255,255,255,.35);stroke-width:2}
+.d-lab{fill:#cdb4bf;font:600 11px var(--sans);text-anchor:middle;dominant-baseline:middle}
+.d-lab.on{fill:var(--gold-l)}
+.d-shut{fill:#d9c3cb;font:600 10px var(--sans);text-anchor:middle;dominant-baseline:middle;letter-spacing:.06em}
+.dial-c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none}
+.dial-c small{font:600 10.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--gold-l);margin-bottom:8px}
+.dial-c b{font:500 30px/1.05 var(--serif);max-width:120px}
+.dial-in{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.dial:focus-within{outline:2px solid var(--gold-l);outline-offset:6px;border-radius:50%}
+.dial-side .t-count{text-align:left;display:block}
+.dial-side .t-count b{display:inline;font-size:34px;margin-right:8px}
+.dial-side .t-count span{display:inline;margin-left:8px}
+.dial-fit{list-style:none;margin:14px 0 0;display:grid;gap:7px}
+.dial-fit li a{display:flex;justify-content:space-between;gap:12px;padding:9px 12px;border-radius:12px;background:rgba(255,255,255,.06);color:#f3e7ea;text-decoration:none;font-size:14.5px;transition:background .25s,transform .25s;animation:fadeup .4s both}
+.dial-fit li a:hover{background:rgba(227,201,164,.18);transform:translateX(4px)}
+.dial-fit li em{font-style:normal;color:var(--gold-l);white-space:nowrap;font-weight:600}
+.dial-open{margin-top:12px;font-size:13.5px;color:#d9c3cb;line-height:1.45}
+.dial-open b{color:#fff;font-weight:600}
+.dial-open.warn b{color:var(--gold-l)}
+
 /* Endospheres */
 .endo{background:var(--bg);color:var(--ink);position:relative;overflow:hidden}
 .endo h2{color:var(--plum-dd)}
@@ -186,7 +216,11 @@ h2 sup,h3 sup{font-size:.42em;vertical-align:.95em;line-height:0;margin-left:1px
 .sgrid{display:grid;grid-template-columns:repeat(11,1fr);gap:clamp(6px,1.1vw,12px)}
 .sp{aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 34% 30%,#fff 0,#e9dfe6 18%,#a8939f 58%,#5d4554 100%);box-shadow:0 4px 8px rgba(58,16,40,.22);animation:vib 1.8s ease-in-out infinite;animation-delay:calc(var(--i) * 45ms)}
 @keyframes vib{0%,100%{transform:translateY(0) scale(1)}35%{transform:translateY(-5px) scale(.9)}55%{transform:translateY(1px) scale(1.04)}}
-.spheres:hover .sp,.spheres.fast .sp{animation-duration:.9s}
+.sp{transition:translate .35s cubic-bezier(.2,.8,.2,1),scale .35s cubic-bezier(.2,.8,.2,1),filter .35s}
+.sp.lit{filter:brightness(1.12) saturate(1.2)}
+.sp-hint{margin-top:14px;font:600 12px/1.3 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.sp-hint .tch{display:none}
+@media (hover:none){.sp-hint .ms{display:none}.sp-hint .tch{display:inline}}
 .spheres{cursor:pointer}
 .sp-cap{display:flex;justify-content:space-between;align-items:flex-end;margin-top:24px;gap:16px}
 .sp-cap .n{font:500 76px/.8 var(--serif);color:var(--plum)}
@@ -369,6 +403,9 @@ footer .fl img{width:34px;height:34px;filter:brightness(0) invert(1);opacity:.8}
   .sec{padding:72px 0}
   .grid,.pk{grid-template-columns:1fr}
   .t-ticks span:nth-child(2),.t-ticks span:nth-child(3){display:none}
+  .dialcard{grid-template-columns:1fr;justify-items:center;padding:22px 18px;gap:18px}
+  .dial{width:240px;height:240px}
+  .dial-side{width:100%}
   .t-ticks{margin:12px 6px 0}
   .timer{grid-template-columns:1fr auto;gap:18px 14px;padding:20px}
   .t-track{grid-column:1/-1;grid-row:2}
@@ -423,12 +460,22 @@ footer .fl img{width:34px;height:34px;filter:brightness(0) invert(1);opacity:.8}
       <h1>Follow your <em>original</em> beauty.</h1>
       <p class="lead" data-l="de">Gesichtsbehandlungen, Hände &amp; Füsse, Waxing und <b>Endospheres®&nbsp;Therapie</b> – für Sie, für Ihn und für zwei. Alle Behandlungen mit Preisen auf einen Blick.</p>
       <p class="lead" data-l="en">Facials, hands &amp; feet, waxing and <b>Endospheres®&nbsp;therapy</b> – for her, for him and for two. Every treatment with its price, all in one place.</p>
-      <div class="timer stack" id="heroTimer">
-        <div class="t-read"><small data-l="de">Ich habe heute</small><small data-l="en">Today I have</small><b class="tval">1 Std.</b></div>
-        <a class="t-count tcount" href="#behandlungen"></a>
-        <div class="t-track">
-          <input type="range" class="trange" min="30" max="180" step="15" value="60" aria-label="Freie Zeit in Minuten / Free time in minutes">
-          <div class="t-ticks"></div>
+      <div class="dialcard" id="heroTimer">
+        <div class="dial" id="dial">
+          <svg viewBox="0 0 260 260" aria-hidden="true">
+            <circle class="d-track" cx="130" cy="130" r="100"/>
+            <path class="d-closed" id="dClosed" d=""/>
+            <path class="d-arc" id="dArc" d=""/>
+            <g id="dTicks"></g>
+            <circle class="d-knob" id="dKnob" cx="130" cy="30" r="15"/>
+          </svg>
+          <div class="dial-c"><small data-l="de">Ich habe heute</small><small data-l="en">Today I have</small><b class="tval">1 Std.</b></div>
+          <input type="range" class="trange dial-in" min="30" max="180" step="15" value="60" aria-label="Freie Zeit in Minuten / Free time in minutes">
+        </div>
+        <div class="dial-side">
+          <a class="t-count tcount" href="#behandlungen"></a>
+          <ul class="dial-fit" id="dialFit"></ul>
+          <p class="dial-open" id="dialOpen"></p>
         </div>
       </div>
       <div class="hero-cta">
@@ -498,6 +545,7 @@ footer .fl img{width:34px;height:34px;filter:brightness(0) invert(1);opacity:.8}
       <div class="spheres" aria-hidden="true">
         <div class="sgrid" id="sgrid"></div>
         <div class="sp-cap"><span class="n">55</span><p data-l="de">So arbeitet die Rolle: Welle für Welle, im Takt der Mikrovibration.</p><p data-l="en">This is how the roller works: wave after wave, in the rhythm of the micro-vibration.</p></div>
+        <div class="sp-hint"><span class="ms"><span data-l="de">Mit der Maus darüberfahren · Klick = eine Welle</span><span data-l="en">Move your mouse across · click for a wave</span></span><span class="tch"><span data-l="de">Antippen = eine Welle</span><span data-l="en">Tap for a wave</span></span></div>
       </div>
     </div>
 
@@ -844,7 +892,23 @@ $$('.trange').forEach(e=>e.addEventListener('input',()=>{tmax=+e.value;showAll=f
 /* ---------- Kugeln ---------- */
 $('#sgrid').innerHTML=Array.from({length:55},(_,k)=>`<span class="sp" style="--i:${(k%11)+Math.floor(k/11)*2}"></span>`).join('');
 
-$('.spheres').onclick=e=>e.currentTarget.classList.toggle('fast');
+(()=>{const box=$('.spheres'),sps=[...$$('#sgrid .sp')];let C=[];
+  const centers=()=>{C=sps.map(e=>{const r=e.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]})};
+  const reset=()=>sps.forEach(e=>{e.style.translate='';e.style.scale='';e.classList.remove('lit')});
+  box.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')centers()});
+  box.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;if(!C.length)centers();
+    sps.forEach((el,k)=>{const dx=C[k][0]-e.clientX,dy=C[k][1]-e.clientY,d=Math.hypot(dx,dy),f=Math.max(0,1-d/110);
+      if(f<=0){el.style.translate='';el.style.scale='';el.classList.remove('lit');return}
+      const u=d||1;el.style.translate=`${dx/u*9*f}px ${dy/u*9*f}px`;el.style.scale=String(1-.32*f);el.classList.toggle('lit',f>.5)})});
+  box.addEventListener('pointerleave',()=>{C=[];reset()});
+  addEventListener('scroll',()=>{C=[]},{passive:true});
+  box.addEventListener('click',e=>{centers();const x=e.clientX,y=e.clientY,t0=performance.now();
+    const step=t=>{const r=(t-t0)*.45;let any=false;
+      sps.forEach((el,k)=>{const d=Math.hypot(C[k][0]-x,C[k][1]-y),g=Math.exp(-(((d-r)/26)**2));if(r<d+60)any=true;
+        el.style.scale=String(1+.38*g);el.classList.toggle('lit',g>.4)});
+      if(any&&t-t0<2200)requestAnimationFrame(step);else reset()};
+    requestAnimationFrame(step)});
+})();
 /* ---------- Endospheres Tabs ---------- */
 $$('#etabs .etab').forEach(b=>b.onclick=()=>{$$('#etabs .etab').forEach(x=>x.setAttribute('aria-selected',x===b));$$('.epanel').forEach(p=>p.hidden=p.dataset.panel!==b.dataset.p)});
 
@@ -885,6 +949,45 @@ function hours(){
   $('#live').classList.toggle('off',!open);$('#live .status-dot').classList.toggle('off',!open);$('#liveT').textContent=txt;
   $('#factStatus').innerHTML=`<span class="status-dot${open?'':' off'}"></span>`+txt;
 }
+
+/* ---------- Ich-Zeit-Uhr ---------- */
+const DC=130,DR=100;
+const pt=(m,r=DR)=>{const a=(m/180)*2*Math.PI-Math.PI/2;return[DC+r*Math.cos(a),DC+r*Math.sin(a)]};
+const arc=(m0,m1,r=DR)=>{if(m1<=m0)return'';if(m1>=179.9)m1=179.9;const[a,b]=pt(m0,r),[c,d]=pt(m1,r);return`M${a.toFixed(1)} ${b.toFixed(1)}A${r} ${r} 0 ${m1-m0>90?1:0} 1 ${c.toFixed(1)} ${d.toFixed(1)}`};
+function todayLeft(){const z=zurich();if(holiday(z.y,z.m,z.dd))return{hol:1};const o=H[z.d];
+  if(o&&z.h>=o[0]&&z.h<o[1])return{open:1,close:o[1],left:Math.floor((o[1]-z.h)*60/15)*15};return{open:0}}
+const LAB={30:'30′',60:'1 h',90:'1½ h',120:'2 h',150:'2½ h',180:'3 h'};
+function drawDial(){
+  const T0=todayLeft();
+  $('#dTicks').innerHTML=[30,60,90,120,150,180].map(v=>{const[a,b]=pt(v%180,DR+11),[c,d]=pt(v%180,DR-11),[x,y]=pt(v%180,DR+29);
+    return`<line class="d-tick" x1="${a}" y1="${b}" x2="${c}" y2="${d}"/><text class="d-lab${v<=tmax?' on':''}" x="${x}" y="${y}">${LAB[v]}</text>`}).join('');
+  $('#dArc').setAttribute('d',arc(0,tmax));
+  const[kx,ky]=pt(tmax>=180?179.9:tmax);$('#dKnob').setAttribute('cx',kx);$('#dKnob').setAttribute('cy',ky);
+  const sh=T0.open&&T0.left<180?Math.max(T0.left,0):null;
+  $('#dClosed').setAttribute('d',sh!==null?arc(Math.max(sh,1),180):'');
+  const fit=T.filter(t=>t.d<=tmax).sort((a,b)=>b.d-a.d||a.p-b.p).slice(0,3);
+  $('#dialFit').innerHTML=fit.map(t=>`<li><a href="#behandlungen">${t.n}<em>${fmt(t.d)} · ${t.ab?(L==='de'?'ab ':'from '):''}${chf(t.p)}</em></a></li>`).join('');
+  const o=$('#dialOpen');o.classList.remove('warn');let tx;
+  if(T0.hol)tx=L==='de'?'Heute ist Feiertag · Öffnungszeiten bitte telefonisch erfragen.':'Public holiday today · please call to check the hours.';
+  else if(T0.open){const c=hh(T0.close);
+    if(tmax>T0.left){o.classList.add('warn');tx=L==='de'?`Heute bis <b>${c}</b> geöffnet, noch <b>${fmt(T0.left)}</b> – für mehr Ich‑Zeit lieber einen anderen Tag wählen.`:`Open today until <b>${c}</b> – that's <b>${fmt(T0.left)}</b> left. For more me‑time, pick another day.`}
+    else tx=L==='de'?`Heute geöffnet bis <b>${c}</b> · noch <b>${fmt(T0.left)}</b>`:`Open today until <b>${c}</b> · <b>${fmt(T0.left)}</b> left`}
+  else tx=L==='de'?'Gerade geschlossen · Termin anfragen, das Team meldet sich.':'Closed right now · send a request and the team will get back to you.';
+  o.innerHTML=tx;
+}
+{const _rg=renderGrid;renderGrid=function(){_rg();drawDial()}}
+(()=>{const d=$('#dial');let last=tmax;
+  const set=e=>{const r=d.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;
+    let m=((Math.atan2(y,x)+Math.PI/2)/(2*Math.PI)*180+180)%180;m=Math.round(m/15)*15;if(m===0)m=last>90?180:30;
+    if(last>=150&&m<=45)m=180;else if(last<=45&&m>=150)m=30;m=Math.max(30,Math.min(180,m));
+    if(m!==tmax){tmax=m;showAll=false;renderGrid()}last=m};
+  const onRing=(x,y)=>{const r=d.getBoundingClientRect(),k=Math.hypot(x-r.left-r.width/2,y-r.top-r.height/2)/(r.width/2);return k>.58&&k<1.12};
+  d.addEventListener('touchstart',e=>{const t=e.touches[0];if(t&&onRing(t.clientX,t.clientY))e.preventDefault()},{passive:false});
+  d.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'&&!onRing(e.clientX,e.clientY))return;d.setPointerCapture(e.pointerId);d.classList.add('drag');last=tmax;set(e)});
+  d.addEventListener('pointermove',e=>{if(d.classList.contains('drag'))set(e)});
+  const up=()=>d.classList.remove('drag');d.addEventListener('pointerup',up);d.addEventListener('pointercancel',up);
+})();
+setInterval(drawDial,60000);
 
 /* ---------- Termin ---------- */
 let day=null;
