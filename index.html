@@ -12,7 +12,7 @@
 <link rel="icon" href="img/logo-lotus.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Albert+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Albert+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400..700;1,400..600&family=Manrope:wght@400;500;600;700&subset=cyrillic&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#faf6f1; --bg2:#f4ebe4; --card:#fffdfb;
@@ -29,7 +29,8 @@ img{display:block;max-width:100%}
 a{color:inherit}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .wrap{width:min(1200px,100% - 40px);margin-inline:auto}
-html[data-lang="de"] [data-l="en"],html[data-lang="en"] [data-l="de"]{display:none!important}
+html:not([data-lang="de"]) [data-l="de"],html:not([data-lang="en"]) [data-l="en"],html:not([data-lang="ru"]) [data-l="ru"]{display:none!important}
+html[data-lang="ru"]{--serif:'Playfair Display',Georgia,serif;--sans:'Manrope',system-ui,-apple-system,sans-serif}
 ::selection{background:var(--plum);color:#fff}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
 
@@ -378,7 +379,7 @@ h2 sup,h3 sup{font-size:.42em;vertical-align:.95em;line-height:0;margin-left:1px
 .mpin{cursor:default}.mhl{transition:fill .3s}.map:hover .mhl{fill:#e6c3c8}
 .map-ui{position:absolute;left:16px;right:16px;bottom:16px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;pointer-events:none}
 .map-ui>*{pointer-events:auto}
-.map-cr{font-size:11.5px;color:var(--mute);background:rgba(255,253,251,.85);padding:4px 8px;border-radius:8px}
+.map-cr{white-space:nowrap;font-size:11.5px;color:var(--mute);background:rgba(255,253,251,.85);padding:4px 8px;border-radius:8px}
 .map-cr a{color:inherit}
 .map-go{padding:12px 20px;font-size:15px}
 .book{margin-top:24px;display:grid;grid-template-columns:1fr 1.25fr;gap:0;border-radius:22px;overflow:hidden;background:var(--plum);color:#fff}
@@ -431,7 +432,10 @@ footer .fl img{width:34px;height:34px}
   .draftbar{font-size:11.5px;padding:6px 10px}
   .hdr .btn{display:none}
   .logo small{display:none}
-  .logo b{font-size:13px;letter-spacing:.18em}
+  .logo b{font-size:13px;letter-spacing:.14em}
+  .logo{gap:8px}
+  .logo img{width:34px;height:34px}
+  .lang button{padding:4px 7px}
   .hero{padding:34px 0 30px}
   .lead{font-size:17px}
   .hero-cta .btn{flex:1}
@@ -484,22 +488,22 @@ footer .fl img{width:34px;height:34px}
 
 <div class="draftbar" role="note" onclick="if(!event.target.closest('a'))window.open('https://webstudio-mirku.ch/','_blank','noopener')">
   <span data-l="de">Website-Entwurf von <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · nur zur Ansicht – einige Links und Funktionen sind noch nicht aktiv.</span>
-  <span data-l="en">Website draft by <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · preview only – some links and features are not active yet.</span>
+  <span data-l="en">Website draft by <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · preview only – some links and features are not active yet.</span><span data-l="ru">Черновик сайта от <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · только предпросмотр – некоторые ссылки и функции пока не работают.</span>
 </div>
 
 <header class="hdr" id="hdr">
   <div class="wrap">
     <a class="logo" href="#top" aria-label="My Beauty Home"><img src="img/logo-lotus.webp" alt="" width="40" height="40"><span><b>My Beauty Home</b><small>Säntispark · Abtwil</small></span></a>
     <nav class="nav" aria-label="Menü">
-      <a href="#behandlungen"><span data-l="de">Behandlungen</span><span data-l="en">Treatments</span></a>
+      <a href="#behandlungen"><span data-l="de">Behandlungen</span><span data-l="en">Treatments</span><span data-l="ru">Процедуры</span></a>
       <a href="#endospheres">Endospheres®</a>
-      <a href="#pakete"><span data-l="de">Pakete</span><span data-l="en">Packages</span></a>
-      <a href="#salon">Salon</a>
-      <a href="#besuch"><span data-l="de">Besuch</span><span data-l="en">Visit</span></a>
+      <a href="#pakete"><span data-l="de">Pakete</span><span data-l="en">Packages</span><span data-l="ru">Пакеты</span></a>
+      <a href="#salon"><span data-l="de">Salon</span><span data-l="en">Salon</span><span data-l="ru">Салон</span></a>
+      <a href="#besuch"><span data-l="de">Besuch</span><span data-l="en">Visit</span><span data-l="ru">Как добраться</span></a>
     </nav>
     <a class="hdr-ig" href="https://www.instagram.com/mybeautyhome_saentispark/" target="_blank" rel="noopener" aria-label="Instagram @mybeautyhome_saentispark" title="Instagram @mybeautyhome_saentispark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></a>
-    <div class="lang" role="group" aria-label="Sprache / Language"><button type="button" data-set="de" aria-pressed="true">DE</button><button type="button" data-set="en" aria-pressed="false">EN</button></div>
-    <a class="btn btn-p" href="#termin"><span data-l="de">Termin anfragen</span><span data-l="en">Book a visit</span></a>
+    <div class="lang" role="group" aria-label="Sprache / Language"><button type="button" data-set="de" aria-pressed="true">DE</button><button type="button" data-set="en" aria-pressed="false">EN</button><button type="button" data-set="ru" aria-pressed="false">RU</button></div>
+    <a class="btn btn-p" href="#termin"><span data-l="de">Termin anfragen</span><span data-l="en">Book a visit</span><span data-l="ru">Записаться</span></a>
   </div>
 </header>
 
@@ -507,10 +511,10 @@ footer .fl img{width:34px;height:34px}
 <section class="hero">
   <div class="wrap hg">
     <div>
-      <span class="kicker"><span data-l="de">Ihre Ich‑Zeit im Säntispark</span><span data-l="en">Your me‑time at Säntispark</span></span>
+      <span class="kicker"><span data-l="de">Ihre Ich‑Zeit im Säntispark</span><span data-l="en">Your me‑time at Säntispark</span><span data-l="ru">Время для себя в Säntispark</span></span>
       <h1>Follow your <em>original</em> beauty.</h1>
       <p class="lead" data-l="de">Gesichtsbehandlungen, Hände &amp; Füsse, Waxing und <b>Endospheres®&nbsp;Therapie</b> – für Sie, für Ihn und für zwei. Alle Behandlungen mit Preisen auf einen Blick.</p>
-      <p class="lead" data-l="en">Facials, hands &amp; feet, waxing and <b>Endospheres®&nbsp;therapy</b> – for her, for him and for two. Every treatment with its price, all in one place.</p>
+      <p class="lead" data-l="en">Facials, hands &amp; feet, waxing and <b>Endospheres®&nbsp;therapy</b> – for her, for him and for two. Every treatment with its price, all in one place.</p><p class="lead" data-l="ru">Уход за лицом, руки и ноги, ваксинг и <b>Endospheres®&nbsp;терапия</b> – для неё, для него и для двоих. Каждая процедура с ценой, всё в одном месте.</p>
       <div class="dialcard" id="heroTimer">
         <div class="dial" id="dial">
           <svg viewBox="0 0 260 260" aria-hidden="true">
@@ -520,7 +524,7 @@ footer .fl img{width:34px;height:34px}
             <g id="dTicks"></g>
             <circle class="d-knob" id="dKnob" cx="130" cy="30" r="15"/>
           </svg>
-          <div class="dial-c"><small data-l="de">Ich habe heute</small><small data-l="en">Today I have</small><b class="tval">1 Std.</b></div>
+          <div class="dial-c"><small data-l="de">Ich habe heute</small><small data-l="en">Today I have</small><small data-l="ru">Сегодня у меня</small><b class="tval">1 Std.</b></div>
           <input type="range" class="trange dial-in" min="30" max="180" step="15" value="60" aria-label="Freie Zeit in Minuten / Free time in minutes">
         </div>
         <div class="dial-side">
@@ -530,7 +534,7 @@ footer .fl img{width:34px;height:34px}
         </div>
       </div>
       <div class="hero-cta">
-        <a class="btn btn-p" href="#termin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg><span data-l="de">Termin anfragen</span><span data-l="en">Book a visit</span></a>
+        <a class="btn btn-p" href="#termin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg><span data-l="de">Termin anfragen</span><span data-l="en">Book a visit</span><span data-l="ru">Записаться</span></a>
       </div>
     </div>
     <div class="hero-r">
@@ -539,14 +543,14 @@ footer .fl img{width:34px;height:34px}
         <button type="button" id="playBtn" aria-label="Video abspielen / Play video">
           <img src="https://i.ytimg.com/vi/HNcLeldb4OI/maxres1.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/HNcLeldb4OI/maxresdefault.jpg'" alt="" loading="eager" width="1280" height="720">
           <span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>
-          <span class="vcap"><span data-l="de">2 Minuten My Beauty Home</span><span data-l="en">2 minutes at My Beauty Home</span></span>
+          <span class="vcap"><span data-l="de">2 Minuten My Beauty Home</span><span data-l="en">2 minutes at My Beauty Home</span><span data-l="ru">2 минуты в My Beauty Home</span></span>
         </button>
       </div>
     </div>
     <div class="facts">
-      <a class="fact" href="#besuch"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span><b><span data-l="de">Säntispark, 1. OG</span><span data-l="en">Säntispark, 1st floor</span></b><span data-l="de">Richtung Bäderwelt</span><span data-l="en">Towards the Bäderwelt</span></span></a>
-      <a class="fact" href="#besuch"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><b id="factStatus">&nbsp;</b><span data-l="de">Mo–Sa 9–19 · Do/Fr bis 20&nbsp;Uhr</span><span data-l="en">Mon–Sat 9 am–7 pm · Thu/Fri until&nbsp;8&nbsp;pm</span></span></a>
-      <a class="fact" href="#behandlungen"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></span><span><b><span data-l="de">Preise offen sichtbar</span><span data-l="en">Prices shown openly</span></b><span data-l="de">26 Behandlungen, ab CHF 15</span><span data-l="en">26 treatments, from CHF 15</span></span></a>
+      <a class="fact" href="#besuch"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span><b><span data-l="de">Säntispark, 1. OG</span><span data-l="en">Säntispark, 1st floor</span><span data-l="ru">Säntispark, 1-й этаж</span></b><span data-l="de">Richtung Bäderwelt</span><span data-l="en">Towards the Bäderwelt</span><span data-l="ru">В сторону Bäderwelt</span></span></a>
+      <a class="fact" href="#besuch"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><b id="factStatus">&nbsp;</b><span data-l="de">Mo–Sa 9–19 · Do/Fr bis 20&nbsp;Uhr</span><span data-l="en">Mon–Sat 9 am–7 pm · Thu/Fri until&nbsp;8&nbsp;pm</span><span data-l="ru">Пн–Сб 9:00–19:00 · Чт/Пт до&nbsp;20:00</span></span></a>
+      <a class="fact" href="#behandlungen"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></span><span><b><span data-l="de">Preise offen sichtbar</span><span data-l="en">Prices shown openly</span><span data-l="ru">Цены открыто</span></b><span data-l="de">26 Behandlungen, ab CHF 15</span><span data-l="en">26 treatments, from CHF 15</span><span data-l="ru">26 процедур, от CHF 15</span></span></a>
     </div>
     </div>
   </div>
@@ -555,15 +559,15 @@ footer .fl img{width:34px;height:34px}
 <section class="sec menu" id="behandlungen">
   <div class="wrap">
     <div class="sec-h">
-      <span class="kicker"><span data-l="de">Behandlungen &amp; Preise</span><span data-l="en">Treatments &amp; prices</span></span>
+      <span class="kicker"><span data-l="de">Behandlungen &amp; Preise</span><span data-l="en">Treatments &amp; prices</span><span data-l="ru">Процедуры и цены</span></span>
       <h2 data-l="de">Wie viel Ich‑Zeit haben Sie <em>heute?</em></h2>
-      <h2 data-l="en">How much me‑time do you have <em>today?</em></h2>
+      <h2 data-l="en">How much me‑time do you have <em>today?</em></h2><h2 data-l="ru">Сколько времени для себя <em>у вас сегодня?</em></h2>
       <p data-l="de">Vor der Bäderwelt, nach dem Einkauf oder in der Mittagspause: Stellen Sie Ihre freie Zeit ein – wir zeigen, was hineinpasst. Mit Preis und Ablauf.</p>
-      <p data-l="en">Before the pools, after shopping or in your lunch break: set the time you have – we show what fits. With the price and the steps.</p>
+      <p data-l="en">Before the pools, after shopping or in your lunch break: set the time you have – we show what fits. With the price and the steps.</p><p data-l="ru">Перед бассейнами, после покупок или в обеденный перерыв: укажите, сколько у вас времени, – мы покажем, что подходит. С ценой и всеми этапами.</p>
     </div>
     <div class="tabs" role="tablist" id="tabs"></div>
     <div class="timer">
-      <div class="t-read"><small data-l="de">Ich habe</small><small data-l="en">I have</small><b class="tval">1 Std.</b></div>
+      <div class="t-read"><small data-l="de">Ich habe</small><small data-l="en">I have</small><small data-l="ru">У меня есть</small><b class="tval">1 Std.</b></div>
       <div class="t-track">
         <input type="range" class="trange" min="30" max="180" step="15" value="60" aria-label="Freie Zeit in Minuten / Free time in minutes">
         <div class="t-ticks"></div>
@@ -571,7 +575,7 @@ footer .fl img{width:34px;height:34px}
       <div class="t-count tcount"></div>
     </div>
     <div class="grid" id="grid" aria-live="polite"></div>
-    <div class="brands"><span data-l="de">Wir arbeiten mit</span><span data-l="en">We work with</span><b>NANNIC®</b><b>OPI®</b><b>GLO®</b><b>ENDOSPHERES®</b></div>
+    <div class="brands"><span data-l="de">Wir arbeiten mit</span><span data-l="en">We work with</span><span data-l="ru">Мы работаем с</span><b>NANNIC®</b><b>OPI®</b><b>GLO®</b><b>ENDOSPHERES®</b></div>
   </div>
 </section>
 
@@ -579,24 +583,24 @@ footer .fl img{width:34px;height:34px}
   <div class="wrap">
     <div class="endo-top">
       <div>
-        <span class="kicker">Endospheres® Therapy</span>
+        <span class="kicker"><span data-l="de">Endospheres® Therapy</span><span data-l="en">Endospheres® Therapy</span><span data-l="ru">Endospheres® терапия</span></span>
         <h2 data-l="de">55 Kugeln. <em>Ein Rhythmus.</em></h2>
-        <h2 data-l="en">55 spheres. <em>One rhythm.</em></h2>
+        <h2 data-l="en">55 spheres. <em>One rhythm.</em></h2><h2 data-l="ru">55 шариков. <em>Один ритм.</em></h2>
         <div class="sec-h" style="margin:0">
           <p data-l="de">Das Herzstück ist eine Rolle mit 55 Silikonkugeln: sanfte, rhythmische Mikrovibration. Nicht-invasiv, nach einem festen Protokoll, entwickelt in Italien.</p>
-          <p data-l="en">At its heart is a roller with 55 silicone spheres: gentle, rhythmic micro-vibration. Non-invasive, following a set protocol, developed in Italy.</p>
+          <p data-l="en">At its heart is a roller with 55 silicone spheres: gentle, rhythmic micro-vibration. Non-invasive, following a set protocol, developed in Italy.</p><p data-l="ru">В основе – валик с 55 силиконовыми шариками: мягкая ритмичная микровибрация. Неинвазивно, по чёткому протоколу, разработано в Италии.</p>
         </div>
-        <div class="sp-cap sp-cap-l"><span class="n">55</span><p data-l="de">So arbeitet die Rolle: Welle für Welle, im Takt der Mikrovibration.</p><p data-l="en">This is how the roller works: wave after wave, in the rhythm of the micro-vibration.</p></div>
+        <div class="sp-cap sp-cap-l"><span class="n">55</span><p data-l="de">So arbeitet die Rolle: Welle für Welle, im Takt der Mikrovibration.</p><p data-l="en">This is how the roller works: wave after wave, in the rhythm of the micro-vibration.</p><p data-l="ru">Так работает валик: волна за волной, в ритме микровибрации.</p></div>
         <div class="chips">
-          <span class="chip" data-l="de">100 % nicht-invasiv</span><span class="chip" data-l="en">100% non-invasive</span>
-          <span class="chip">Made in Italy</span>
-          <span class="chip" data-l="de">Gesicht &amp; Körper</span><span class="chip" data-l="en">Face &amp; body</span>
-          <span class="chip" data-l="de">3. Generation: Evolution</span><span class="chip" data-l="en">3rd generation: Evolution</span>
+          <span class="chip" data-l="de">100 % nicht-invasiv</span><span class="chip" data-l="en">100% non-invasive</span><span class="chip" data-l="ru">100% неинвазивно</span>
+          <span class="chip"><span data-l="de">Made in Italy</span><span data-l="en">Made in Italy</span><span data-l="ru">Сделано в Италии</span></span>
+          <span class="chip" data-l="de">Gesicht &amp; Körper</span><span class="chip" data-l="en">Face &amp; body</span><span class="chip" data-l="ru">Лицо и тело</span>
+          <span class="chip" data-l="de">3. Generation: Evolution</span><span class="chip" data-l="en">3rd generation: Evolution</span><span class="chip" data-l="ru">3-е поколение: Evolution</span>
         </div>
       </div>
       <div class="spheres" aria-hidden="true">
         <div class="sgrid" id="sgrid"></div>
-        <div class="sp-hint"><span class="ms"><span data-l="de">Mit der Maus darüberfahren · Klick = eine Welle</span><span data-l="en">Move your mouse across · click for a wave</span></span><span class="tch"><span data-l="de">Antippen = eine Welle</span><span data-l="en">Tap for a wave</span></span></div>
+        <div class="sp-hint"><span class="ms"><span data-l="de">Mit der Maus darüberfahren · Klick = eine Welle</span><span data-l="en">Move your mouse across · click for a wave</span><span data-l="ru">Проведите мышкой · клик – и пойдёт волна</span></span><span class="tch"><span data-l="de">Antippen = eine Welle</span><span data-l="en">Tap for a wave</span><span data-l="ru">Коснитесь – и пойдёт волна</span></span></div>
       </div>
     </div>
 
@@ -611,14 +615,14 @@ footer .fl img{width:34px;height:34px}
       <div>
         <h3>Endospheres<sup>®</sup> <em>Face</em></h3>
         <p data-l="de">Pflegt die Gesichtshaut und bringt Ihre ursprüngliche Ausstrahlung zurück.</p>
-        <p data-l="en">Cares for the skin of your face and brings back your natural glow.</p>
+        <p data-l="en">Cares for the skin of your face and brings back your natural glow.</p><p data-l="ru">Ухаживает за кожей лица и возвращает естественное сияние.</p>
         <ul class="eff" data-l="de"><li>Haut wirkt glatter</li><li>Für ein strafferes Hautgefühl</li><li>Frischer Ausdruck</li><li>Wohltuend und entspannend</li></ul>
-        <ul class="eff" data-l="en"><li>Skin looks smoother</li><li>For a firmer-feeling skin</li><li>A fresher look</li><li>Soothing and relaxing</li></ul>
-        <table class="etable"><thead><tr><th data-l="de">Behandlung</th><th data-l="en">Treatment</th><th data-l="de">Einzeln</th><th data-l="en">Single</th><th><span data-l="de">6er-Abo</span><span data-l="en">6 sessions</span></th><th><span data-l="de">12er-Abo</span><span data-l="en">12 sessions</span></th></tr></thead>
+        <ul class="eff" data-l="en"><li>Skin looks smoother</li><li>For a firmer-feeling skin</li><li>A fresher look</li><li>Soothing and relaxing</li></ul><ul class="eff" data-l="ru"><li>Кожа выглядит более гладкой</li><li>Ощущение более упругой кожи</li><li>Более свежий вид</li><li>Успокаивает и расслабляет</li></ul>
+        <table class="etable"><thead><tr><th data-l="de">Behandlung</th><th data-l="en">Treatment</th><th data-l="ru">Процедура</th><th data-l="de">Einzeln</th><th data-l="en">Single</th><th data-l="ru">Разово</th><th><span data-l="de">6er-Abo</span><span data-l="en">6 sessions</span><span data-l="ru">6 сеансов</span></th><th><span data-l="de">12er-Abo</span><span data-l="en">12 sessions</span><span data-l="ru">12 сеансов</span></th></tr></thead>
         <tbody>
-          <tr><td><span data-l="de">Gesicht</span><span data-l="en">Face</span><small><span data-l="de">30 Min.</span><span data-l="en">30 min</span></small></td><td>CHF 130</td><td>CHF 690</td><td>CHF 1’350</td></tr>
-          <tr><td><span data-l="de">Gesicht</span><span data-l="en">Face</span><small><span data-l="de">45 Min.</span><span data-l="en">45 min</span></small></td><td>CHF 170</td><td>CHF 950</td><td>CHF 1’850</td></tr>
-          <tr><td><span data-l="de">Gesicht, Hals &amp; Dekolleté</span><span data-l="en">Face, neck &amp; décolleté</span><small><span data-l="de">60 Min.</span><span data-l="en">60 min</span></small></td><td>CHF 220</td><td>CHF 1’250</td><td>CHF 2’400</td></tr>
+          <tr><td><span data-l="de">Gesicht</span><span data-l="en">Face</span><span data-l="ru">Лицо</span><small><span data-l="de">30 Min.</span><span data-l="en">30 min</span><span data-l="ru">30 мин</span></small></td><td>CHF 130</td><td>CHF 690</td><td>CHF 1’350</td></tr>
+          <tr><td><span data-l="de">Gesicht</span><span data-l="en">Face</span><span data-l="ru">Лицо</span><small><span data-l="de">45 Min.</span><span data-l="en">45 min</span><span data-l="ru">45 мин</span></small></td><td>CHF 170</td><td>CHF 950</td><td>CHF 1’850</td></tr>
+          <tr><td><span data-l="de">Gesicht, Hals &amp; Dekolleté</span><span data-l="en">Face, neck &amp; décolleté</span><span data-l="ru">Лицо, шея и&nbsp;декольте</span><small><span data-l="de">60 Min.</span><span data-l="en">60 min</span><span data-l="ru">60 мин</span></small></td><td>CHF 220</td><td>CHF 1’250</td><td>CHF 2’400</td></tr>
         </tbody></table>
       </div>
     </div>
@@ -628,13 +632,13 @@ footer .fl img{width:34px;height:34px}
       <div>
         <h3>Endospheres<sup>®</sup> <em>Body</em></h3>
         <p data-l="de">Von den Füssen bis zum Hals, vom Gesäss bis zu den Armen – eine wohltuende Ganzkörperbehandlung.</p>
-        <p data-l="en">From the feet to the neck, from the bottom to the arms – a soothing full-body treatment.</p>
+        <p data-l="en">From the feet to the neck, from the bottom to the arms – a soothing full-body treatment.</p><p data-l="ru">От стоп до шеи, от ягодиц до рук – успокаивающая процедура для всего тела.</p>
         <ul class="eff" data-l="de"><li>Leichteres Gefühl in den Beinen</li><li>Für ein strafferes Hautgefühl</li><li>Lockert verspannte Muskeln</li><li>Wohltuend und entspannend</li></ul>
-        <ul class="eff" data-l="en"><li>Legs feel lighter</li><li>For a firmer-feeling skin</li><li>Loosens tense muscles</li><li>Soothing and relaxing</li></ul>
-        <table class="etable"><thead><tr><th data-l="de">Behandlung</th><th data-l="en">Treatment</th><th data-l="de">Einzeln</th><th data-l="en">Single</th><th><span data-l="de">6er-Abo</span><span data-l="en">6 sessions</span></th><th><span data-l="de">12er-Abo</span><span data-l="en">12 sessions</span></th></tr></thead>
+        <ul class="eff" data-l="en"><li>Legs feel lighter</li><li>For a firmer-feeling skin</li><li>Loosens tense muscles</li><li>Soothing and relaxing</li></ul><ul class="eff" data-l="ru"><li>Лёгкость в ногах</li><li>Ощущение более упругой кожи</li><li>Расслабляет напряжённые мышцы</li><li>Успокаивает и расслабляет</li></ul>
+        <table class="etable"><thead><tr><th data-l="de">Behandlung</th><th data-l="en">Treatment</th><th data-l="ru">Процедура</th><th data-l="de">Einzeln</th><th data-l="en">Single</th><th data-l="ru">Разово</th><th><span data-l="de">6er-Abo</span><span data-l="en">6 sessions</span><span data-l="ru">6 сеансов</span></th><th><span data-l="de">12er-Abo</span><span data-l="en">12 sessions</span><span data-l="ru">12 сеансов</span></th></tr></thead>
         <tbody>
-          <tr><td><span data-l="de">Körper</span><span data-l="en">Body</span><small><span data-l="de">50 Min.</span><span data-l="en">50 min</span></small></td><td>CHF 180</td><td>CHF 990</td><td>CHF 1’950</td></tr>
-          <tr><td><span data-l="de">Körper</span><span data-l="en">Body</span><small><span data-l="de">75 Min.</span><span data-l="en">75 min</span></small></td><td>CHF 250</td><td>CHF 1’400</td><td>CHF 2’700</td></tr>
+          <tr><td><span data-l="de">Körper</span><span data-l="en">Body</span><span data-l="ru">Тело</span><small><span data-l="de">50 Min.</span><span data-l="en">50 min</span><span data-l="ru">50 мин</span></small></td><td>CHF 180</td><td>CHF 990</td><td>CHF 1’950</td></tr>
+          <tr><td><span data-l="de">Körper</span><span data-l="en">Body</span><span data-l="ru">Тело</span><small><span data-l="de">75 Min.</span><span data-l="en">75 min</span><span data-l="ru">75 мин</span></small></td><td>CHF 250</td><td>CHF 1’400</td><td>CHF 2’700</td></tr>
         </tbody></table>
       </div>
     </div>
@@ -644,13 +648,13 @@ footer .fl img{width:34px;height:34px}
       <div>
         <h3>Evolution <em>&amp; Iperonda<sup>®</sup></em></h3>
         <p data-l="de">Die dritte Generation von Endospheres®. Neu für den Bauch: das Iperonda®-Band aktiviert die Bauchmuskeln. Endospheres® bereitet die Muskeln auf das Training vor und lockert sie danach.</p>
-        <p data-l="en">The third generation of Endospheres®. New for the tummy: the Iperonda® belt activates the tummy muscles. Endospheres® prepares the muscles for training and loosens them afterwards.</p>
+        <p data-l="en">The third generation of Endospheres®. New for the tummy: the Iperonda® belt activates the tummy muscles. Endospheres® prepares the muscles for training and loosens them afterwards.</p><p data-l="ru">Третье поколение Endospheres®. Новое для живота: пояс Iperonda® активирует мышцы живота. Endospheres® готовит мышцы к тренировке и расслабляет их после.</p>
         <ul class="eff" data-l="de"><li>Aktiviert die Bauchmuskeln</li><li>Lockert die Muskeln nach dem Sport</li><li>Leichteres Gefühl in den Beinen</li><li>Für ein strafferes Hautgefühl</li></ul>
-        <ul class="eff" data-l="en"><li>Activates the tummy muscles</li><li>Loosens muscles after sport</li><li>Legs feel lighter</li><li>For a firmer-feeling skin</li></ul>
-        <table class="etable"><thead><tr><th data-l="de">Behandlung</th><th data-l="en">Treatment</th><th data-l="de">Einzeln</th><th data-l="en">Single</th><th><span data-l="de">6er-Abo</span><span data-l="en">6 sessions</span></th><th><span data-l="de">12er-Abo</span><span data-l="en">12 sessions</span></th></tr></thead>
+        <ul class="eff" data-l="en"><li>Activates the tummy muscles</li><li>Loosens muscles after sport</li><li>Legs feel lighter</li><li>For a firmer-feeling skin</li></ul><ul class="eff" data-l="ru"><li>Активирует мышцы живота</li><li>Расслабляет мышцы после спорта</li><li>Лёгкость в ногах</li><li>Ощущение более упругой кожи</li></ul>
+        <table class="etable"><thead><tr><th data-l="de">Behandlung</th><th data-l="en">Treatment</th><th data-l="ru">Процедура</th><th data-l="de">Einzeln</th><th data-l="en">Single</th><th data-l="ru">Разово</th><th><span data-l="de">6er-Abo</span><span data-l="en">6 sessions</span><span data-l="ru">6 сеансов</span></th><th><span data-l="de">12er-Abo</span><span data-l="en">12 sessions</span><span data-l="ru">12 сеансов</span></th></tr></thead>
         <tbody>
-          <tr><td>Evolution Body<small><span data-l="de">50 Min.</span><span data-l="en">50 min</span></small></td><td><span data-l="de">ab</span><span data-l="en">from</span> CHF 195</td><td>–</td><td>–</td></tr>
-          <tr><td>Iperonda® «2Brain»<small><span data-l="de">30 Min.</span><span data-l="en">30 min</span></small></td><td>CHF 95</td><td>CHF 510</td><td>CHF 1’025</td></tr>
+          <tr><td>Evolution Body<small><span data-l="de">50 Min.</span><span data-l="en">50 min</span><span data-l="ru">50 мин</span></small></td><td><span data-l="de">ab</span><span data-l="en">from</span><span data-l="ru">от</span> CHF 195</td><td>–</td><td>–</td></tr>
+          <tr><td>Iperonda® «2Brain»<small><span data-l="de">30 Min.</span><span data-l="en">30 min</span><span data-l="ru">30 мин</span></small></td><td>CHF 95</td><td>CHF 510</td><td>CHF 1’025</td></tr>
         </tbody></table>
       </div>
     </div>
@@ -658,12 +662,12 @@ footer .fl img{width:34px;height:34px}
     <div class="calc" id="rechner">
       <div class="calc-l">
         <h3 data-l="de">Abo-<em>Rechner</em></h3>
-        <h3 data-l="en">Course <em>calculator</em></h3>
+        <h3 data-l="en">Course <em>calculator</em></h3><h3 data-l="ru">Калькулятор <em>абонемента</em></h3>
         <p data-l="de">Wie viel sparen Sie mit einem 6er- oder 12er-Abo?</p>
-        <p data-l="en">How much do you save with a course of 6 or 12 sessions?</p>
-        <label for="cTreat"><span data-l="de">Behandlung</span><span data-l="en">Treatment</span></label>
+        <p data-l="en">How much do you save with a course of 6 or 12 sessions?</p><p data-l="ru">Сколько вы сэкономите с абонементом на 6 или 12 сеансов?</p>
+        <label for="cTreat"><span data-l="de">Behandlung</span><span data-l="en">Treatment</span><span data-l="ru">Процедура</span></label>
         <select id="cTreat"></select>
-        <label><span data-l="de">Sitzungen</span><span data-l="en">Sessions</span></label>
+        <label><span data-l="de">Sitzungen</span><span data-l="en">Sessions</span><span data-l="ru">Сеансы</span></label>
         <div class="seg" id="cSeg"><button type="button" data-n="1" aria-pressed="false">1×</button><button type="button" data-n="6" aria-pressed="true">6×</button><button type="button" data-n="12" aria-pressed="false">12×</button></div>
       </div>
       <div class="calc-r" aria-live="polite">
@@ -671,7 +675,7 @@ footer .fl img{width:34px;height:34px}
         <div class="res-sub" id="cPer">–</div>
         <div class="save" id="cSave"><span id="cSaveL"></span><b id="cSaveV">–</b></div>
         <div class="bar"><i id="cBar"></i></div>
-        <div class="bar-l"><span data-l="de">Preis pro Sitzung im Vergleich zum Einzelpreis</span><span data-l="en">Price per session compared with the single price</span><span id="cPct"></span></div>
+        <div class="bar-l"><span data-l="de">Preis pro Sitzung im Vergleich zum Einzelpreis</span><span data-l="en">Price per session compared with the single price</span><span data-l="ru">Цена за сеанс по сравнению с разовой ценой</span><span id="cPct"></span></div>
       </div>
     </div>
   </div>
@@ -680,37 +684,37 @@ footer .fl img{width:34px;height:34px}
 <section class="sec" id="pakete">
   <div class="wrap">
     <div class="sec-h">
-      <span class="kicker"><span data-l="de">Pakete</span><span data-l="en">Packages</span></span>
+      <span class="kicker"><span data-l="de">Pakete</span><span data-l="en">Packages</span><span data-l="ru">Пакеты</span></span>
       <h2 data-l="de">Ein paar Stunden <em>nur für Sie.</em></h2>
-      <h2 data-l="en">A few hours <em>just for you.</em></h2>
+      <h2 data-l="en">A few hours <em>just for you.</em></h2><h2 data-l="ru">Несколько часов <em>только для вас.</em></h2>
       <p data-l="de">Drei Pakete, mehrere Behandlungen am Stück – auch schön als Geschenk.</p>
-      <p data-l="en">Three packages, several treatments in one go – lovely as a gift, too.</p>
+      <p data-l="en">Three packages, several treatments in one go – lovely as a gift, too.</p><p data-l="ru">Три пакета, несколько процедур подряд – прекрасно и в подарок.</p>
     </div>
     <div class="pk">
       <article class="pcard">
         <div class="medal m-br"></div>
-        <h3>Bronze</h3><div class="pt"><span data-l="de">2 Stunden</span><span data-l="en">2 hours</span></div>
+        <h3>Bronze</h3><div class="pt"><span data-l="de">2 Stunden</span><span data-l="en">2 hours</span><span data-l="ru">2 часа</span></div>
         <div class="pp">CHF 270</div>
         <ul data-l="de"><li>Klassische Gesichtsbehandlung</li><li>Paraffinbad</li><li>Augenbrauen färben</li><li>Lichttherapie</li></ul>
-        <ul data-l="en"><li>Classic facial</li><li>Paraffin bath</li><li>Eyebrow tint</li><li>Light therapy</li></ul>
-        <a class="btn btn-o" href="#termin" data-pick="Paket Bronze"><span data-l="de">Bronze anfragen</span><span data-l="en">Ask for Bronze</span></a>
+        <ul data-l="en"><li>Classic facial</li><li>Paraffin bath</li><li>Eyebrow tint</li><li>Light therapy</li></ul><ul data-l="ru"><li>Классический уход за лицом</li><li>Парафиновая ванночка</li><li>Окрашивание бровей</li><li>Светотерапия</li></ul>
+        <a class="btn btn-o" href="#termin" data-pick="Paket Bronze"><span data-l="de">Bronze anfragen</span><span data-l="en">Ask for Bronze</span><span data-l="ru">Узнать о Bronze</span></a>
       </article>
       <article class="pcard">
         <div class="medal m-go"></div>
-        <h3>Gold</h3><div class="pt"><span data-l="de">3 Stunden</span><span data-l="en">3 hours</span></div>
+        <h3>Gold</h3><div class="pt"><span data-l="de">3 Stunden</span><span data-l="en">3 hours</span><span data-l="ru">3 часа</span></div>
         <div class="pp">CHF 330</div>
         <ul data-l="de"><li>Gesichtsbehandlung de Luxe mit Wirkstoffseren</li><li>Manicure mit OPI®</li><li>Fusspeeling &amp; Fussmassage</li></ul>
-        <ul data-l="en"><li>Deluxe facial with active serums</li><li>Manicure with OPI®</li><li>Foot scrub &amp; foot massage</li></ul>
-        <a class="btn btn-o" href="#termin" data-pick="Paket Gold"><span data-l="de">Gold anfragen</span><span data-l="en">Ask for Gold</span></a>
+        <ul data-l="en"><li>Deluxe facial with active serums</li><li>Manicure with OPI®</li><li>Foot scrub &amp; foot massage</li></ul><ul data-l="ru"><li>Делюкс-уход за лицом с активными сыворотками</li><li>Маникюр с OPI®</li><li>Пилинг и массаж стоп</li></ul>
+        <a class="btn btn-o" href="#termin" data-pick="Paket Gold"><span data-l="de">Gold anfragen</span><span data-l="en">Ask for Gold</span><span data-l="ru">Узнать о Gold</span></a>
       </article>
       <article class="pcard dia">
-        <span class="ribbon" data-l="de">Zu zweit</span><span class="ribbon" data-l="en">For two</span>
+        <span class="ribbon" data-l="de">Zu zweit</span><span class="ribbon" data-l="en">For two</span><span class="ribbon" data-l="ru">Для двоих</span>
         <div class="medal m-di"></div>
-        <h3>Diamond</h3><div class="pt"><span data-l="de">2,5 Stunden · für Paare</span><span data-l="en">2.5 hours · for couples</span></div>
+        <h3>Diamond</h3><div class="pt"><span data-l="de">2,5 Stunden · für Paare</span><span data-l="en">2.5 hours · for couples</span><span data-l="ru">2,5 часа · для пар</span></div>
         <div class="pp">CHF 580</div>
         <ul data-l="de"><li>Gesichtsbehandlung «Love Your Age»</li><li>Manicure / Pedicure</li><li>Augenbrauenstyling</li><li>Entspannungsmassage</li></ul>
-        <ul data-l="en"><li>«Love Your Age» facial</li><li>Manicure / pedicure</li><li>Eyebrow styling</li><li>Relaxing massage</li></ul>
-        <a class="btn btn-g" href="#termin" data-pick="Paket Diamond"><span data-l="de">Diamond anfragen</span><span data-l="en">Ask for Diamond</span></a>
+        <ul data-l="en"><li>«Love Your Age» facial</li><li>Manicure / pedicure</li><li>Eyebrow styling</li><li>Relaxing massage</li></ul><ul data-l="ru"><li>Уход за лицом «Love Your Age»</li><li>Маникюр / педикюр</li><li>Оформление бровей</li><li>Расслабляющий массаж</li></ul>
+        <a class="btn btn-g" href="#termin" data-pick="Paket Diamond"><span data-l="de">Diamond anfragen</span><span data-l="en">Ask for Diamond</span><span data-l="ru">Узнать о Diamond</span></a>
       </article>
     </div>
   </div>
@@ -720,15 +724,15 @@ footer .fl img{width:34px;height:34px}
   <div class="wrap">
     <div class="sphoto">
       <img src="img/salon.webp" alt="Behandlungsraum von My Beauty Home" loading="lazy" width="1024" height="683">
-      <div class="badge"><b data-l="de">Im Säntispark</b><b data-l="en">At Säntispark</b><span data-l="de">1. OG, Richtung Bäderwelt</span><span data-l="en">1st floor, towards the Bäderwelt</span></div>
+      <div class="badge"><b data-l="de">Im Säntispark</b><b data-l="en">At Säntispark</b><b data-l="ru">В Säntispark</b><span data-l="de">1. OG, Richtung Bäderwelt</span><span data-l="en">1st floor, towards the Bäderwelt</span><span data-l="ru">1-й этаж, в сторону Bäderwelt</span></div>
     </div>
     <div>
-      <span class="kicker"><span data-l="de">Über uns</span><span data-l="en">About us</span></span>
+      <span class="kicker"><span data-l="de">Über uns</span><span data-l="en">About us</span><span data-l="ru">О нас</span></span>
       <h2 data-l="de">Hell, ruhig – <em>Ihre Ich‑Zeit.</em></h2>
-      <h2 data-l="en">Bright, calm – <em>your me‑time.</em></h2>
+      <h2 data-l="en">Bright, calm – <em>your me‑time.</em></h2><h2 data-l="ru">Светло, тихо – <em>ваше время.</em></h2>
       <div class="sec-h" style="margin:0">
         <p data-l="de">Wir glauben an die Kraft der Natur und der Selbstpflege. In unseren hellen Räumen im Säntispark – 1. OG, Richtung Bäderwelt – nehmen wir uns Zeit für jeden Gast – für Haut, Kopf und Seele.</p>
-        <p data-l="en">We believe in the power of nature and self-care. In our bright rooms at Säntispark – 1st floor, towards the Bäderwelt – we take time for every guest – for skin, mind and soul.</p>
+        <p data-l="en">We believe in the power of nature and self-care. In our bright rooms at Säntispark – 1st floor, towards the Bäderwelt – we take time for every guest – for skin, mind and soul.</p><p data-l="ru">Мы верим в силу природы и заботы о себе. В наших светлых залах в Säntispark – 1-й этаж, в сторону Bäderwelt – мы уделяем время каждому гостю – коже, голове и душе.</p>
       </div>
     </div>
   </div>
@@ -737,25 +741,25 @@ footer .fl img{width:34px;height:34px}
 <section class="sec visit" id="besuch">
   <div class="wrap">
     <div class="sec-h">
-      <span class="kicker"><span data-l="de">Besuch</span><span data-l="en">Visit</span></span>
+      <span class="kicker"><span data-l="de">Besuch</span><span data-l="en">Visit</span><span data-l="ru">Как добраться</span></span>
       <h2 data-l="de">So finden Sie <em>zu uns.</em></h2>
-      <h2 data-l="en">How to <em>find us.</em></h2>
+      <h2 data-l="en">How to <em>find us.</em></h2><h2 data-l="ru">Как <em>нас найти.</em></h2>
     </div>
     <div class="vgrid">
       <div class="box">
-        <h3 data-l="de">Öffnungszeiten</h3><h3 data-l="en">Opening hours</h3>
+        <h3 data-l="de">Öffnungszeiten</h3><h3 data-l="en">Opening hours</h3><h3 data-l="ru">Часы работы</h3>
         <div class="livepill" id="live"><span class="status-dot"></span><span id="liveT"></span></div>
         <table class="hours" id="hours"></table>
       </div>
       <div class="box">
-        <h3 data-l="de">Weg &amp; Kontakt</h3><h3 data-l="en">Directions &amp; contact</h3>
+        <h3 data-l="de">Weg &amp; Kontakt</h3><h3 data-l="en">Directions &amp; contact</h3><h3 data-l="ru">Дорога и контакты</h3>
         <ol class="way">
           <li><i>1</i><div><b>Säntispark Abtwil</b><span>Wiesenbachstrasse 9, 9030 Abtwil</span></div></li>
-          <li><i>2</i><div><b data-l="de">1. Obergeschoss</b><b data-l="en">1st floor</b><span data-l="de">Im Säntispark</span><span data-l="en">Inside Säntispark</span></div></li>
-          <li><i>3</i><div><b data-l="de">Richtung Bäderwelt</b><b data-l="en">Towards the Bäderwelt</b><span data-l="de">Dort sind wir – willkommen!</span><span data-l="en">That's where we are – welcome!</span></div></li>
+          <li><i>2</i><div><b data-l="de">1. Obergeschoss</b><b data-l="en">1st floor</b><b data-l="ru">1-й этаж</b><span data-l="de">Im Säntispark</span><span data-l="en">Inside Säntispark</span><span data-l="ru">Внутри Säntispark</span></div></li>
+          <li><i>3</i><div><b data-l="de">Richtung Bäderwelt</b><b data-l="en">Towards the Bäderwelt</b><b data-l="ru">В сторону Bäderwelt</b><span data-l="de">Dort sind wir – willkommen!</span><span data-l="en">That's where we are – welcome!</span><span data-l="ru">Мы здесь – добро пожаловать!</span></div></li>
         </ol>
         <div class="contact">
-          <a class="cbtn" href="tel:+41713111818"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span><small data-l="de">Salon</small><small data-l="en">Salon</small><b>071 311 18 18</b></span></a>
+          <a class="cbtn" href="tel:+41713111818"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span><small data-l="de">Salon</small><small data-l="en">Salon</small><small data-l="ru">Салон</small><b>071 311 18 18</b></span></a>
           <a class="cbtn" href="https://wa.me/41798875555" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.7.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg><span><small>WhatsApp</small><b>079 887 55 55</b></span></a>
           <a class="cbtn wide" href="mailto:info@mybeautyhome.ch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="M3 6.5l9 6.5 9-6.5"/></svg><span><small>E-Mail</small><b>info@mybeautyhome.ch</b></span></a>
           <a class="cbtn wide" href="https://www.instagram.com/mybeautyhome_saentispark/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span><small>Instagram</small><b>@mybeautyhome_saentispark</b></span></a>
@@ -783,24 +787,24 @@ footer .fl img{width:34px;height:34px}
 <g class="mp" transform="translate(926 588)"><rect x="-9" y="-9" width="18" height="18" rx="5"/><text y="4.5">P</text></g><g class="mp" transform="translate(819 587)"><rect x="-9" y="-9" width="18" height="18" rx="5"/><text y="4.5">P</text></g><g class="mp" transform="translate(469 489)"><rect x="-9" y="-9" width="18" height="18" rx="5"/><text y="4.5">P</text></g>
 <g class="mbus" transform="translate(755 500)"><circle r="11"/><path d="M-5-5h10v8h-10z M-5 3v2 M5 3v2 M-5-1h10" /></g>
 <g class="mbl" transform="translate(773 505)"><text>Bus Säntispark</text></g>
-<g class="mcard" transform="translate(474 250)"><rect width="270" height="80" rx="16"/><text class="mct" x="20" y="34">My Beauty Home</text><text class="mcs" x="20" y="60" data-l="de">Säntispark · 1. OG, Richtung Bäderwelt</text><text class="mcs" x="20" y="60" data-l="en">Säntispark · 1st floor, to the Bäderwelt</text><path d="M270 30 l12 10 -12 10z"/></g>
+<g class="mcard" transform="translate(474 250)"><rect width="270" height="80" rx="16"/><text class="mct" x="20" y="34">My Beauty Home</text><text class="mcs" x="20" y="60" data-l="de">Säntispark · 1. OG, Richtung Bäderwelt</text><text class="mcs" x="20" y="60" data-l="en">Säntispark · 1st floor, to the Bäderwelt</text><text class="mcs" x="20" y="60" data-l="ru">Säntispark · 1-й этаж, к Bäderwelt</text><path d="M270 30 l12 10 -12 10z"/></g>
 <g class="mpin" transform="translate(780 290)"><circle class="mpulse" r="18"/><circle r="15" fill="#5a1c3e" stroke="#fffdfb" stroke-width="4"/><circle r="4.5" fill="#e3c9a4"/></g>
-</svg><div class="map-ui"><small class="map-cr">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></small><a class="btn btn-p map-go" href="https://www.google.com/maps/dir/?api=1&amp;destination=Wiesenbachstrasse+9,+9030+Abtwil" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l18-8-8 18-2-8z"/></svg><span data-l="de">Route planen</span><span data-l="en">Get directions</span></a></div></div>
+</svg><div class="map-ui"><small class="map-cr">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></small><a class="btn btn-p map-go" href="https://www.google.com/maps/dir/?api=1&amp;destination=Wiesenbachstrasse+9,+9030+Abtwil" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l18-8-8 18-2-8z"/></svg><span data-l="de">Route planen</span><span data-l="en">Get directions</span><span data-l="ru">Построить маршрут</span></a></div></div>
 
     <div class="book" id="termin">
       <div class="book-l">
         <h3 data-l="de">Termin <em>anfragen</em></h3>
-        <h3 data-l="en">Ask for an <em>appointment</em></h3>
+        <h3 data-l="en">Ask for an <em>appointment</em></h3><h3 data-l="ru">Записаться <em>на приём</em></h3>
         <p data-l="de">Wählen Sie Behandlung und Wunschtag – Ihre Anfrage geht direkt per WhatsApp oder E-Mail an uns. Wir melden uns mit einem passenden Termin.</p>
-        <p data-l="en">Choose a treatment and your preferred day – your request goes straight to us by WhatsApp or e-mail. We'll reply with a time that suits you.</p>
+        <p data-l="en">Choose a treatment and your preferred day – your request goes straight to us by WhatsApp or e-mail. We'll reply with a time that suits you.</p><p data-l="ru">Выберите процедуру и удобный день – запрос придёт прямо к нам в WhatsApp или по e-mail. Мы ответим и предложим удобное время.</p>
       </div>
       <form class="book-r" id="bookForm" onsubmit="return false">
-        <div class="f"><label for="bTreat"><span data-l="de">Behandlung</span><span data-l="en">Treatment</span></label><select id="bTreat"></select></div>
-        <div class="f"><label><span data-l="de">Wunschtag</span><span data-l="en">Preferred day</span></label><div class="days" id="bDays"></div></div>
-        <div class="f"><label for="bName"><span data-l="de">Ihr Name</span><span data-l="en">Your name</span></label><input id="bName" type="text" autocomplete="name" placeholder="Vorname Nachname"></div>
+        <div class="f"><label for="bTreat"><span data-l="de">Behandlung</span><span data-l="en">Treatment</span><span data-l="ru">Процедура</span></label><select id="bTreat"></select></div>
+        <div class="f"><label><span data-l="de">Wunschtag</span><span data-l="en">Preferred day</span><span data-l="ru">Удобный день</span></label><div class="days" id="bDays"></div></div>
+        <div class="f"><label for="bName"><span data-l="de">Ihr Name</span><span data-l="en">Your name</span><span data-l="ru">Ваше имя</span></label><input id="bName" type="text" autocomplete="name" placeholder="Vorname Nachname"></div>
         <div class="acts">
-          <button type="button" class="btn btn-g" id="bWa"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg><span data-l="de">Per WhatsApp senden</span><span data-l="en">Send via WhatsApp</span></button>
-          <button type="button" class="btn btn-o" id="bMail" style="border-color:rgba(255,255,255,.4);color:#fff"><span data-l="de">Per E-Mail</span><span data-l="en">By e-mail</span></button>
+          <button type="button" class="btn btn-g" id="bWa"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg><span data-l="de">Per WhatsApp senden</span><span data-l="en">Send via WhatsApp</span><span data-l="ru">Отправить в WhatsApp</span></button>
+          <button type="button" class="btn btn-o" id="bMail" style="border-color:rgba(255,255,255,.4);color:#fff"><span data-l="de">Per E-Mail</span><span data-l="en">By e-mail</span><span data-l="ru">По e-mail</span></button>
         </div>
       </form>
     </div>
@@ -811,14 +815,14 @@ footer .fl img{width:34px;height:34px}
 <footer>
   <div class="wrap">
     <div class="fl"><img src="img/logo-lotus.webp" alt="" width="34" height="34"><span>My Beauty Home GmbH · Wiesenbachstrasse 9 · 9030 Abtwil</span></div>
-    <div><a href="#" onclick="return false">Impressum</a> · <a href="#" onclick="return false"><span data-l="de">Datenschutz</span><span data-l="en">Privacy</span></a> · © 2026</div>
+    <div><a href="#" onclick="return false">Impressum</a> · <a href="#" onclick="return false"><span data-l="de">Datenschutz</span><span data-l="en">Privacy</span><span data-l="ru">Конфиденциальность</span></a> · © 2026</div>
   </div>
 </footer>
 
 <nav class="mbar" aria-label="Schnellkontakt">
-  <a href="tel:+41713111818"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span data-l="de">Anrufen</span><span data-l="en">Call</span></a>
+  <a href="tel:+41713111818"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span data-l="de">Anrufen</span><span data-l="en">Call</span><span data-l="ru">Позвонить</span></a>
   <a href="https://wa.me/41798875555" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>WhatsApp</a>
-  <a href="#termin"><span data-l="de">Termin</span><span data-l="en">Book</span></a>
+  <a href="#termin"><span data-l="de">Termin</span><span data-l="en">Book</span><span data-l="ru">Запись</span></a>
 </nav>
 
 <script>
@@ -829,106 +833,108 @@ let L='de';
 /* ---------- Behandlungen (alle Angaben von mybeautyhome.ch) ---------- */
 const T=[
  {id:'dva',a:'sie',g:['fresh'],n:'D.VA Face',d:60,p:100,
-  de:'Klassische Gesichtsbehandlung für junge Haut bis 25 Jahre.',en:'Classic facial for young skin up to the age of 25.',
+  de:'Klassische Gesichtsbehandlung für junge Haut bis 25 Jahre.',en:'Classic facial for young skin up to the age of 25.',ru:'Классический уход за лицом для молодой кожи до 25 лет.',
   s:['clean','tone','analysis','peel','extract','serum','massageOrMask','finish','city']},
  {id:'nfp',a:'sie',g:['fresh'],n:'Noble Face Pureness',d:90,p:135,
-  de:'Individuelle, klassische Gesichtsbehandlung – das volle Programm.',en:'Tailored classic facial – the full programme.',
+  de:'Individuelle, klassische Gesichtsbehandlung – das volle Programm.',en:'Tailored classic facial – the full programme.',ru:'Индивидуальный классический уход за лицом – полная программа.',
   s:['clean','tone','analysis','peel','extract','serum','massage','mask','finish','city']},
  {id:'nfs',a:'sie',g:['fresh','lash'],n:'Noble Face Supreme',d:120,p:160,
-  de:'Gesichtsbehandlung inklusive Wimpern und Brauen färben.',en:'Facial including lash and brow tint.',
+  de:'Gesichtsbehandlung inklusive Wimpern und Brauen färben.',en:'Facial including lash and brow tint.',ru:'Уход за лицом с окрашиванием ресниц и бровей.',
   s:['clean','tone','analysis','peel','tint','extract','brows','serum','massage','mask','finish','city']},
  {id:'cof',a:'sie',g:['clear'],n:'Chill Out Face',d:90,p:140,
-  de:'Tiefenreinigung für unreine Haut, mit Ozon-Dampf.',en:'Deep cleansing for blemished skin, with ozone steam.',
+  de:'Tiefenreinigung für unreine Haut, mit Ozon-Dampf.',en:'Deep cleansing for blemished skin, with ozone steam.',ru:'Глубокое очищение проблемной кожи, с озоновым паром.',
   s:['clean','tone','peel','ozone','deep','calmMask','finish','city']},
  {id:'pys',a:'sie',g:['age'],n:'Pure Younger Skin',d:60,dab:1,p:160,ab:1,
-  de:'Microneedling mit hochkonzentrierter Hyaluronsäure – die Haut wirkt frischer und glatter.',en:'Microneedling with highly concentrated hyaluronic acid – skin looks fresher and smoother.',
+  de:'Microneedling mit hochkonzentrierter Hyaluronsäure – die Haut wirkt frischer und glatter.',en:'Microneedling with highly concentrated hyaluronic acid – skin looks fresher and smoother.',ru:'Микронидлинг с высококонцентрированной гиалуроновой кислотой – кожа выглядит свежее и глаже.',
   s:['clean','tone','needling','algMask','city']},
  {id:'lya',a:'sie',g:['age'],n:'Love Your Age',d:120,p:160,
-  de:'Straffende Gesichtsbehandlung mit Goldpartikel-Serum.',en:'Firming facial with a gold-particle serum.',
+  de:'Straffende Gesichtsbehandlung mit Goldpartikel-Serum.',en:'Firming facial with a gold-particle serum.',ru:'Подтягивающий уход за лицом с сывороткой с частицами золота.',
   s:['clean','tone','analysis','peel','extract','hyaEss','massage','hya4','finish','city']},
  {id:'irl',a:'sie',g:['fresh'],n:'Iron Lady',d:50,p:100,
-  de:'Erfrischende Gesichtsbehandlung, wenn es schnell gehen soll.',en:'Refreshing facial for when time is short.',
+  de:'Erfrischende Gesichtsbehandlung, wenn es schnell gehen soll.',en:'Refreshing facial for when time is short.',ru:'Освежающий уход за лицом, когда времени мало.',
   s:['clean','tone','analysis','extract','faceMassage','mask','finish','city']},
  {id:'nnf',a:'sie',g:['age','clear'],n:'NANNIC® Face',d:30,p:90,ab:1,
-  de:'Radiofrequenz-Behandlungen für eine frische Ausstrahlung.',en:'Radio-frequency treatments for a fresh glow.',
+  de:'Radiofrequenz-Behandlungen für eine frische Ausstrahlung.',en:'Radio-frequency treatments for a fresh glow.',ru:'Радиочастотные процедуры для свежего сияния.',
   l:[['Better Aging, Akne, Couperose · 30 Min.','Better ageing, acne, couperose · 30 min',145],['Hals & Dekolleté straffen · 30 Min.','Neck & décolleté firming · 30 min',90],['Pigmentflecken · 30 Min.','Pigmentation spots · 30 min',140]]},
  {id:'nnb',a:'sie',g:['body'],n:'NANNIC® Body',d:30,p:80,ab:1,
-  de:'Radiofrequenz für Bauch, Beine und Arme.',en:'Radio-frequency for tummy, legs and arms.',
+  de:'Radiofrequenz für Bauch, Beine und Arme.',en:'Radio-frequency for tummy, legs and arms.',ru:'Радиочастотный лифтинг для живота, ног и рук.',
   l:[['Oberschenkel & Gesäss · 30 Min.','Thighs & bottom · 30 min',100,1],['Bauch · 30 Min.','Tummy · 30 min',80],['Oberarme straffen · 30 Min.','Upper-arm firming · 30 min',100]]},
  {id:'fb',a:'sie',g:['lash'],n:'Flying Butterfly',d:30,p:28,ab:1,
-  de:'Wimpern & Brauen – färben, formen, Lashlifting.',en:'Lashes & brows – tint, shape, lash lift.',
+  de:'Wimpern & Brauen – färben, formen, Lashlifting.',en:'Lashes & brows – tint, shape, lash lift.',ru:'Ресницы и брови – окрашивание, коррекция, ламинирование.',
   l:[['Augenbrauen formen','Brow shaping',28],['Wimpern färben · 30 Min.','Lash tint · 30 min',35],['Brauen färben inkl. Formen · 30 Min.','Brow tint incl. shaping · 30 min',37],['Wimpern & Brauen färben · 45 Min.','Lash & brow tint · 45 min',49],['Lashlifting inkl. Färben · 45 Min.','Lash lift incl. tint · 45 min',85]]},
  {id:'msh',a:'sie',g:['hands'],n:'My Statement – Hands',d:30,p:15,ab:1,
-  de:'Zarte Haut und perfekte Manicure, mit OPI®.',en:'Soft skin and a perfect manicure, with OPI®.',
+  de:'Zarte Haut und perfekte Manicure, mit OPI®.',en:'Soft skin and a perfect manicure, with OPI®.',ru:'Нежная кожа и идеальный маникюр, с OPI®.',
   l:[['Lackieren mit OPI®','Polish with OPI®',15],['Nägel feilen, Häutchen & Nagelpflege','Filing, cuticles & nail care',40],['Lackieren mit OPI® GelColor','OPI® GelColor polish',45],['GelColor entfernen','GelColor removal',25],['NANNIC® Handstraffung + Paraffin · 30 Min.','NANNIC® hand firming + paraffin · 30 min',60],['Manicure mit OPI® & Massage · 60 Min.','Manicure with OPI® & massage · 60 min',70],['Manicure, Peeling bis Ellbogen, Massage & Lack · 75 Min.','Manicure, scrub to the elbow, massage & polish · 75 min',75],['Manicure mit Gellack · 90 Min.','Manicure with gel polish · 90 min',85]]},
  {id:'msf',a:'sie',g:['hands'],n:'My Statement – Feet',d:30,p:20,ab:1,
-  de:'Zarte Haut und perfekte Pedicure, mit OPI®.',en:'Soft skin and a perfect pedicure, with OPI®.',
+  de:'Zarte Haut und perfekte Pedicure, mit OPI®.',en:'Soft skin and a perfect pedicure, with OPI®.',ru:'Нежная кожа и идеальный педикюр, с OPI®.',
   l:[['Lackieren mit OPI®','Polish with OPI®',20],['Nägel schneiden, feilen, Häutchen & Pflege','Cutting, filing, cuticles & care',40],['Lackieren mit OPI® GelColor','OPI® GelColor polish',45],['GelColor entfernen','GelColor removal',25],['Pedicure · 60 Min.','Pedicure · 60 min',75],['Pedicure, Peeling bis Knie, Massage & Lack · 90 Min.','Pedicure, scrub to the knee, massage & polish · 90 min',85],['Pedicure mit OPI® GelColor & Massage · 90 Min.','Pedicure with OPI® GelColor & massage · 90 min',95]]},
  {id:'prx',a:'sie',g:['hands'],n:'Pure Relaxing',d:30,p:30,ab:1,
-  de:'Paraffin-Therapie für Hände und Füsse – warm oder kalt.',en:'Paraffin therapy for hands and feet – warm or cold.',
+  de:'Paraffin-Therapie für Hände und Füsse – warm oder kalt.',en:'Paraffin therapy for hands and feet – warm or cold.',ru:'Парафинотерапия для рук и ног – тёплая или холодная.',
   l:[['Hände warm · 30 Min.','Hands, warm · 30 min',30],['Hände kalt','Hands, cold',30],['Füsse warm','Feet, warm',35],['Füsse kalt','Feet, cold',35],['Hände & Füsse','Hands & feet',55]]},
  {id:'glo',a:'sie',g:['lash'],n:'Temptation with GLO®',d:60,p:80,ab:1,
-  de:'Make-up für Alltag, Fest und grosse Abende.',en:'Make-up for every day, celebrations and big nights out.',
+  de:'Make-up für Alltag, Fest und grosse Abende.',en:'Make-up for every day, celebrations and big nights out.',ru:'Макияж на каждый день, для праздника и особого вечера.',
   l:[['Make-up · 60 Min.','Make-up · 60 min',80],['Make-up «Lady Night» · 60 Min.','«Lady Night» make-up · 60 min',100]]},
  {id:'silk',a:'sie',g:['wax'],n:'Finest Silk',d:20,p:22,ab:1,
-  de:'Waxing – für glatte, seidige Haut.',en:'Waxing – for smooth, silky skin.',
+  de:'Waxing – für glatte, seidige Haut.',en:'Waxing – for smooth, silky skin.',ru:'Ваксинг – для гладкой, шелковистой кожи.',
   l:[['Oberlippe','Upper lip',22,1],['Kinn','Chin',22,1],['Achseln','Underarms',32,1],['Bikinizone','Bikini line',40,1],['Arme','Arms',40,1],['Brust','Chest',40,1],['Gesicht','Face',42,1],['Beine','Legs',50,1],['Rücken','Back',50,1],['Brust & Bauch','Chest & tummy',60,1],['Bikinizone Brazilian (Damen)','Brazilian (ladies)',69,1]]},
 
  {id:'cob',a:'ihn',g:['fresh'],n:'Call of Beauty',d:60,p:90,
-  de:'Klassische Gesichtsbehandlung für junge Haut bis 25 Jahre.',en:'Classic facial for young skin up to the age of 25.',
+  de:'Klassische Gesichtsbehandlung für junge Haut bis 25 Jahre.',en:'Classic facial for young skin up to the age of 25.',ru:'Классический уход за лицом для молодой кожи до 25 лет.',
   s:['clean','tone','analysis','peel','extract','serum','massageOrMask','finish','city']},
  {id:'pwf',a:'ihn',g:['fresh','clear'],n:'Power Face',d:90,p:120,ab:1,
-  de:'Individuelle, klassische Gesichtsbehandlung für Männerhaut.',en:'Tailored classic facial for men’s skin.',
+  de:'Individuelle, klassische Gesichtsbehandlung für Männerhaut.',en:'Tailored classic facial for men’s skin.',ru:'Индивидуальный классический уход для мужской кожи.',
   s:['clean','tone','analysis','peel','extract','serum','faceMassage','mask','finish']},
  {id:'fy',a:'ihn',g:['age'],n:'Forever Young',d:90,p:150,ab:1,
-  de:'Better-Aging-Gesichtsbehandlung mit Bio-Wirkstoffserum.',en:'Better-ageing facial with an organic active serum.',
+  de:'Better-Aging-Gesichtsbehandlung mit Bio-Wirkstoffserum.',en:'Better-ageing facial with an organic active serum.',ru:'Уход Better Aging с органической активной сывороткой.',
   s:['clean','tone','analysis','browStyle','peel','extract','bioSerum','neckMassage','algMask2']},
  {id:'sh',a:'ihn',g:['age'],n:'Swiss Hunter',d:120,p:160,ab:1,
-  de:'Aktive Hautverbesserung und Better-Aging mit Kollagen.',en:'Active skin renewal and better-ageing with collagen.',
+  de:'Aktive Hautverbesserung und Better-Aging mit Kollagen.',en:'Active skin renewal and better-ageing with collagen.',ru:'Активное обновление кожи и Better Aging с коллагеном.',
   s:['clean','tone','analysis','peel','extract','browStyle','collagen','neckMassage','hya4']},
  {id:'irm',a:'ihn',g:['fresh'],n:'Iron Man',d:75,p:100,
-  de:'Klassische Gesichtsbehandlung für den Geschäftsmann.',en:'Classic facial for the businessman.'},
+  de:'Klassische Gesichtsbehandlung für den Geschäftsmann.',en:'Classic facial for the businessman.',ru:'Классический уход за лицом для делового мужчины.'},
 
  {id:'sb2',a:'two',g:['two','fresh'],n:'Short Break for Two',d:60,p:200,ab:1,
-  de:'Klassische Gesichtsbehandlung zu zweit – mit Willkommensdrink.',en:'Classic facial for two – with a welcome drink.',
+  de:'Klassische Gesichtsbehandlung zu zweit – mit Willkommensdrink.',en:'Classic facial for two – with a welcome drink.',ru:'Классический уход за лицом для двоих – с приветственным напитком.',
   s:['drink','clean','tone','peel','actMask']},
  {id:'lf2',a:'two',g:['two','hands'],n:'Lightfeet Day for Two',d:60,p:140,ab:1,
-  de:'Klassische Fussbehandlung zu zweit – mit Willkommensdrink.',en:'Classic foot treatment for two – with a welcome drink.',
+  de:'Klassische Fussbehandlung zu zweit – mit Willkommensdrink.',en:'Classic foot treatment for two – with a welcome drink.',ru:'Классический уход за стопами для двоих – с приветственным напитком.',
   s:['drink','footbath','nails','cuticle','footMassage']},
 
  {id:'ef',a:'endo',g:['age'],n:'Endospheres® Face',d:30,p:130,ab:1,
-  de:'Für ein glatteres, strafferes Hautgefühl. Auch im Abo.',en:'For smoother, firmer-feeling skin. Also as a course.',
+  de:'Für ein glatteres, strafferes Hautgefühl. Auch im Abo.',en:'For smoother, firmer-feeling skin. Also as a course.',ru:'Для более гладкой и упругой на ощупь кожи. Есть абонемент.',
   l:[['Gesicht · 30 Min.','Face · 30 min',130],['Gesicht · 45 Min.','Face · 45 min',170],['Gesicht, Hals & Dekolleté · 60 Min.','Face, neck & décolleté · 60 min',220]]},
  {id:'eb',a:'endo',g:['body'],n:'Endospheres® Body',d:50,p:180,ab:1,
-  de:'Körperbehandlung – für ein leichtes Gefühl in den Beinen. Auch im Abo.',en:'Body treatment – for legs that feel lighter. Also as a course.',
+  de:'Körperbehandlung – für ein leichtes Gefühl in den Beinen. Auch im Abo.',en:'Body treatment – for legs that feel lighter. Also as a course.',ru:'Процедура для тела – для лёгкости в ногах. Есть абонемент.',
   l:[['Körper · 50 Min.','Body · 50 min',180],['Körper · 75 Min.','Body · 75 min',250]]},
  {id:'ee',a:'endo',g:['body'],n:'Endospheres® Evolution',d:50,p:195,ab:1,
-  de:'Die dritte Generation – Körperbehandlung mit kompressiver Mikrovibration.',en:'The third generation – body treatment with compressive micro-vibration.'},
+  de:'Die dritte Generation – Körperbehandlung mit kompressiver Mikrovibration.',en:'The third generation – body treatment with compressive micro-vibration.',ru:'Третье поколение – процедура для тела с компрессионной микровибрацией.'},
  {id:'ip',a:'endo',g:['body'],n:'Iperonda® «2Brain»',d:30,p:95,
-  de:'Für den Bauch – das Band aktiviert die Muskeln.',en:'For the tummy – the belt activates the muscles.',
+  de:'Für den Bauch – das Band aktiviert die Muskeln.',en:'For the tummy – the belt activates the muscles.',ru:'Для живота – пояс активирует мышцы.',
   l:[['Einzeln · 30 Min.','Single · 30 min',95],['6er Abo','Course of 6',510],['12er Abo','Course of 12',1025]]}
 ];
 const STEP={
- clean:['Reinigung','Cleansing'],tone:['Tonisierung','Toning'],analysis:['Analyse des Hautzustands','Skin analysis'],
- peel:['Peeling','Exfoliation'],extract:['Ausreinigen','Extraction'],serum:['Wirkstoffserum','Active serum'],
- massageOrMask:['Gesichts- & Dekolletémassage oder Maske','Face & décolleté massage or mask'],
- massage:['Vitalisierende Gesichts- & Dekolletémassage','Revitalising face & décolleté massage'],
- faceMassage:['Vitalisierende Gesichtsmassage','Revitalising facial massage'],
- neckMassage:['Vitalisierende Gesichts- & Nackenmassage','Revitalising face & neck massage'],
- mask:['Maske','Mask'],finish:['Abschlusspflege','Finishing care'],city:['City Finish','City finish'],
- tint:['Wimpern & Brauen färben','Lash & brow tint'],brows:['Evtl. Brauen zupfen & Oberlippe wachsen','Brow plucking & upper-lip wax if needed'],
- ozone:['Dampf mit Ozon','Ozone steam'],deep:['Tiefenausreinigung','Deep extraction'],calmMask:['Verfeinernde, beruhigende Maske','Refining, soothing mask'],
- needling:['Needling mit hochwertigen Wirkstoffseren','Needling with high-quality active serums'],algMask:['Alginat- oder Hyaluronmaske je nach Hauttyp','Alginate or hyaluronic mask to suit your skin'],
- hyaEss:['Pure Hyaluronic Essence','Pure Hyaluronic Essence'],hya4:['Straffende Maske mit 4-fach Hyaluron','Firming mask with 4-fold hyaluronic acid'],
- browStyle:['Augenbrauenstyling','Brow styling'],bioSerum:['Better-Aging mit Bio-Wirkstoffserum','Better-ageing with organic active serum'],algMask2:['Alginatmaske','Alginate mask'],
- collagen:['Kollagen-Serum','Collagen serum'],drink:['Willkommensdrink','Welcome drink'],actMask:['Wirkstoffmaske','Active mask'],
- footbath:['Fussbad','Foot bath'],nails:['Nägel schneiden & feilen','Nail cutting & filing'],cuticle:['Häutchen behandeln','Cuticle care'],footMassage:['Fussmassage','Foot massage']
+ clean:['Reinigung','Cleansing','Очищение'],tone:['Tonisierung','Toning','Тонизирование'],analysis:['Analyse des Hautzustands','Skin analysis','Анализ состояния кожи'],
+ peel:['Peeling','Exfoliation','Пилинг'],extract:['Ausreinigen','Extraction','Чистка'],serum:['Wirkstoffserum','Active serum','Активная сыворотка'],
+ massageOrMask:['Gesichts- & Dekolletémassage oder Maske','Face & décolleté massage or mask','Массаж лица и декольте или маска'],
+ massage:['Vitalisierende Gesichts- & Dekolletémassage','Revitalising face & décolleté massage','Оживляющий массаж лица и декольте'],
+ faceMassage:['Vitalisierende Gesichtsmassage','Revitalising facial massage','Оживляющий массаж лица'],
+ neckMassage:['Vitalisierende Gesichts- & Nackenmassage','Revitalising face & neck massage','Оживляющий массаж лица и шеи'],
+ mask:['Maske','Mask','Маска'],finish:['Abschlusspflege','Finishing care','Завершающий уход'],city:['City Finish','City finish','City Finish'],
+ tint:['Wimpern & Brauen färben','Lash & brow tint','Окрашивание ресниц и бровей'],brows:['Evtl. Brauen zupfen & Oberlippe wachsen','Brow plucking & upper-lip wax if needed','При необходимости – коррекция бровей и воск над губой'],
+ ozone:['Dampf mit Ozon','Ozone steam','Пар с озоном'],deep:['Tiefenausreinigung','Deep extraction','Глубокая чистка'],calmMask:['Verfeinernde, beruhigende Maske','Refining, soothing mask','Выравнивающая, успокаивающая маска'],
+ needling:['Needling mit hochwertigen Wirkstoffseren','Needling with high-quality active serums','Нидлинг с качественными активными сыворотками'],algMask:['Alginat- oder Hyaluronmaske je nach Hauttyp','Alginate or hyaluronic mask to suit your skin','Альгинатная или гиалуроновая маска по типу кожи'],
+ hyaEss:['Pure Hyaluronic Essence','Pure Hyaluronic Essence','Pure Hyaluronic Essence'],hya4:['Straffende Maske mit 4-fach Hyaluron','Firming mask with 4-fold hyaluronic acid','Подтягивающая маска с 4 видами гиалуроновой кислоты'],
+ browStyle:['Augenbrauenstyling','Brow styling','Оформление бровей'],bioSerum:['Better-Aging mit Bio-Wirkstoffserum','Better-ageing with organic active serum','Better Aging с органической активной сывороткой'],algMask2:['Alginatmaske','Alginate mask','Альгинатная маска'],
+ collagen:['Kollagen-Serum','Collagen serum','Коллагеновая сыворотка'],drink:['Willkommensdrink','Welcome drink','Приветственный напиток'],actMask:['Wirkstoffmaske','Active mask','Активная маска'],
+ footbath:['Fussbad','Foot bath','Ванночка для ног'],nails:['Nägel schneiden & feilen','Nail cutting & filing','Стрижка и опил ногтей'],cuticle:['Häutchen behandeln','Cuticle care','Обработка кутикулы'],footMassage:['Fussmassage','Foot massage','Массаж стоп']
 };
-const AUD={all:['Alle','All'],sie:['Für Sie','For her'],ihn:['Für Ihn','For him'],two:['Zu zweit','For two'],endo:['Endospheres®','Endospheres®']};
-const i=a=>a[L==='de'?0:1];
+const AUD={all:['Alle','All','Все'],sie:['Für Sie','For her','Для неё'],ihn:['Für Ihn','For him','Для него'],two:['Zu zweit','For two','Для двоих'],endo:['Endospheres®','Endospheres®','Endospheres®']};
+const i=a=>a[L==='de'?0:L==='ru'&&a[2]!=null?2:1];
+const LR={"Better ageing, acne, couperose · 30 min": "Better Aging, акне, купероз · 30 мин", "Neck & décolleté firming · 30 min": "Подтяжка шеи и декольте · 30 мин", "Pigmentation spots · 30 min": "Пигментные пятна · 30 мин", "Thighs & bottom · 30 min": "Бёдра и ягодицы · 30 мин", "Tummy · 30 min": "Живот · 30 мин", "Upper-arm firming · 30 min": "Подтяжка плеч · 30 мин", "Brow shaping": "Коррекция бровей", "Lash tint · 30 min": "Окрашивание ресниц · 30 мин", "Brow tint incl. shaping · 30 min": "Окрашивание бровей с коррекцией · 30 мин", "Lash & brow tint · 45 min": "Окрашивание ресниц и бровей · 45 мин", "Lash lift incl. tint · 45 min": "Ламинирование ресниц с окрашиванием · 45 мин", "Polish with OPI®": "Покрытие лаком OPI®", "Filing, cuticles & nail care": "Опил, кутикула и уход за ногтями", "OPI® GelColor polish": "Покрытие OPI® GelColor", "GelColor removal": "Снятие GelColor", "NANNIC® hand firming + paraffin · 30 min": "NANNIC® лифтинг рук + парафин · 30 мин", "Manicure with OPI® & massage · 60 min": "Маникюр с OPI® и массажем · 60 мин", "Manicure, scrub to the elbow, massage & polish · 75 min": "Маникюр, пилинг до локтя, массаж и лак · 75 мин", "Manicure with gel polish · 90 min": "Маникюр с гель-лаком · 90 мин", "Cutting, filing, cuticles & care": "Стрижка, опил, кутикула и уход", "Pedicure · 60 min": "Педикюр · 60 мин", "Pedicure, scrub to the knee, massage & polish · 90 min": "Педикюр, пилинг до колена, массаж и лак · 90 мин", "Pedicure with OPI® GelColor & massage · 90 min": "Педикюр с OPI® GelColor и массажем · 90 мин", "Hands, warm · 30 min": "Руки, тёплый · 30 мин", "Hands, cold": "Руки, холодный", "Feet, warm": "Стопы, тёплый", "Feet, cold": "Стопы, холодный", "Hands & feet": "Руки и стопы", "Make-up · 60 min": "Макияж · 60 мин", "«Lady Night» make-up · 60 min": "Макияж «Lady Night» · 60 мин", "Upper lip": "Верхняя губа", "Chin": "Подбородок", "Underarms": "Подмышки", "Bikini line": "Зона бикини", "Arms": "Руки", "Chest": "Грудь", "Face": "Лицо", "Legs": "Ноги", "Back": "Спина", "Chest & tummy": "Грудь и живот", "Brazilian (ladies)": "Глубокое бикини (для женщин)", "Face · 30 min": "Лицо · 30 мин", "Face · 45 min": "Лицо · 45 мин", "Face, neck & décolleté · 60 min": "Лицо, шея и декольте · 60 мин", "Body · 50 min": "Тело · 50 мин", "Body · 75 min": "Тело · 75 мин", "Single · 30 min": "Разово · 30 мин", "Course of 6": "Абонемент на 6", "Course of 12": "Абонемент на 12", "Endospheres® Face · 30 min": "Endospheres® Face · 30 мин", "Endospheres® Face · 45 min": "Endospheres® Face · 45 мин", "Endospheres® face, neck & décolleté · 60 min": "Endospheres® лицо, шея и декольте · 60 мин", "Endospheres® Body · 50 min": "Endospheres® Body · 50 мин", "Endospheres® Body · 75 min": "Endospheres® Body · 75 мин", "Iperonda® «2Brain» · 30 min": "Iperonda® «2Brain» · 30 мин"};
+const lr=r=>L==='de'?r[0]:L==='ru'?(LR[r[1]]||r[1]):r[1];
 const chf=v=>'CHF '+String(v).replace(/\B(?=(\d{3})+(?!\d))/g,'’');
 let aud='all',tmax=60,showAll=false;
-const fmt=m=>{if(m<60)return m+(L==='de'?' Min.':' min');const h=m/60|0,r=m%60;return L==='de'?h+' Std.'+(r?' '+r+' Min.':''):h+(h>1?' hrs':' hr')+(r?' '+r+' min':'')};
+const fmt=m=>{if(m<60)return m+(L==='ru'?' мин':L==='de'?' Min.':' min');const h=m/60|0,r=m%60;return L==='ru'?h+' ч'+(r?' '+r+' мин':''):L==='de'?h+' Std.'+(r?' '+r+' Min.':''):h+(h>1?' hrs':' hr')+(r?' '+r+' min':'')};
 const PK=[['Bronze',120],['Diamond',150],['Gold',180]];
 
 function renderTabs(){
@@ -941,22 +947,22 @@ function renderGrid(){
   const list=T.filter(t=>(aud==='all'||t.a===aud)&&t.d<=tmax).sort((a,b)=>b.d-a.d||a.p-b.p);
   $$('.tval').forEach(e=>e.textContent=fmt(tmax));
   $$('.trange').forEach(e=>{e.value=tmax;e.style.setProperty('--p',((tmax-30)/150*100)+'%')});
-  const cnt=`<b>${list.length}</b>${L==='de'?(list.length===1?'Behandlung\u00a0passt':'Behandlungen\u00a0passen'):(list.length===1?'treatment\u00a0fits':'treatments\u00a0fit')}`;
-  $$('.tcount').forEach(e=>e.innerHTML=cnt+(e.tagName==='A'?`<span>${L==='de'?'Ansehen ↓':'See them ↓'}</span>`:''));
-  $$('.t-ticks').forEach(e=>e.innerHTML=[[30,'30 Min.','30 min'],[60,'1 Std.','1 hr'],[90,'1,5 Std.','1.5 hrs'],[120,'2 Std.','2 hrs'],[180,'3 Std.','3 hrs']].map(([v,d,en])=>{const x=(v-30)/150*100;return `<span style="left:${x}%;${x===0?'transform:none':x===100?'transform:translateX(-100%)':''}">${L==='de'?d:en}</span>`}).join(''));
-  if(!list.length){const mn=Math.min(...T.filter(t=>aud==='all'||t.a===aud).map(t=>t.d));$('#grid').innerHTML=`<div class="empty">${i(AUD[aud])}: ${L==='de'?'ab':'from'} ${fmt(mn)}<br><button type="button" class="btn btn-o" id="toMin" style="margin-top:14px">${L==='de'?'Auf '+fmt(mn)+' stellen':'Set to '+fmt(mn)}</button></div>`;$('#toMin').onclick=()=>{tmax=Math.ceil(mn/15)*15;renderGrid()};return}
+  const cnt=`<b>${list.length}</b>${L==='ru'?((n=>n%10===1&&n%100!==11?'процедура\u00a0подходит':n%10>=2&&n%10<=4&&(n%100<12||n%100>14)?'процедуры\u00a0подходят':'процедур\u00a0подходят')(list.length)):L==='de'?(list.length===1?'Behandlung\u00a0passt':'Behandlungen\u00a0passen'):(list.length===1?'treatment\u00a0fits':'treatments\u00a0fit')}`;
+  $$('.tcount').forEach(e=>e.innerHTML=cnt+(e.tagName==='A'?`<span>${L==='ru'?'Смотреть ↓':L==='de'?'Ansehen ↓':'See them ↓'}</span>`:''));
+  $$('.t-ticks').forEach(e=>e.innerHTML=[[30,'30 Min.','30 min','30 мин'],[60,'1 Std.','1 hr','1 ч'],[90,'1,5 Std.','1.5 hrs','1,5 ч'],[120,'2 Std.','2 hrs','2 ч'],[180,'3 Std.','3 hrs','3 ч']].map(([v,d,en,rr])=>{const x=(v-30)/150*100;return `<span style="left:${x}%;${x===0?'transform:none':x===100?'transform:translateX(-100%)':''}">${L==='ru'?rr:L==='de'?d:en}</span>`}).join(''));
+  if(!list.length){const mn=Math.min(...T.filter(t=>aud==='all'||t.a===aud).map(t=>t.d));$('#grid').innerHTML=`<div class="empty">${i(AUD[aud])}: ${L==='ru'?'от':L==='de'?'ab':'from'} ${fmt(mn)}<br><button type="button" class="btn btn-o" id="toMin" style="margin-top:14px">${L==='ru'?'Выбрать '+fmt(mn):L==='de'?'Auf '+fmt(mn)+' stellen':'Set to '+fmt(mn)}</button></div>`;$('#toMin').onclick=()=>{tmax=Math.ceil(mn/15)*15;renderGrid()};return}
   const MX=innerWidth<640?5:9;const lim=(showAll||list.length<=MX)?list:list.slice(0,MX);
-  $('#grid').innerHTML=(()=>{const f=PK.filter(p=>p[1]<=tmax);return f.length?`<a class="morecard" href="#pakete"><b>${L==='de'?'Zeit für ein Paket':'Time for a package'}</b><span>${L==='de'?'Es passt':'It fits'}: ${f.map(p=>p[0]+' · '+fmt(p[1])).join(', ')} – ${L==='de'?'mehrere Behandlungen am Stück.':'several treatments in one go.'}</span></a>`:''})()+lim.map((t,n)=>{
-    const from=t.ab?`<small>${L==='de'?'ab':'from'}</small>`:'';
-    const dur=(t.dab?(L==='de'?'ab ':'from '):'')+t.d+(L==='de'?' Min.':' min');
+  $('#grid').innerHTML=(()=>{const f=PK.filter(p=>p[1]<=tmax);return f.length?`<a class="morecard" href="#pakete"><b>${L==='ru'?'Время для пакета':L==='de'?'Zeit für ein Paket':'Time for a package'}</b><span>${L==='ru'?'Подходит':L==='de'?'Es passt':'It fits'}: ${f.map(p=>p[0]+' · '+fmt(p[1])).join(', ')} – ${L==='ru'?'несколько процедур подряд.':L==='de'?'mehrere Behandlungen am Stück.':'several treatments in one go.'}</span></a>`:''})()+lim.map((t,n)=>{
+    const from=t.ab?`<small>${L==='ru'?'от':L==='de'?'ab':'from'}</small>`:'';
+    const dur=(t.dab?(L==='ru'?'от ':L==='de'?'ab ':'from '):'')+t.d+(L==='ru'?' мин':L==='de'?' Min.':' min');
     let det='';
     if(t.s) det=`<ol class="steps">${t.s.map(k=>`<li>${i(STEP[k])}</li>`).join('')}</ol>`;
-    if(t.l) det=`<ul class="plist">${t.l.map(r=>`<li><span>${L==='de'?r[0]:r[1]}</span><b>${r[3]?(L==='de'?'ab ':'from '):''}${chf(r[2])}</b></li>`).join('')}</ul>`;
-    const moreLbl=t.s?(L==='de'?'Ablauf ansehen':'See the steps'):(L==='de'?'Alle Preise':'All prices');
+    if(t.l) det=`<ul class="plist">${t.l.map(r=>`<li><span>${lr(r)}</span><b>${r[3]?(L==='ru'?'от ':L==='de'?'ab ':'from '):''}${chf(r[2])}</b></li>`).join('')}</ul>`;
+    const moreLbl=t.s?(L==='ru'?'Этапы процедуры':L==='de'?'Ablauf ansehen':'See the steps'):(L==='ru'?'Все цены':L==='de'?'Alle Preise':'All prices');
     return `<article class="tcard" style="animation-delay:${Math.min(n,8)*40}ms"><span class="tag">${i(AUD[t.a])}</span><h3>${t.n.replace('®','<sup>®</sup>')}</h3><p>${t[L]}</p>
       <div class="tmeta"><span class="dur">${clock}${dur}</span><span class="price">${from}${chf(t.p)}</span></div><span class="tbar" title="${dur}"><i style="width:${Math.min(100,t.d/180*100)}%"></i></span>
-      <div class="tact">${det?`<button type="button" class="more" aria-expanded="false">${moreLbl}</button>`:''}<button type="button" class="ask" data-pick="${t.n}">${L==='de'?'Anfragen':'Ask'}</button></div>
-      ${det?`<div class="tdet"><div>${det}</div></div>`:''}</article>`}).join('')+(lim.length<list.length?`<div class="showall"><button type="button" class="btn btn-o" id="showAll">${L==='de'?`Alle ${list.length} Behandlungen anzeigen`:`Show all ${list.length} treatments`}</button></div>`:'');
+      <div class="tact">${det?`<button type="button" class="more" aria-expanded="false">${moreLbl}</button>`:''}<button type="button" class="ask" data-pick="${t.n}">${L==='ru'?'Узнать':L==='de'?'Anfragen':'Ask'}</button></div>
+      ${det?`<div class="tdet"><div>${det}</div></div>`:''}</article>`}).join('')+(lim.length<list.length?`<div class="showall"><button type="button" class="btn btn-o" id="showAll">${L==='ru'?`Показать все процедуры (${list.length})`:L==='de'?`Alle ${list.length} Behandlungen anzeigen`:`Show all ${list.length} treatments`}</button></div>`:'');
   const sa=$('#showAll');if(sa)sa.onclick=()=>{showAll=true;renderGrid()};
   $$('#grid .more').forEach(b=>b.onclick=()=>{const d=b.closest('.tcard').querySelector('.tdet');const o=!d.classList.contains('open');d.classList.toggle('open',o);b.setAttribute('aria-expanded',o)});
   $$('#grid .ask').forEach(b=>b.onclick=()=>pick(b.dataset.pick));
@@ -989,23 +995,23 @@ $$('#etabs .etab').forEach(b=>b.onclick=()=>{$$('#etabs .etab').forEach(x=>x.set
 /* ---------- Abo-Rechner ---------- */
 const AB=[['Endospheres® Face · 30 Min.','Endospheres® Face · 30 min',130,690,1350],['Endospheres® Face · 45 Min.','Endospheres® Face · 45 min',170,950,1850],['Endospheres® Face, Hals & Dekolleté · 60 Min.','Endospheres® face, neck & décolleté · 60 min',220,1250,2400],['Endospheres® Body · 50 Min.','Endospheres® Body · 50 min',180,990,1950],['Endospheres® Body · 75 Min.','Endospheres® Body · 75 min',250,1400,2700],['Iperonda® «2Brain» · 30 Min.','Iperonda® «2Brain» · 30 min',95,510,1025]];
 let cn=6;
-function fillCalc(){const s=$('#cTreat'),v=s.value||0;s.innerHTML=AB.map((r,k)=>`<option value="${k}">${L==='de'?r[0]:r[1]}</option>`).join('');s.value=v;calc()}
+function fillCalc(){const s=$('#cTreat'),v=s.value||0;s.innerHTML=AB.map((r,k)=>`<option value="${k}">${lr(r)}</option>`).join('');s.value=v;calc()}
 function calc(){
   const r=AB[+$('#cTreat').value||0];const tot=cn===1?r[2]:cn===6?r[3]:r[4];const per=tot/cn;const sv=r[2]*cn-tot;
   $('#cTotal').textContent=chf(tot);
-  $('#cPer').textContent=(L==='de'?`${cn} ${cn===1?'Sitzung':'Sitzungen'} · ${chf(Math.round(per))} pro Sitzung`:`${cn} ${cn===1?'session':'sessions'} · ${chf(Math.round(per))} per session`);
+  $('#cPer').textContent=(L==='ru'?`${cn} ${cn===1?'сеанс':cn<5?'сеанса':'сеансов'} · ${chf(Math.round(per))} за сеанс`:L==='de'?`${cn} ${cn===1?'Sitzung':'Sitzungen'} · ${chf(Math.round(per))} pro Sitzung`:`${cn} ${cn===1?'session':'sessions'} · ${chf(Math.round(per))} per session`);
   const s6=r[2]*6-r[3];
-  $('#cSaveL').textContent=cn===1?(L==='de'?'Mit dem 6er-Abo sparen Sie':'With a course of 6 you save'):(L==='de'?'Sie sparen':'You save');
+  $('#cSaveL').textContent=cn===1?(L==='ru'?'С абонементом на 6 вы экономите':L==='de'?'Mit dem 6er-Abo sparen Sie':'With a course of 6 you save'):(L==='ru'?'Вы экономите':L==='de'?'Sie sparen':'You save');
   $('#cSaveV').textContent=chf(cn===1?s6:sv);
-  const pct=per/r[2]*100;$('#cBar').style.width=pct+'%';$('#cPct').textContent=Math.round(pct)+(L==='de'?' %':'%');
+  const pct=per/r[2]*100;$('#cBar').style.width=pct+'%';$('#cPct').textContent=Math.round(pct)+(L==='ru'?' %':L==='de'?' %':'%');
 }
 $('#cTreat').onchange=calc;
 $$('#cSeg button').forEach(b=>b.onclick=()=>{cn=+b.dataset.n;$$('#cSeg button').forEach(x=>x.setAttribute('aria-pressed',x===b));calc()});
 
 /* ---------- Öffnungszeiten ---------- */
 const H=[null,[9,19],[9,19],[9,19],[9,20],[9,20],[9,17]]; // So..Sa
-const DN=[['Sonntag','Sunday'],['Montag','Monday'],['Dienstag','Tuesday'],['Mittwoch','Wednesday'],['Donnerstag','Thursday'],['Freitag','Friday'],['Samstag','Saturday']];
-const DS=[['So','Sun'],['Mo','Mon'],['Di','Tue'],['Mi','Wed'],['Do','Thu'],['Fr','Fri'],['Sa','Sat']];
+const DN=[['Sonntag','Sunday','Воскресенье'],['Montag','Monday','Понедельник'],['Dienstag','Tuesday','Вторник'],['Mittwoch','Wednesday','Среда'],['Donnerstag','Thursday','Четверг'],['Freitag','Friday','Пятница'],['Samstag','Saturday','Суббота']];
+const DS=[['So','Sun','Вс'],['Mo','Mon','Пн'],['Di','Tue','Вт'],['Mi','Wed','Ср'],['Do','Thu','Чт'],['Fr','Fri','Пт'],['Sa','Sat','Сб']];
 function zurich(){const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Zurich',weekday:'short',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());const g=t=>p.find(x=>x.type===t).value;return{d:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(g('weekday')),h:+g('hour')+ +g('minute')/60,y:+g('year'),m:+g('month'),dd:+g('day')}}
 function holiday(y,m,d){const k=m*100+d;if([101,102,801,1224,1225,1226,1231].includes(k))return true;
   const a=y%19,b=y/100|0,c=y%100,dd=b/4|0,e=b%4,f=(b+8)/25|0,g=(b-f+1)/3|0,h=(19*a+b-dd-g+15)%30,i2=c/4|0,kk=c%4,l=(32+2*e+2*i2-h-kk)%7,mm=(a+11*h+22*l)/451|0,mo=(h+l-7*mm+114)/31|0,da=(h+l-7*mm+114)%31+1;
@@ -1013,13 +1019,13 @@ function holiday(y,m,d){const k=m*100+d;if([101,102,801,1224,1225,1226,1231].inc
 const hh=v=>String(v).padStart(2,'0')+':00';
 function hours(){
   const z=zurich();
-  $('#hours').innerHTML=[1,2,3,4,5,6,0].map(d=>`<tr class="${d===z.d?'today':''}"><td data-today="${L==='de'?'heute':'today'}">${i(DN[d])}</td><td>${H[d]?hh(H[d][0])+' – '+hh(H[d][1]):(L==='de'?'geschlossen':'closed')}</td></tr>`).join('');
+  $('#hours').innerHTML=[1,2,3,4,5,6,0].map(d=>`<tr class="${d===z.d?'today':''}"><td data-today="${L==='ru'?'сегодня':L==='de'?'heute':'today'}">${i(DN[d])}</td><td>${H[d]?hh(H[d][0])+' – '+hh(H[d][1]):(L==='ru'?'выходной':L==='de'?'geschlossen':'closed')}</td></tr>`).join('');
   const hol=holiday(z.y,z.m,z.dd);const open=!hol&&H[z.d]&&z.h>=H[z.d][0]&&z.h<H[z.d][1];let txt;
-  if(hol) txt=L==='de'?'Feiertag · Öffnungszeiten bitte telefonisch erfragen':'Public holiday · please call to check the hours';
-  else if(open) txt=L==='de'?`Jetzt geöffnet · bis\u00a0${hh(H[z.d][1])}`:`Open now · until\u00a0${hh(H[z.d][1])}`;
+  if(hol) txt=L==='ru'?'Праздник · часы работы уточняйте по телефону':L==='de'?'Feiertag · Öffnungszeiten bitte telefonisch erfragen':'Public holiday · please call to check the hours';
+  else if(open) txt=L==='ru'?`Сейчас открыто · до\u00a0${hh(H[z.d][1])}`:L==='de'?`Jetzt geöffnet · bis\u00a0${hh(H[z.d][1])}`:`Open now · until\u00a0${hh(H[z.d][1])}`;
   else{let d=z.d,k=0;if(H[d]&&z.h<H[d][0]){}else{do{d=(d+1)%7;k++}while(!H[d])}
-    const when=k===0?(L==='de'?'heute':'today'):k===1?(L==='de'?'morgen':'tomorrow'):i(DN[d]);
-    txt=L==='de'?`Geschlossen · öffnet ${when}\u00a0${hh(H[d][0])}`:`Closed · opens ${when}\u00a0${hh(H[d][0])}`}
+    const when=k===0?(L==='ru'?'сегодня':L==='de'?'heute':'today'):k===1?(L==='ru'?'завтра':L==='de'?'morgen':'tomorrow'):i(DN[d]);
+    txt=L==='ru'?`Закрыто · откроется ${k===0?'':when+' '}в\u00a0${hh(H[d][0])}`:L==='de'?`Geschlossen · öffnet ${when}\u00a0${hh(H[d][0])}`:`Closed · opens ${when}\u00a0${hh(H[d][0])}`}
   $('#live').classList.toggle('off',!open);$('#live .status-dot').classList.toggle('off',!open);$('#liveT').textContent=txt;
   $('#factStatus').innerHTML=`<span class="status-dot${open?'':' off'}"></span>`+txt;
 }
@@ -1030,23 +1036,23 @@ const pt=(m,r=DR)=>{const a=(m/180)*2*Math.PI-Math.PI/2;return[DC+r*Math.cos(a),
 const arc=(m0,m1,r=DR)=>{if(m1<=m0)return'';if(m1>=179.9)m1=179.9;const[a,b]=pt(m0,r),[c,d]=pt(m1,r);return`M${a.toFixed(1)} ${b.toFixed(1)}A${r} ${r} 0 ${m1-m0>90?1:0} 1 ${c.toFixed(1)} ${d.toFixed(1)}`};
 function todayLeft(){const z=zurich();if(holiday(z.y,z.m,z.dd))return{hol:1};const o=H[z.d];
   if(o&&z.h>=o[0]&&z.h<o[1])return{open:1,close:o[1],left:Math.floor((o[1]-z.h)*60/15)*15};return{open:0}}
-const LAB={30:'30′',60:'1 h',90:'1½ h',120:'2 h',150:'2½ h',180:'3 h'};
+const LAB0={30:'30′',60:'1 h',90:'1½ h',120:'2 h',150:'2½ h',180:'3 h'},LABR={30:'30′',60:'1 ч',90:'1½ ч',120:'2 ч',150:'2½ ч',180:'3 ч'};
 function drawDial(){
   const T0=todayLeft();
   $('#dTicks').innerHTML=[30,60,90,120,150,180].map(v=>{const[a,b]=pt(v%180,DR+11),[c,d]=pt(v%180,DR-11),[x,y]=pt(v%180,DR+29);
-    return`<line class="d-tick" x1="${a}" y1="${b}" x2="${c}" y2="${d}"/><text class="d-lab${v<=tmax?' on':''}" x="${x}" y="${y}">${LAB[v]}</text>`}).join('');
+    return`<line class="d-tick" x1="${a}" y1="${b}" x2="${c}" y2="${d}"/><text class="d-lab${v<=tmax?' on':''}" x="${x}" y="${y}">${(L==='ru'?LABR:LAB0)[v]}</text>`}).join('');
   $('#dArc').setAttribute('d',arc(0,tmax));
   const[kx,ky]=pt(tmax>=180?179.9:tmax);$('#dKnob').setAttribute('cx',kx);$('#dKnob').setAttribute('cy',ky);
   const sh=T0.open&&T0.left<180?Math.max(T0.left,0):null;
   $('#dClosed').setAttribute('d',sh!==null?arc(Math.max(sh,1),180):'');
   const fit=T.filter(t=>t.d<=tmax).sort((a,b)=>b.d-a.d||a.p-b.p).slice(0,3);
-  $('#dialFit').innerHTML=fit.map(t=>`<li><a href="#behandlungen" title="${t.n}"><span>${t.n}</span><em>${fmt(t.d)} · ${t.ab?(L==='de'?'ab ':'from '):''}${chf(t.p)}</em></a></li>`).join('');
+  $('#dialFit').innerHTML=fit.map(t=>`<li><a href="#behandlungen" title="${t.n}"><span>${t.n}</span><em>${fmt(t.d)} · ${t.ab?(L==='ru'?'от ':L==='de'?'ab ':'from '):''}${chf(t.p)}</em></a></li>`).join('');
   const o=$('#dialOpen');o.classList.remove('warn');let tx;
-  if(T0.hol)tx=L==='de'?'Heute ist Feiertag · Öffnungszeiten bitte telefonisch erfragen.':'Public holiday today · please call to check the hours.';
+  if(T0.hol)tx=L==='ru'?'Сегодня праздник · часы работы уточняйте по телефону.':L==='de'?'Heute ist Feiertag · Öffnungszeiten bitte telefonisch erfragen.':'Public holiday today · please call to check the hours.';
   else if(T0.open){const c=hh(T0.close);
-    if(tmax>T0.left){o.classList.add('warn');tx=L==='de'?`Heute bis <b>${c}</b> geöffnet, noch <b>${fmt(T0.left)}</b> – für mehr Ich‑Zeit lieber einen anderen Tag wählen.`:`Open today until <b>${c}</b> – that's <b>${fmt(T0.left)}</b> left. For more me‑time, pick another day.`}
-    else tx=L==='de'?`Heute geöffnet bis <b>${c}</b> · noch <b>${fmt(T0.left)}</b>`:`Open today until <b>${c}</b> · <b>${fmt(T0.left)}</b> left`}
-  else tx=L==='de'?'Gerade geschlossen · Termin anfragen, das Team meldet sich.':'Closed right now · send a request and the team will get back to you.';
+    if(tmax>T0.left){o.classList.add('warn');tx=L==='ru'?`Сегодня открыто до <b>${c}</b>, осталось <b>${fmt(T0.left)}</b> – если нужно больше времени, лучше выбрать другой день.`:L==='de'?`Heute bis <b>${c}</b> geöffnet, noch <b>${fmt(T0.left)}</b> – für mehr Ich‑Zeit lieber einen anderen Tag wählen.`:`Open today until <b>${c}</b> – that's <b>${fmt(T0.left)}</b> left. For more me‑time, pick another day.`}
+    else tx=L==='ru'?`Сегодня открыто до <b>${c}</b> · осталось <b>${fmt(T0.left)}</b>`:L==='de'?`Heute geöffnet bis <b>${c}</b> · noch <b>${fmt(T0.left)}</b>`:`Open today until <b>${c}</b> · <b>${fmt(T0.left)}</b> left`}
+  else tx=L==='ru'?'Сейчас закрыто · отправьте запрос, и команда свяжется с вами.':L==='de'?'Gerade geschlossen · Termin anfragen, das Team meldet sich.':'Closed right now · send a request and the team will get back to you.';
   o.innerHTML=tx;
 }
 {const _rg=renderGrid;renderGrid=function(){_rg();drawDial()}}
@@ -1068,17 +1074,17 @@ let day=null;
 function fillBook(){
   const s=$('#bTreat'),v=s.value;
   const opts=[...T.map(t=>t.n),'Paket Bronze','Paket Gold','Paket Diamond'];
-  s.innerHTML=`<option value="">${L==='de'?'Bitte wählen …':'Please choose …'}</option>`+opts.map(o=>`<option>${o}</option>`).join('')+`<option value="Beratung">${L==='de'?'Beratung – ich weiss es noch nicht':'Advice – I’m not sure yet'}</option>`;
+  s.innerHTML=`<option value="">${L==='ru'?'Пожалуйста, выберите …':L==='de'?'Bitte wählen …':'Please choose …'}</option>`+opts.map(o=>`<option>${o}</option>`).join('')+`<option value="Beratung">${L==='ru'?'Консультация – я пока не знаю':L==='de'?'Beratung – ich weiss es noch nicht':'Advice – I’m not sure yet'}</option>`;
   s.value=v||'';
   $('#bDays').innerHTML=[1,2,3,4,5,6].map(d=>`<button type="button" data-d="${d}" aria-pressed="${day===d}">${i(DS[d])}</button>`).join('');
   $$('#bDays button').forEach(b=>b.onclick=()=>{day=day===+b.dataset.d?null:+b.dataset.d;fillBook()});
-  $('#bName').placeholder=L==='de'?'Vorname Nachname':'First and last name';
+  $('#bName').placeholder=L==='ru'?'Имя и фамилия':L==='de'?'Vorname Nachname':'First and last name';
 }
 function pick(n){fillBook();$('#bTreat').value=n;document.getElementById('termin').scrollIntoView({behavior:'smooth',block:'start'})}
 $$('[data-pick]').forEach(a=>{if(a.tagName==='A')a.addEventListener('click',()=>{setTimeout(()=>{$('#bTreat').value=a.dataset.pick},0)})});
-function msg(){const t=$('#bTreat').value||'–',n=$('#bName').value.trim();if(L==='en'){const d=day?DN[day][1]:'any';return `Hello, I would like to ask for an appointment.\nTreatment: ${t}\nPreferred day: ${d}${n?`\nName: ${n}`:''}`}const d=day?DN[day][0]:'egal';return `Guten Tag, ich möchte gerne einen Termin anfragen.\nBehandlung: ${t}\nWunschtag: ${d}${n?`\nName: ${n}`:''}`}
+function msg(){const t=$('#bTreat').value||'–',n=$('#bName').value.trim();if(L==='ru'){const d=day?DN[day][2]:'любой';return `Здравствуйте! Хочу записаться на приём.\nПроцедура: ${t}\nУдобный день: ${d}${n?`\nИмя: ${n}`:''}`}if(L==='en'){const d=day?DN[day][1]:'any';return `Hello, I would like to ask for an appointment.\nTreatment: ${t}\nPreferred day: ${d}${n?`\nName: ${n}`:''}`}const d=day?DN[day][0]:'egal';return `Guten Tag, ich möchte gerne einen Termin anfragen.\nBehandlung: ${t}\nWunschtag: ${d}${n?`\nName: ${n}`:''}`}
 $('#bWa').onclick=()=>window.open('https://wa.me/41798875555?text='+encodeURIComponent(msg()),'_blank','noopener');
-$('#bMail').onclick=()=>{location.href='mailto:info@mybeautyhome.ch?subject='+encodeURIComponent(L==='de'?'Terminanfrage':'Appointment request')+'&body='+encodeURIComponent(msg())};
+$('#bMail').onclick=()=>{location.href='mailto:info@mybeautyhome.ch?subject='+encodeURIComponent(L==='ru'?'Запрос на запись':L==='de'?'Terminanfrage':'Appointment request')+'&body='+encodeURIComponent(msg())};
 
 /* ---------- Video (YouTube erst nach Klick) ---------- */
 $('#playBtn').onclick=()=>{$('#video').innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/HNcLeldb4OI?autoplay=1&rel=0&modestbranding=1" title="My Beauty Home" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>'};
@@ -1092,7 +1098,7 @@ $$('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>setTimeout(()=>hdr.
 function setLang(l){L=l;document.documentElement.dataset.lang=l;document.documentElement.lang=l;$$('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.set===l));renderTabs();renderGrid();fillCalc();hours();fillBook();try{localStorage.setItem('mbh-lang',l)}catch(e){}}
 $$('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.set));
 let start='de';const q=new URLSearchParams(location.search).get('lang');
-if(q==='en'||q==='de')start=q;else{try{const s=localStorage.getItem('mbh-lang');if(s)start=s}catch(e){}}
+if(q==='en'||q==='de'||q==='ru')start=q;else{try{const s=localStorage.getItem('mbh-lang');if(s==='de'||s==='en'||s==='ru')start=s}catch(e){}}
 document.documentElement.dataset.lang=start;
 setLang(start);
 setInterval(hours,60000);
