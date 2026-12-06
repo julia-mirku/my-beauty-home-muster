@@ -665,6 +665,10 @@ footer{background:linear-gradient(180deg,transparent 0,rgba(243,233,235,.95) 90p
   *,*::before,*::after{animation:none!important;transition:none!important}
   html{scroll-behavior:auto}
 }
+@media (min-width:961px){
+  .hero{overflow:clip}
+  .hero .video-wrap{position:sticky;top:calc(var(--hdr) + 16px);bottom:16px;width:min(100%,calc((100svh - var(--hdr) - 56px) * 16 / 9 + 24px));margin-left:auto}
+}
 </style>
 </head>
 <body>
