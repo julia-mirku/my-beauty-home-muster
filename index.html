@@ -669,6 +669,13 @@ footer{background:linear-gradient(180deg,transparent 0,rgba(243,233,235,.95) 90p
   .hero{overflow:clip}
   .hero .video-wrap{position:sticky;top:calc(var(--hdr) + 16px);bottom:16px;width:min(100%,calc((100svh - var(--hdr) - 56px) * 16 / 9 + 24px));margin-left:auto}
 }
+.video video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+.video .snd{position:absolute;inset:14px auto auto 14px;width:auto;height:auto;z-index:2;display:inline-flex;align-items:center;gap:8px;padding:9px 15px 9px 11px;border-radius:99px;background:rgba(90,28,62,.82);color:#fff;font:600 14px/1 var(--sans);box-shadow:0 6px 18px -6px rgba(0,0,0,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);cursor:pointer;transition:background .25s,transform .25s}
+.video .snd:hover{background:var(--plum);transform:translateY(-2px)}
+.video .snd svg{width:20px;height:20px}
+.video .snd .s-on,.video .snd.on .s-off{display:none}
+.video .snd.on .s-on{display:inline}
+.video .snd.on svg.s-on{display:block}
 </style>
 </head>
 <body>
@@ -728,11 +735,8 @@ footer{background:linear-gradient(180deg,transparent 0,rgba(243,233,235,.95) 90p
     <div class="hero-r">
     <div class="video-wrap">
       <div class="video" id="video">
-        <button type="button" id="playBtn" aria-label="Video abspielen" data-aria-en="Play video">
-          <img src="img/mbh-video-poster.webp" alt="" loading="eager" width="1280" height="720">
-          <span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>
-          <span class="vcap"><span data-l="de">My Beauty Home in 2 Minuten</span><span data-l="en">My Beauty Home in 2 minutes</span></span>
-        </button>
+        <video id="mbhVid" src="video/mbh-video.mp4" poster="img/mbh-video-poster.webp" muted autoplay playsinline preload="metadata" controls controlslist="nodownload noplaybackrate noremoteplayback" disablepictureinpicture title="My Beauty Home"></video>
+        <button type="button" class="snd" id="sndBtn" aria-pressed="false" aria-label="Ton einschalten" data-aria-en="Turn sound on"><svg class="s-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="s-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a4.5 4.5 0 0 1 0 7M18.5 6a8 8 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="s-off"><span data-l="de">Ton an</span><span data-l="en">Sound on</span></span><span class="s-on"><span data-l="de">Ton aus</span><span data-l="en">Sound off</span></span></button>
       </div>
     </div>
     </div>
@@ -1315,8 +1319,15 @@ function msg(){const t=$('#bTreat').value||'–',n=$('#bName').value.trim();if(L
 $('#bWa').onclick=()=>window.open('https://wa.me/41798875555?text='+encodeURIComponent(msg()),'_blank','noopener');
 $('#bMail').onclick=()=>{location.href='mailto:info@mybeautyhome.ch?subject='+encodeURIComponent(L==='de'?'Terminanfrage':'Appointment request')+'&body='+encodeURIComponent(msg())};
 
-/* ---------- Video (eigene Datei, startet nach Klick) ---------- */
-$('#playBtn').onclick=()=>{$('#video').innerHTML='<video src="video/mbh-video.mp4" poster="img/mbh-video-poster.webp" controls autoplay playsinline preload="auto" controlslist="nodownload noplaybackrate noremoteplayback" disablepictureinpicture title="My Beauty Home"></video>'};
+/* ---------- Video (eigene Datei, startet selbst ohne Ton) ---------- */
+(()=>{const v=$('#mbhVid'),b=$('#sndBtn');if(!v)return;let userPaused=false,auto=false;
+const setS=()=>{const on=!v.muted;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);const en=document.documentElement.dataset.lang==='en';b.setAttribute('aria-label',on?(en?'Turn sound off':'Ton ausschalten'):(en?'Turn sound on':'Ton einschalten'))};
+b.onclick=()=>{v.muted=!v.muted;if(!v.muted&&v.volume<.2)v.volume=1;if(v.paused&&!userPaused)v.play().catch(()=>{});setS()};
+v.addEventListener('volumechange',setS);
+v.addEventListener('pause',()=>{if(!auto&&!v.ended)userPaused=true;auto=false});
+v.addEventListener('play',()=>{userPaused=false});
+const io=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){if(!userPaused&&v.paused&&!v.ended){v.muted=v.muted;v.play().catch(()=>{})}}else if(!v.paused){auto=true;v.pause()}}},{threshold:.35});
+io.observe(v);setS()})();
 
 /* ---------- Header ---------- */
 let ly=scrollY;const hdr=$('#hdr');
