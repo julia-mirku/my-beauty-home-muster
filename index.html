@@ -697,6 +697,30 @@ footer{background:linear-gradient(180deg,transparent 0,rgba(243,233,235,.95) 90p
 .book #bMail{border-color:var(--plum)!important;color:var(--plum)!important}
 .book #bMail:hover{background:var(--plum);color:#fff!important}
 @media (max-width:960px){.book-r{border-left:0;border-top:1px solid rgba(90,28,62,.12)}}
+/* Karten-Varianten (nur github.io, Vergleich) */
+.map[hidden]{display:none}
+.mvsw{display:flex;gap:6px;margin:0 0 10px}
+.mvsw button{padding:6px 13px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--plum);font:600 12.5px/1 var(--sans);transition:background .2s,color .2s,border-color .2s}
+.mvsw button:hover{border-color:var(--plum)}
+.mvsw button[aria-pressed="true"]{background:var(--plum);border-color:var(--plum);color:#fff}
+.mA .map-link{display:grid;grid-template-columns:44% 1fr;text-decoration:none;color:inherit;background:var(--card)}
+.mA img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.mA:hover img{transform:scale(1.04)}
+.mA-t{display:flex;flex-direction:column;gap:6px;padding:20px 20px 64px}
+.mA-t small{font:600 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.mA-t b{font:500 26px/1.1 var(--serif);color:var(--plum-dd)}
+.mA-t span{font-size:14.5px;line-height:1.45;color:#5a4450}
+.mB .map-link{display:block;text-decoration:none;color:inherit;padding:18px 20px;background:var(--card)}
+.mB-k{display:block;font:600 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.trail{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);position:relative}
+.trail::before{content:"";position:absolute;left:12.5%;right:12.5%;top:21px;border-top:2px dashed rgba(90,28,62,.45)}
+.trail li{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:0 4px}
+.trail i{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--rose);color:var(--plum);border:2px solid var(--card);transition:transform .25s}
+.trail i svg{width:20px;height:20px}
+.trail .end i{background:var(--plum);color:#fff}
+.mB:hover .trail i{transform:translateY(-2px)}
+.trail b{font-size:13px;line-height:1.25;font-weight:600;color:var(--plum-dd)}
+@media (max-width:520px){.mA-t{padding:14px 14px 58px}.mA-t b{font-size:21px}.mA-t span{font-size:13px}.trail i{width:38px;height:38px}.trail::before{top:18px}.trail b{font-size:11.5px}.mB .map-link{padding:14px 12px}}
 </style>
 </head>
 <body>
@@ -1008,6 +1032,7 @@ footer{background:linear-gradient(180deg,transparent 0,rgba(243,233,235,.95) 90p
       </div>
       <div class="box">
         <h3 data-l="de">Weg &amp; Kontakt</h3><h3 data-l="en">Directions &amp; contact</h3>
+        <div class="mvsw" role="group" aria-label="Варианты"><button type="button" data-v="map" aria-pressed="true">Сейчас</button><button type="button" data-v="mapA" aria-pressed="false">A</button><button type="button" data-v="mapB" aria-pressed="false">B</button></div>
         <div class="map map-s" id="map"><a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=My+Beauty+Home,+Wiesenbachstrasse+9,+9030+Abtwil" target="_blank" rel="noopener" aria-label="In Google Maps öffnen" data-aria-en="Open in Google Maps"><svg class="msvg" viewBox="0 0 1400 620" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Karte: Säntispark, Wiesenbachstrasse 9, 9030 Abtwil" data-aria-en="Map: Säntispark, Wiesenbachstrasse 9, 9030 Abtwil">
 <defs><path id="st0" d="M648 209 L654 211 L656 212 L658 214 L673 224 L679 228 L683 233 L687 238 L690 245 L691 247 L692 251 L693 258 L693 272 L692 284 L692 300 L692 312 L695 325 L711 401 L715 418 L722 435 L734 459 L738 467 L743 479"/><path id="st1" d="M509 561 L512 554 L525 522 L537 491 L551 455 L574 397 L582 376 L589 357 L632 250 L646 214 L648 209"/><pattern id="mdots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="rgba(90,28,62,.07)"/></pattern></defs>
 <rect width="1400" height="620" fill="#f8f3f3"/><rect width="1400" height="620" fill="url(#mdots)"/>
@@ -1032,6 +1057,13 @@ footer{background:linear-gradient(180deg,transparent 0,rgba(243,233,235,.95) 90p
 <g class="mcard" transform="translate(474 250)"><rect width="270" height="80" rx="16"/><text class="mct" x="20" y="34">My Beauty Home</text><text class="mcs" x="20" y="60" data-l="de">Säntispark · 1. OG, Richtung Bäderwelt</text><text class="mcs" x="20" y="60" data-l="en">Säntispark · 1st floor, to the Bäderwelt</text><path d="M270 30 l12 10 -12 10z"/></g>
 <g class="mpin" style="transform:translate(780px,290px)"><circle class="mpulse" r="18"/><path d="M0 0C-5-11-16-21-16-35A16 16 0 1 1 16-35C16-21 5-11 0 0Z" fill="#5a1c3e" stroke="#fffdfb" stroke-width="2.5" stroke-linejoin="round"/><circle cy="-35" r="5.5" fill="#fffdfb"/></g>
 </svg></a><div class="map-ui"><small class="map-cr">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></small><a class="btn btn-p map-go" href="https://www.google.com/maps/dir/?api=1&amp;destination=Wiesenbachstrasse+9,+9030+Abtwil" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l18-8-8 18-2-8z"/></svg><span data-l="de">Route planen</span><span data-l="en">Get directions</span></a></div></div>
+        <div class="map map-s mA" id="mapA" hidden><a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=My+Beauty+Home,+Wiesenbachstrasse+9,+9030+Abtwil" target="_blank" rel="noopener" aria-label="In Google Maps öffnen" data-aria-en="Open in Google Maps"><img src="img/salon.webp" alt="" loading="lazy" width="1024" height="683"><span class="mA-t"><small>My Beauty Home</small><b>Im Säntispark</b><span data-l="de">1. OG, gleich neben&nbsp;der&nbsp;Bäderwelt</span><span data-l="en">1st floor, right next&nbsp;to&nbsp;the&nbsp;Bäderwelt</span></span></a><div class="map-ui"><span></span><a class="btn btn-p map-go" href="https://www.google.com/maps/dir/?api=1&amp;destination=Wiesenbachstrasse+9,+9030+Abtwil" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l18-8-8 18-2-8z"/></svg><span data-l="de">Route planen</span><span data-l="en">Get directions</span></a></div></div>
+        <div class="map map-s mB" id="mapB" hidden><a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=My+Beauty+Home,+Wiesenbachstrasse+9,+9030+Abtwil" target="_blank" rel="noopener" aria-label="In Google Maps öffnen" data-aria-en="Open in Google Maps"><small class="mB-k" data-l="de">Ihr Weg im Säntispark</small><small class="mB-k" data-l="en">Your way inside Säntispark</small><ol class="trail">
+<li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 21V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v16"/><path d="M2 21h20"/><circle cx="15" cy="12.5" r="1" fill="currentColor"/></svg></i><b data-l="de">Eingang Säntispark</b><b data-l="en">Säntispark entrance</b></li>
+<li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h5v-5h5v-5h6"/><path d="M14 4h6v6"/></svg></i><b data-l="de">1. OG</b><b data-l="en">1st floor</b></li>
+<li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></i><b data-l="de">Richtung Bäderwelt</b><b data-l="en">Towards the Bäderwelt</b></li>
+<li class="end"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 22s-7-6.4-7-12a7 7 0 0 1 14 0c0 5.6-7 12-7 12z"/><circle cx="12" cy="10" r="2.6" fill="#fffdfb"/></svg></i><b>My Beauty Home</b></li>
+</ol></a><div class="map-ui"><span></span><a class="btn btn-p map-go" href="https://www.google.com/maps/dir/?api=1&amp;destination=Wiesenbachstrasse+9,+9030+Abtwil" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l18-8-8 18-2-8z"/></svg><span data-l="de">Route planen</span><span data-l="en">Get directions</span></a></div></div>
         <ol class="way">
           <li><i><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></i><div><b>Säntispark Abtwil</b><span>Wiesenbachstrasse&nbsp;9, 9030&nbsp;Abtwil</span></div></li>
           <li><i><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h5v-5h5v-5h6"/><path d="M14 4h6v6"/></svg></i><div><b data-l="de">1. Obergeschoss</b><b data-l="en">1st floor</b><span data-l="de">Im Säntispark</span><span data-l="en">Inside Säntispark</span></div></li>
@@ -1356,6 +1388,9 @@ io.observe(v);setS()})();
 let ly=scrollY;const hdr=$('#hdr');
 addEventListener('scroll',()=>{const y=scrollY;hdr.classList.toggle('scrolled',y>10);if(y>ly&&y>260)hdr.classList.add('hide');else if(y<ly-4)hdr.classList.remove('hide');ly=y},{passive:true});
 $$('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>setTimeout(()=>hdr.classList.add('hide'),60)));
+
+/* ---------- Karten-Varianten (Vergleich) ---------- */
+document.querySelectorAll('.mvsw button').forEach(b=>b.onclick=()=>{['map','mapA','mapB'].forEach(id=>{document.getElementById(id).hidden=id!==b.dataset.v});document.querySelectorAll('.mvsw button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
 
 /* ---------- Impressum ---------- */
 [['#impBtn','#impressum'],['#dsBtn','#datenschutz']].forEach(([bt,bx])=>{$(bt).onclick=e=>{e.preventDefault();const b=$(bx),o=b.hidden;b.hidden=!o;$(bt).setAttribute('aria-expanded',o);if(o)b.scrollIntoView({behavior:'smooth',block:'nearest'})}});
